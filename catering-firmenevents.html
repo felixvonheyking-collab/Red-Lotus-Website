@@ -706,6 +706,11 @@
     </div>
     <div class="form-wrap">
       <form id="firmenevent-form">
+        <!-- Spam-Schutz (Honeypot): für Menschen unsichtbar, Bots füllen es aus. Bitte nicht entfernen. -->
+        <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+          <label for="website">Website (bitte leer lassen)</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" value="">
+        </div>
         <div class="form-grid">
           <div class="field">
             <label for="name">Name</label>
@@ -844,6 +849,7 @@
   const formSuccess = document.getElementById('formSuccess');
   const formSuccessFallbackHTML = formSuccess.innerHTML;
   const WIX_WEBHOOK_URL = 'https://wixformwebhook-e6seurotja-ew.a.run.app?key=rl_wix_h7k2m9p4';
+  const formGeladenUm = Date.now();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -852,6 +858,18 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Wird gesendet…';
     const d = new FormData(form);
+    // Spam-Schutz: Ist das unsichtbare Feld "website" ausgefüllt oder wurde
+    // schneller als 3 Sekunden nach dem Laden abgeschickt, war es ein Bot.
+    // Er bekommt die normale Danke-Meldung, es wird aber nichts gesendet.
+    const dauerMs = Date.now() - formGeladenUm;
+    if ((d.get('website') || '').trim() !== '' || dauerMs < 3000) {
+      formSuccess.textContent = 'Danke! Eure Anfrage ist direkt bei uns im Kalender angekommen — wir melden uns in der Regel innerhalb von 48 Stunden.';
+      formSuccess.classList.add('show');
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitText;
+      return;
+    }
     const subject = encodeURIComponent('Firmenevent-Anfrage: ' + (d.get('firma') || d.get('name')));
     const body = encodeURIComponent(
       `Name: ${d.get('name')}\nFirma: ${d.get('firma')}\nE-Mail: ${d.get('email')}\nTelefon: ${d.get('telefon')}\nDatum: ${d.get('datum')}\nGäste: ${d.get('gaeste')}\nArt des Events: ${d.get('art')}\n\nNachricht:\n${d.get('nachricht')}`
@@ -873,6 +891,8 @@
       }
     };
     if (d.get('datum')) payload.data['field:datum_firmenevent'] = d.get('datum');
+    payload.data._hp = d.get('website') || '';
+    payload.data._t = dauerMs;
 
     let webhookOk = false;
     try {
