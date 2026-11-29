@@ -925,10 +925,10 @@
   // Mit Auswahl: ab dem 2. gebratenen Gericht (Felix 29.11.2026). Ohne Auswahl: wie bisher nach Anzahl.
   function grossWegenGerichten(f) {
     if (zustand.wahlQuelle === 'karte' && zustand.wahl.length && f.gebratenMaxKlein != null) {
-      const { gebraten, gebratenAlle, haupt } = wahlArten();
+      const { gebraten, haupt } = wahlArten();
       const offen = Math.max(0, +gSel.value - haupt);   // gezählte, aber nicht gewählte Gerichte
-      // gebratenAlle: auch eine gebratene Veggie-Variante braucht eine eigene Pfanne
-      return gebratenAlle > f.gebratenMaxKlein || (offen > 0 && gebraten + offen > f.gebratenMaxKlein && haupt + offen >= (f.grossAbGerichten || Infinity));
+      // Die Veggie-Option zählt nicht mit: bei gebratenen Gerichten reicht dafür ein anderes Topping (Felix 29.11.2026)
+      return gebraten > f.gebratenMaxKlein || (offen > 0 && gebraten + offen > f.gebratenMaxKlein && haupt + offen >= (f.grossAbGerichten || Infinity));
     }
     return (+gSel.value) >= (f.grossAbGerichten || Infinity);
   }
@@ -1065,7 +1065,7 @@
     let h = '';
     if (quelle === 'karte') {
       h += `<p class="calc-hint">Wählt eure Wunschgerichte: ${inkl(f)} ${f.veggieInklusive ? 'plus Veggie-Option ' : ''}inklusive, bis zu ${max}. Ohne Auswahl beraten wir euch gern.</p>`;
-      if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) plus Veggie-Option passen immer in unsere Knutschkugel. Ab dem zweiten gebratenen Gericht, auch als vegane Variante, kommen wir mit dem großen Truck; weitere Currys sind als Zusatz günstiger.</p>`;
+      if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) plus Veggie-Option passen immer in unsere Knutschkugel. Ab dem zweiten gebratenen Gericht kommen wir mit dem großen Truck; weitere Currys sind als Zusatz günstiger.</p>`;
       const vChip = (g, v) => {
         const key = g.name + '|' + (v ? v.name : ''), an = zustand.wahl.includes(key);
         const voll = !an && wahlArten(zustand.wahl.concat(key)).haupt > max;

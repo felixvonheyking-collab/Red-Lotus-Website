@@ -8,7 +8,7 @@ import html, json, re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 s = (root / 'speisekarte.html').read_text(encoding='utf-8')
 # Für Catering wählbare Hauptgerichte (Vorspeise und Dessert laufen über eigene Häkchen)
-# art: 'schoepf' = Schöpfgericht (Curry, Schmorgericht), 'gebraten' = frisch im Wok/in der Pfanne (Felix, 29.11.2026)
+# art: 'schoepf' = Schöpfgericht (Currys und Reisgerichte wie Adobo und Cajun), 'gebraten' = frisch im Wok/in der Pfanne (Felix, 29.11.2026, bestätigt)
 kategorien = [('currys', 'Currys', 'schoepf'), ('nudeln', 'Nudelgerichte', 'gebraten'), ('wok', 'Aus dem Wok', 'gebraten'), ('reis', 'Reisgerichte', 'schoepf')]
 # Veggie-Variante im selben Topf (nur anderes Topping, kein eigenes Gericht) – Felix, 29.11.2026.
 # Bei allen anderen ist die vegane Variante ein eigenes Gericht (eigener Topf/eigene Pfanne).
