@@ -5,14 +5,16 @@
    (tools/infosheets/catering.html). Preise in Euro, inklusive MwSt.
 
    Preismodell (Felix, 29.11.2026):
-   - Service-Formate ab 60 Gästen: Speisen pro Kopf + Pauschale.
+   - Service-Formate ab 50 Gästen (Felix, 29.11.2026 13:00): Speisen pro Kopf + Pauschale.
      Die Pauschale enthält Auf-/Abbau, Personal und Mehrweggeschirr &
      Besteck und wird im Ergebnis auf die Gäste umgelegt.
    - Kopfpreis sinkt gleitend in 0,50-€-Schritten (Gästeregler in
      5er-Schritten) zwischen den Ankerpunkten. Zusätzlich gilt: mehr
      Gäste kosten nie weniger als weniger Gäste.
-   - Unter 60 Gästen Abholung & Rückgabe ohne Pauschale; Truck/Buffet
-     unter 60 auf Anfrage.
+   - Abholung & Rückgabe und Mittagstisch ab 10 Personen, ohne Pauschale;
+     Truck/Buffet unter 50 auf Anfrage.
+   - Zielwert Felix (29.11.2026 13:00): Foodtruck mit 100 Gästen ca. 2.300 € gesamt.
+   - Pauschale steigt ab grossAbGaeste gleitend bis gleitBisGaeste (kein Preissprung).
    - Mittagstisch nach Absprache.
 
    Werte mit "VORSCHLAG" stammen von Claude und sind von Felix noch
@@ -23,8 +25,8 @@ window.RL_PREISE = {
   entwurf: false,                // Felix, 29.11.2026: Vorschläge freigegeben („gehe mit allem mit“, „ja mach das“)
   stand: "November 2026",
 
-  mindestGaeste: 30,            // Felix, 29.11.2026 (Abholung)
-  schwelleService: 60,          // Felix, 29.11.2026: Truck/Buffet/Live-Cooking/Fingerfood ab 60 Gästen
+  mindestGaeste: 10,            // Felix, 29.11.2026 13:00: Abholung und Mittagstisch ab 10 Personen
+  schwelleService: 50,          // Felix, 29.11.2026 13:00: Buffet und Foodtruck ab 50 (gilt für alle Service-Formate)
   maxGaeste: 300,
   gaesteSchritt: 5,             // Felix, 29.11.2026: Regler im 5-Personen-Takt
   preisRundung: 0.5,            // Felix, 29.11.2026: Kopfpreis in 0,50-€-Schritten
@@ -83,28 +85,29 @@ window.RL_PREISE = {
       name: "Foodtruck-Catering",
       kurz: "Mit unserer Knutschkugel oder dem großen Truck vor Ort, 3 Stunden Ausgabe – eure Gäste essen, so viel sie möchten.",
       service: true, inklusiveHauptgerichte: 2,
-      anker: [[60, 27], [100, 24], [150, 21], [250, 20]],   // Felix, 29.11.2026
+      anker: [[50, 23], [100, 19.5], [150, 17], [250, 16]],   // VORSCHLAG nach Felix' Zielwert (100 Gäste ≈ 2.300 € gesamt), 29.11.2026
       // Felix, 29.11.2026: Knutschkugel 350 €, großer Truck 550 € (ab 100 Gästen oder vielen Gerichten)
       pauschaleKlein: 350, pauschaleGross: 550,
       grossAbGaeste: 100,
       grossAbGerichten: 3,                                    // VORSCHLAG – "viele Gerichte"
+      gleitBisGaeste: 150,                                    // VORSCHLAG: Pauschale 100→150 Gäste gleitend 350→550 €
       kleinName: "Knutschkugel", grossName: "großer Truck"
     },
     livecooking: {
       name: "Live-Cooking-Station",
       kurz: "Wir kochen vor den Augen eurer Gäste an einer Wok-Station in eurer Location (Starkstrom nötig).",
       service: true, inklusiveHauptgerichte: 2,
-      anker: [[60, 27], [100, 24], [150, 21], [250, 20]],   // wie Anhänger-Catering
+      anker: [[50, 23], [100, 19.5], [150, 17], [250, 16]],   // wie Foodtruck-Catering
       // Felix, 29.11.2026: ohne Anhänger 200 € weniger Pauschale
       pauschaleKlein: 150, pauschaleGross: 350,
-      grossAbGaeste: 100, grossAbGerichten: 3,
+      grossAbGaeste: 100, grossAbGerichten: 3, gleitBisGaeste: 150,
       kleinName: "kleine Station", grossName: "große Station"
     },
     buffet: {
       name: "Buffet",
       kurz: "Warmes Buffet mit drei Hauptgerichten, von uns aufgebaut, betreut und am Ende wieder abgeräumt.",
       service: true, inklusiveHauptgerichte: 3,              // Felix bestätigt Vorschlag, 29.11.2026
-      anker: [[60, 30], [100, 27], [150, 24], [250, 23]],   // Felix bestätigt Vorschlag, 29.11.2026
+      anker: [[50, 24], [100, 20], [150, 18], [250, 17]],   // VORSCHLAG, im gleichen Verhältnis gesenkt wie Foodtruck (29.11.2026)
       pauschaleKlein: 550, pauschaleGross: 550
     },
     fingerfood: {
@@ -119,7 +122,7 @@ window.RL_PREISE = {
       name: "Abholung & Rückgabe",
       kurz: "Gerichte von unserer Marktkarte: Ihr holt Essen und Warmhalte-Equipment in Warthausen ab – an Markttagen auch direkt am Markt – und bringt das Equipment zurück – ohne Servicekosten.",
       service: false, inklusiveHauptgerichte: 1,
-      anker: [[30, 12]],                                      // Felix, 29.11.2026: ab 12 € mit einem Gericht
+      anker: [[10, 12]],                                      // Felix, 29.11.2026: ab 12 € mit einem Gericht, ab 10 Personen
       zusatzGerichtProPerson: 2,                              // Felix, 29.11.2026: +2 € je weiteres Marktgericht
       maxHauptgerichte: 3,
       einwegProPerson: 0.5                                    // Felix, 29.11.2026: Einweg 0,50 € pro Teller & Besteck
@@ -135,7 +138,7 @@ window.RL_PREISE = {
 
   mittagstisch: {
     name: "Mittagstisch",
-    kurz: "Regelmäßiger Mittagstisch für euer Team – Umfang, Lieferung und Preis nach Absprache."
+    kurz: "Regelmäßiger Mittagstisch für euer Team ab 10 Personen – Umfang, Lieferung und Preis nach Absprache."
   },
 
   extras: {

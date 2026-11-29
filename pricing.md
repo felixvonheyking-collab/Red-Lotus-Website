@@ -217,7 +217,7 @@ ist durchgehend günstiger als die mit Fleisch.
 ## Catering
 
 Stand: 2026-11-29. Die Catering-Preise werden gerade neu festgelegt.
-Aktueller Richtpreis für jede Kombination aus Format, Gästezahl (ab 30),
+Aktueller Richtpreis für jede Kombination aus Format, Gästezahl (ab 10, Service-Formate ab 50),
 Gerichten, Geschirr und Anfahrt: https://redlotus-asianfood.com/catering-preisrechner.html
 
 Formate: Foodtruck-Catering mit unseren Anhängern (3 Stunden Ausgabe), Live-Cooking-Station,

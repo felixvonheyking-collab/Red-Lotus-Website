@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#141414">
 <title>Catering-Preisrechner – Richtpreis in 2 Minuten | Red Lotus Asian Food</title>
-<meta name="description" content="Was kostet asiatisches Catering? Mit dem Preisrechner von Red Lotus Asian Food in zwei Minuten zum Richtpreis – Foodtruck, Live-Cooking, Buffet oder Fingerfood, ab 30 Gästen, Biberach, Ulm und Umgebung.">
+<meta name="description" content="Was kostet asiatisches Catering? Mit dem Preisrechner von Red Lotus Asian Food in zwei Minuten zum Richtpreis – Foodtruck, Live-Cooking, Buffet oder Fingerfood, ab 10 Personen, Biberach, Ulm und Umgebung.">
 <link rel="canonical" href="https://redlotus-asianfood.com/catering-preisrechner.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Catering-Preisrechner – Richtpreis in 2 Minuten | Red Lotus Asian Food">
-<meta property="og:description" content="Was kostet asiatisches Catering? Mit dem Preisrechner von Red Lotus Asian Food in zwei Minuten zum Richtpreis – Foodtruck, Live-Cooking, Buffet oder Fingerfood, ab 30 Gästen, Biberach, Ulm und Umgebung.">
+<meta property="og:description" content="Was kostet asiatisches Catering? Mit dem Preisrechner von Red Lotus Asian Food in zwei Minuten zum Richtpreis – Foodtruck, Live-Cooking, Buffet oder Fingerfood, ab 10 Personen, Biberach, Ulm und Umgebung.">
 <meta property="og:url" content="https://redlotus-asianfood.com/catering-preisrechner.html">
 <meta property="og:image" content="https://redlotus-asianfood.com/img/og/og-default.jpg">
 <meta property="og:locale" content="de_DE">
@@ -602,7 +602,7 @@
   <div class="wrap">
     <span class="breadcrumb"><a href="/">Start</a> · <a href="catering.html">Catering</a> · Preisrechner</span>
     <h1>Catering-Preisrechner</h1>
-    <p class="lead">Für Firmenfeiern und private Feste: in zwei Minuten zum unverbindlichen Richtpreis. Catering vor Ort ab 60 Gästen, Abholung ab 30 – im Umkreis von rund 150&nbsp;km um Biberach. Hochzeiten planen wir persönlich mit euch.</p>
+    <p class="lead">Für Firmenfeiern und private Feste: in zwei Minuten zum unverbindlichen Richtpreis. Catering vor Ort ab 50 Gästen, Abholung ab 10 – im Umkreis von rund 150&nbsp;km um Biberach. Hochzeiten planen wir persönlich mit euch.</p>
   </div>
 </section>
 
@@ -632,8 +632,8 @@
         <fieldset class="calc-step" id="calcStepGaeste">
           <legend><span class="calc-n">2</span> Gäste</legend>
           <div class="calc-row">
-            <input type="range" id="calcGaesteRange" min="30" max="300" step="5" value="80" aria-label="Anzahl Gäste (Schieberegler)">
-            <input type="number" id="calcGaeste" min="30" max="300" step="1" value="80" inputmode="numeric" aria-label="Anzahl Gäste">
+            <input type="range" id="calcGaesteRange" min="10" max="300" step="5" value="80" aria-label="Anzahl Gäste (Schieberegler)">
+            <input type="number" id="calcGaeste" min="10" max="300" step="1" value="80" inputmode="numeric" aria-label="Anzahl Gäste">
           </div>
           <p class="calc-hint" id="calcGaesteHint"></p>
         </fieldset>
@@ -1043,7 +1043,13 @@
     let gesamt = speisen;
     if (f.service) {
       const gross = f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || (+gSel.value) >= (f.grossAbGerichten || Infinity));
-      const pau = gross ? f.pauschaleGross : f.pauschaleKlein;
+      let pau = gross ? f.pauschaleGross : f.pauschaleKlein;
+      // Gleitende Pauschale: wegen der Gästezahl (nicht wegen vieler Gerichte) steigt sie
+      // von grossAbGaeste bis gleitBisGaeste schrittweise – kein Preissprung beim 100. Gast.
+      if (gross && f.gleitBisGaeste && (+gSel.value) < (f.grossAbGerichten || Infinity)) {
+        const t = Math.min(1, Math.max(0, (gaeste - f.grossAbGaeste) / (f.gleitBisGaeste - f.grossAbGaeste)));
+        pau = Math.round(f.pauschaleKlein + (f.pauschaleGross - f.pauschaleKlein) * t);
+      }
       gesamt += pau;
       const wer = f.kleinName ? ` – ${gross ? f.grossName : f.kleinName}` : '';
       zeilen.push([`Pauschale${wer} (Personal, Auf-/Abbau, Mehrweggeschirr) · ${eur(Math.round(pau / gaeste * 100) / 100)} p. P.`, pau]);
