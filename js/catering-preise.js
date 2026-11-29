@@ -13,7 +13,8 @@
      Gäste kosten nie weniger als weniger Gäste.
    - Abholung & Rückgabe und Mittagstisch ab 10 Personen, ohne Pauschale;
      Truck/Buffet unter 50 auf Anfrage.
-   - Zielwert Felix (29.11.2026 13:00): Foodtruck mit 100 Gästen ca. 2.300 € gesamt.
+   - Zielwerte Felix (29.11.2026): Foodtruck 65 Gäste 25 €/P. + Pauschale, 100 Gäste ca. 2.300 € gesamt
+     (Normalsaison); Hauptsaison +10 %, Nebensaison −10 % auf die Speisen.
    - Pauschale steigt ab grossAbGaeste gleitend bis gleitBisGaeste (kein Preissprung).
    - Mittagstisch nach Absprache.
 
@@ -61,7 +62,11 @@ window.RL_PREISE = {
     modus: "ueber"              // VORSCHLAG: berechnet werden nur die km über 10 (kein Sprung bei 11 km)
   },
 
-  hauptsaison: { monate: [5, 6, 7, 8, 9], zuschlagProzent: 0 },
+  // Felix, 29.11.2026 13:23 („mach mal so“): Saison-Zu-/Abschlag auf die Speisen, Pauschale bleibt gleich
+  saisons: [
+    { name: "Hauptsaison", monate: [5, 6, 7, 8, 9, 12], prozent: 10, text: "Mai bis September und Dezember" },
+    { name: "Nebensaison", monate: [1, 2, 3], prozent: -10, text: "Januar bis März" }
+  ],
 
   // Rabatte auf die Speisen (nach Mindestumsatz). VORSCHLAG – Höhe und Bedingungen
   rabatte: {
@@ -85,7 +90,7 @@ window.RL_PREISE = {
       name: "Foodtruck-Catering",
       kurz: "Mit unserer Knutschkugel oder dem großen Truck vor Ort, 3 Stunden Ausgabe – eure Gäste essen, so viel sie möchten.",
       service: true, inklusiveHauptgerichte: 3,              // Felix, 29.11.2026 13:03: 3 Gerichte (veganes Thai Curry zählt als eigenes Gericht)
-      anker: [[50, 23], [100, 19.5], [150, 17], [250, 16]],   // VORSCHLAG nach Felix' Zielwert (100 Gäste ≈ 2.300 € gesamt), 29.11.2026
+      anker: [[50, 26], [65, 25], [100, 19.5], [150, 17], [250, 16]],   // Felix 29.11.2026: 65 Gäste 25 €/P., 100 Gäste ≈ 2.300 € gesamt (Normalsaison)
       // Felix, 29.11.2026: Knutschkugel 350 €, großer Truck 550 € (ab 100 Gästen oder vielen Gerichten)
       pauschaleKlein: 350, pauschaleGross: 550,
       grossAbGaeste: 100,
@@ -97,7 +102,7 @@ window.RL_PREISE = {
       name: "Live-Cooking-Station",
       kurz: "Wir kochen vor den Augen eurer Gäste an einer Wok-Station in eurer Location (Starkstrom nötig).",
       service: true, inklusiveHauptgerichte: 3,              // wie Foodtruck-Catering
-      anker: [[50, 23], [100, 19.5], [150, 17], [250, 16]],   // wie Foodtruck-Catering
+      anker: [[50, 26], [65, 25], [100, 19.5], [150, 17], [250, 16]],   // wie Foodtruck-Catering
       // Felix, 29.11.2026: ohne Anhänger 200 € weniger Pauschale
       pauschaleKlein: 150, pauschaleGross: 350,
       grossAbGaeste: 100, grossAbGerichten: 4, gleitBisGaeste: 150,

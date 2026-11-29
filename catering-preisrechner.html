@@ -1008,6 +1008,14 @@
     // Mindestumsatz je nach Tag (Markttage Mi/Do, Sommer-Wochenenden) – höchster Wert gilt
     const tag = datum ? new Date(datum + 'T12:00:00') : null;
     const regel = (P.mindestumsatzTage || []).filter((r) => tag && r.monate.includes(tag.getMonth() + 1) && r.wochentage.includes(tag.getDay())).sort((x, y) => y.betrag - x.betrag)[0];
+    // Saison-Zu-/Abschlag auf die Speisen (vor dem Mindestumsatz); Pauschale bleibt gleich
+    const saison = tag && f.service ? (P.saisons || []).find((x) => x.monate.includes(tag.getMonth() + 1)) : null;
+    if (saison && saison.prozent) {
+      const b = Math.round(speisen * saison.prozent) / 100;
+      speisen += b; zeilen.push([`${saison.name} ${saison.prozent > 0 ? '+' : '−'}${Math.abs(saison.prozent)} %`, b]);
+      beschreibung.push(saison.name);
+      hinweise.push(saison.prozent > 0 ? `Darin enthalten: ${saison.prozent} % Hauptsaison-Zuschlag auf die Speisen (${saison.text}).` : `Darin enthalten: ${-saison.prozent} % Nebensaison-Rabatt auf die Speisen (${saison.text}).`);
+    }
     const mindest = Math.max(P.mindestumsatzSpeisen, regel ? regel.betrag : 0);
     if (regel && f.service) hinweise.push(regel.text.replace('{betrag}', eur(regel.betrag)));
     if (regel && !f.service && regel.abholText) hinweise.push(regel.abholText);
@@ -1016,7 +1024,7 @@
       hinweise.push(`${regel ? '' : 'Für Speisen gilt ein Mindestumsatz von ' + eur(mindest) + '. '}Bei dieser Gästezahl kosten ein weiteres Gericht, Vorspeise oder Dessert deshalb nichts extra.`);
       speisen = mindest;
     }
-    if (f.service && !datum) hinweise.push('An Markttagen (Mi/Do) und Sommer-Wochenenden gilt ein höherer Mindestumsatz – tragt euer Datum ein für den genauen Preis.');
+    if (f.service && !datum) hinweise.push('Preis ohne Datum in der Normalsaison. Mai bis September und Dezember +10 %, Januar bis März −10 % auf die Speisen; an Markttagen (Mi/Do) und Sommer-Wochenenden gilt ein höherer Mindestumsatz – tragt euer Datum ein für den genauen Preis.');
 
     // Rabatte (auf die Speisen)
     let belegt = false;
@@ -1027,7 +1035,7 @@
       if (tage < 0) hinweise.unshift('Das Datum liegt in der Vergangenheit.');
       else if (belegt) hinweise.unshift('Dieser Tag ist laut unserem Kalender leider schon vergeben – fragt gern nach einem Alternativtermin.');
       const R = P.rabatte || {};
-      if (R.lastMinute && tage >= 0 && tage < R.lastMinute.innerhalbTage && !belegt) {
+      if (R.lastMinute && tage >= 0 && tage < R.lastMinute.innerhalbTage && !belegt && !(saison && saison.prozent < 0)) {
         const b = -Math.round(speisen * R.lastMinute.prozent) / 100;
         speisen += b; zeilen.push([`Last-Minute-Rabatt ${R.lastMinute.prozent} %${zustand.belegt ? '' : ' (sofern der Tag frei ist)'}`, b]);
         beschreibung.push('Last Minute'); hinweise.push(`Darin enthalten: ${R.lastMinute.prozent} % Last-Minute-Rabatt${zustand.belegt ? '' : ' (sofern der Tag noch frei ist)'}.`);
