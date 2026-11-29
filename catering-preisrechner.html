@@ -650,7 +650,7 @@
               <select id="calcPremium"></select>
             </div>
           </div>
-          <p class="calc-hint" id="calcGerichteHint">So zählen wir: Ein Thai Curry in veganer Variante ist ein eigenes Gericht. Andere Toppings oder vegane Varianten ohne eigenen Topf, z.&nbsp;B. beim Java Curry, zählen nicht extra.</p>
+          <p class="calc-hint" id="calcGerichteHint">Beim Foodtruck und Live-Cooking ist zusätzlich eine Veggie-Option inklusive. So zählen wir: Ein veganes Thai Curry ist ein eigenes Gericht und gilt als diese Veggie-Option. Andere Toppings oder vegane Varianten ohne eigenen Topf, z.&nbsp;B. beim Java Curry, zählen nicht extra.</p>
           <p class="calc-hint" id="calcExtrasAbholung">Vorspeisen und Desserts bei Abholung nur nach Absprache.</p>
           <div class="calc-checks" id="calcExtras">
             <label class="calc-check"><input type="checkbox" id="calcVorspeise"> <span>Vorspeise für alle Gäste <small id="calcVorspeisePreis"></small></span></label>
@@ -902,7 +902,7 @@
     gSel.innerHTML = '';
     for (let i = inkl(f); i <= maxGer(f); i++) {
       const extra = i - inkl(f);
-      gSel.add(new Option(i + (i === 1 ? ' Gericht' : ' Gerichte') + (extra ? '' : ' (inklusive)'), i));
+      gSel.add(new Option(i + (i === 1 ? ' Gericht' : ' Gerichte') + (f.veggieInklusive ? ' + Veggie-Option' : '') + (extra ? '' : ' (inklusive)'), i));
     }
     gSel.value = Math.min(Math.max(alt, inkl(f)), maxGer(f));
     fillPremium();
@@ -992,7 +992,7 @@
       const gedeckelt = basis > gaeste * kp + 0.001;
       zeilen.push([gedeckelt ? `Speisen: ${gaeste} Gäste (Staffel-Ausgleich)` : `Speisen: ${gaeste} Gäste × ${eur(kp)}`, basis]);
       const anz = +gSel.value, extra = anz - inkl(f), prem = f.service ? +$('calcPremium').value : 0;
-      beschreibung.push(`${f.name}, ${anz} ${anz === 1 ? 'Gericht' : 'Gerichte'}`);
+      beschreibung.push(`${f.name}, ${anz} ${anz === 1 ? 'Gericht' : 'Gerichte'}${f.veggieInklusive ? ' + Veggie-Option' : ''}`);
       if (extra > 0) { const b = gaeste * extra * zusatz(f); speisen += b; zeilen.push([`${extra} weitere${extra > 1 ? '' : 's'} Gericht${extra > 1 ? 'e' : ''}`, b]); }
       if (prem > 0) { const b = gaeste * prem * P.extras.rindSeafoodProPerson; speisen += b; zeilen.push([`Rind/Seafood (${prem}×)`, b]); beschreibung.push(`${prem}× Rind/Seafood`); }
     } else {
@@ -1078,7 +1078,7 @@
     // Leistungsumfang ohne Einzelbeträge: Kunden sehen, was im Preis steckt
     const drin = [], service = [], nichtDrin = ['Getränke'];
     if (f.service) {
-      drin.push(f.fingerfood ? 'Fingerfood' : `${+gSel.value} Hauptgerichte mit Jasminreis`);
+      drin.push(f.fingerfood ? 'Fingerfood' : `${+gSel.value} Hauptgerichte${f.veggieInklusive ? ' + Veggie-Option' : ''} mit Jasminreis`);
       if ($('calcVorspeise').checked) drin.push('Vorspeise');
       if ($('calcDessert').checked) drin.push('Dessert');
       if (zustand.format === 'anhaenger') drin.push('3 Stunden Ausgabe – so viel eure Gäste möchten');

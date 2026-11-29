@@ -89,23 +89,23 @@ window.RL_PREISE = {
     anhaenger: {
       name: "Foodtruck-Catering",
       kurz: "Mit unserer Knutschkugel oder dem großen Truck vor Ort, 3 Stunden Ausgabe – eure Gäste essen, so viel sie möchten.",
-      service: true, inklusiveHauptgerichte: 3,              // Felix, 29.11.2026 13:03: 3 Gerichte (veganes Thai Curry zählt als eigenes Gericht)
+      service: true, inklusiveHauptgerichte: 2, veggieInklusive: true,   // Felix, 29.11.2026 13:29: 2 Hauptgerichte + Veggie-Option inklusive
       anker: [[50, 26], [65, 25], [100, 19.5], [150, 17], [250, 16]],   // Felix 29.11.2026: 65 Gäste 25 €/P., 100 Gäste ≈ 2.300 € gesamt (Normalsaison)
       // Felix, 29.11.2026: Knutschkugel 350 €, großer Truck 550 € (ab 100 Gästen oder vielen Gerichten)
       pauschaleKlein: 350, pauschaleGross: 550,
       grossAbGaeste: 100,
-      grossAbGerichten: 4,                                    // VORSCHLAG: großer Truck ab 4 Gerichten (3 sind inklusive)
+      grossAbGerichten: 3,                                    // großer Truck ab 3 Hauptgerichten (+ Veggie-Option)
       gleitBisGaeste: 150,                                    // VORSCHLAG: Pauschale 100→150 Gäste gleitend 350→550 €
       kleinName: "Knutschkugel", grossName: "großer Truck"
     },
     livecooking: {
       name: "Live-Cooking-Station",
       kurz: "Wir kochen vor den Augen eurer Gäste an einer Wok-Station in eurer Location (Starkstrom nötig).",
-      service: true, inklusiveHauptgerichte: 3,              // wie Foodtruck-Catering
+      service: true, inklusiveHauptgerichte: 2, veggieInklusive: true,   // wie Foodtruck-Catering
       anker: [[50, 26], [65, 25], [100, 19.5], [150, 17], [250, 16]],   // wie Foodtruck-Catering
       // Felix, 29.11.2026: ohne Anhänger 200 € weniger Pauschale
       pauschaleKlein: 150, pauschaleGross: 350,
-      grossAbGaeste: 100, grossAbGerichten: 4, gleitBisGaeste: 150,
+      grossAbGaeste: 100, grossAbGerichten: 3, gleitBisGaeste: 150,
       kleinName: "kleine Station", grossName: "große Station"
     },
     buffet: {
