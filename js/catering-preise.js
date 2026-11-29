@@ -93,7 +93,7 @@ window.RL_PREISE = {
       // Felix, 29.11.2026 13:53: Curry + 1 gebratenes Gericht (+ Veggie) geht immer in der Knutschkugel,
       // ein zweites gebratenes Gericht braucht den großen Truck. Schöpfgerichte sind als Zusatz günstiger.
       gebratenMaxKlein: 1,
-      zusatzSchoepfProPerson: 2,                              // VORSCHLAG (gebratenes Zusatzgericht: extras.zusatzGerichtProPerson)
+      zusatzSchoepfProPerson: 2,                              // Felix 29.11.2026 bestätigt (gebratenes Zusatzgericht: extras.zusatzGerichtProPerson)
       kleinName: "Knutschkugel", grossName: "großer Truck"
     },
     livecooking: {

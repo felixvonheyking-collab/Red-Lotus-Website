@@ -135,6 +135,10 @@ window.RL_GERICHTE = [
     "veggie": ""
    },
    {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
     "name": "Crispy Tofu",
     "veggie": "vegetarisch"
    }
@@ -228,7 +232,7 @@ window.RL_GERICHTE = [
     "veggie": ""
    },
    {
-    "name": "vegetarisch",
+    "name": "Fried Cauliflower",
     "veggie": "vegetarisch"
    }
   ],
