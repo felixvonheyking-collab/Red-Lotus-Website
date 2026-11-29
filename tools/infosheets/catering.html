@@ -48,10 +48,10 @@
       <span class="label">So läuft Foodtruck-Catering</span>
       <h2>Frisch aus dem Truck, so viel ihr wollt</h2>
       <ul>
-        <li><span data-p="extras.inklusiveHauptgerichte"></span> Hauptgerichte nach Wahl mit Jasminreis</li>
+        <li><span data-p="formate.anhaenger.inklusiveHauptgerichte"></span> Hauptgerichte nach Wahl mit Jasminreis</li>
         <li>3 Stunden Ausgabe – eure Gäste essen, so viel sie möchten</li>
         <li>Vegane Gerichte und Gerichte ohne glutenhaltige Zutaten möglich</li>
-        <li>Geschirr &amp; Besteck sind in der Pauschale enthalten</li>
+        <li>Mehrweggeschirr &amp; Besteck inklusive – kein Müll, kein Aufpreis</li>
         <li><span class="stars">★★★★★</span> 5,0 aus 28 Google-Bewertungen</li>
       </ul>
     </section>
@@ -59,8 +59,8 @@
     <section class="box">
       <span class="label">Preise · inkl. MwSt.</span>
       <div class="price-hero"><span class="big" id="abAnhaenger"></span><span>Speisen pro Gast</span></div>
-      <table id="staffelAnhaenger"><tr><th>Gäste</th><th style="text-align:right">Speisen p.&nbsp;P.</th><th style="text-align:right">Pauschale</th></tr></table>
-      <p class="note">Die Pauschale deckt Auf- und Abbau, Personal sowie Geschirr &amp; Besteck. Im Preisrechner seht ihr den Preis pro Person mit allem.</p>
+      <table id="staffelAnhaenger"><tr><th>Gäste</th><th style="text-align:right">Speisen p.&nbsp;P.</th></tr></table>
+      <p class="note">Dazwischen sinkt der Preis gleitend in 0,50-€-Schritten. Pauschale: <b>Knutschkugel <span data-eur="formate.anhaenger.pauschaleKlein"></span></b>, <b>großer Truck <span data-eur="formate.anhaenger.pauschaleGross"></span></b> (ab <span data-p="formate.anhaenger.grossAbGaeste"></span> Gästen oder vielen Gerichten) – inklusive Personal, Auf- und Abbau sowie Mehrweggeschirr &amp; Besteck.</p>
     </section>
 
     <section class="full box">
@@ -82,10 +82,13 @@
             <td>Rind oder Seafood</td><td class="num"><span data-eur="extras.rindSeafoodProPerson"></span> p.&nbsp;P. je Gericht</td></tr>
         <tr><td>Vorspeise / Dessert</td><td class="num">je <span data-eur="extras.vorspeiseProPerson"></span> p.&nbsp;P.</td>
             <td></td>
-            <td>Anfahrt ab <span data-p="anfahrt.inklusiveKm"></span>&nbsp;km (einfache Strecke)</td><td class="num"><span data-eur="anfahrt.euroProKm"></span>/km</td></tr>
-        <tr><td>Mindestumsatz Speisen<br><small style="color:var(--dim)">Markttage Mi/Do · Fr/Sa Mai–Sep</small></td><td class="num"><span data-eur="mindestumsatzSpeisen"></span><br><span data-eur="mindestumsatzTage.0.betrag"></span> · <span data-eur="mindestumsatzTage.1.betrag"></span></td>
+            <td>Anfahrt über <span data-p="anfahrt.inklusiveKm"></span>&nbsp;km (je weiteren km)</td><td class="num"><span data-eur="anfahrt.euroProKm"></span></td></tr>
+        <tr><td>Mindestumsatz Speisen<br><small style="color:var(--dim)">Markttage Mi/Do · Fr/Sa Mai–Sep</small></td><td class="num"><span data-eur="mindestumsatzSpeisen"></span><br><span data-eur="mindestumsatzTage.0.betrag"></span></td>
             <td></td>
             <td>Anzahlung bei Buchung</td><td class="num"><span data-p="anzahlungProzent"></span>&nbsp;%</td></tr>
+        <tr><td>Frühbucher (ab <span data-p="rabatte.fruehbucher.abMonatenVorher"></span> Monate vorher, ab <span data-p="rabatte.fruehbucher.abGaeste"></span> Gästen)</td><td class="num">−<span data-p="rabatte.fruehbucher.prozent"></span>&nbsp;%</td>
+            <td></td>
+            <td>Last Minute (unter <span data-p="rabatte.lastMinute.innerhalbTage"></span> Tagen, Tag noch frei)</td><td class="num">−<span data-p="rabatte.lastMinute.prozent"></span>&nbsp;%</td></tr>
       </table>
     </section>
   </main>
@@ -137,17 +140,17 @@
         <div class="fmt-card">
           <h2>Buffet</h2>
           <div class="ab" data-ab="buffet"></div>
-          <p>Warmes Buffet mit asiatischen Klassikern, von uns aufgebaut, betreut und wieder abgeräumt.</p>
+          <p>Warmes Buffet mit drei Hauptgerichten, von uns aufgebaut, betreut und wieder abgeräumt.</p>
           <p class="fit">Passt zu: Weihnachtsfeiern, Geburtstagen, Jubiläen</p>
         </div>
         <div class="fmt-card">
           <h2>Fingerfood</h2>
           <div class="ab" data-ab="fingerfood"></div>
-          <p>Fein angerichtete Häppchen – als Empfang, für Meetings oder als Ergänzung zum Hauptgang.</p>
+          <p>Handgemachte Häppchen wie Sommerrollen und Dumplings – 6, 10 oder 14 Stück pro Gast.</p>
           <p class="fit">Passt zu: Sektempfang, Kundenterminen, Meetings</p>
         </div>
       </div>
-      <p class="note">Speisen pro Person, zzgl. Pauschale (inkl. Geschirr &amp; Personal) und Anfahrt wie auf Seite 1. Alle Formate ab <span data-p="schwelleService"></span> Gästen und kombinierbar. Ein sitzendes Mehrgangmenü stellen wir auf Anfrage zusammen.</p>
+      <p class="note">Preise für Speisen, zzgl. Pauschale (Personal, Auf-/Abbau, Mehrweggeschirr) und Anfahrt wie auf Seite 1. Alle Formate ab <span data-p="schwelleService"></span> Gästen und kombinierbar. Ein sitzendes Mehrgangmenü stellen wir auf Anfrage zusammen.</p>
     </section>
 
     <section>
@@ -165,7 +168,7 @@
       <span class="label">Kleinere Runde oder fürs Büro</span>
       <h2>Abholung &amp; Mittagstisch</h2>
       <table>
-        <tr><td><b>Abholung &amp; Rückgabe</b><br>Für <span data-p="mindestGaeste"></span> bis <span id="unterSchwelle"></span> Gäste: Ihr holt Essen und Warmhalte-Equipment in Warthausen ab, an Markttagen auch direkt am Markt – <b>ohne Pauschale</b>.</td><td class="num" id="abAbholung"></td></tr>
+        <tr><td><b>Abholung &amp; Rückgabe</b><br>Für <span data-p="mindestGaeste"></span> bis <span id="unterSchwelle"></span> Gäste, Gerichte von der Marktkarte: Ihr holt Essen und Warmhalte-Equipment ab – in Warthausen oder an Markttagen direkt am Markt. <b>Ohne Pauschale</b>, jedes weitere Gericht +<span data-eur="formate.abholung.zusatzGerichtProPerson"></span> p.&nbsp;P.</td><td class="num" id="abAbholung"></td></tr>
         <tr><td><b>Mittagstisch</b><br>Regelmäßig für euer Team – Umfang und Lieferung nach Absprache.</td><td class="num">auf Anfrage</td></tr>
       </table>
     </section>
@@ -206,18 +209,14 @@
   document.querySelectorAll('[data-p]').forEach((el) => el.textContent = get(el.dataset.p));
   document.querySelectorAll('[data-eur]').forEach((el) => el.textContent = eur(get(el.dataset.eur)));
   const f = P.formate;
-  const ab = (fm) => fm.staffel ? fm.staffel[fm.staffel.length - 1][1] : fm.preisProStueck;
+  const ab = (fm) => fm.anker ? fm.anker[fm.anker.length - 1][1] : fm.preisProStueck;
   document.getElementById('abAnhaenger').textContent = 'ab ' + eur(ab(f.anhaenger));
-  const stufe = (liste, g) => { let w = liste[0][1]; liste.forEach(([v, x]) => { if (g >= v) w = x; }); return w; };
-  const grenzen = [...new Set(f.anhaenger.staffel.map((x) => x[0]).concat(f.anhaenger.pauschale.map((x) => x[0])))].sort((x, y) => x - y);
-  document.getElementById('staffelAnhaenger').insertAdjacentHTML('beforeend', grenzen.map((von, i) => {
-    const bis = grenzen[i + 1] ? grenzen[i + 1] - 1 : P.maxGaeste;
-    return `<tr><td>${von}–${bis} Gäste</td><td class="num">${eur(stufe(f.anhaenger.staffel, von))}</td><td class="num">${eur(stufe(f.anhaenger.pauschale, von))}</td></tr>`;
-  }).join(''));
+  document.getElementById('staffelAnhaenger').insertAdjacentHTML('beforeend', f.anhaenger.anker.map(([g, p], i, a) =>
+    `<tr><td>${i === a.length - 1 ? 'ab ' + g : g} Gäste</td><td class="num">${eur(p)}</td></tr>`).join(''));
   document.querySelectorAll('[data-ab]').forEach((el) => {
     const fm = f[el.dataset.ab];
-    el.innerHTML = 'ab ' + eur(ab(fm)) + (fm.staffel ? ' <small>Speisen p. P.</small>' : ' <small>pro Stück</small>') +
-      '<br><small>Pauschale ab ' + eur(fm.pauschale[0][1]) + '</small>';
+    el.innerHTML = (fm.anker ? 'ab ' + eur(ab(fm)) + ' <small>Speisen p. P.</small>' : eur(fm.preisProStueck) + ' <small>pro Stück</small>') +
+      '<br><small>Pauschale ' + (fm.pauschaleKlein !== fm.pauschaleGross ? 'ab ' : '') + eur(fm.pauschaleKlein) + '</small>';
   });
   document.getElementById('unterSchwelle').textContent = P.schwelleService - 1;
   document.getElementById('abAbholung').textContent = 'ab ' + eur(ab(f.abholung)) + ' p. P.';

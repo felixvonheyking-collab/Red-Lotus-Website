@@ -5,103 +5,124 @@
    (tools/infosheets/catering.html). Preise in Euro, inklusive MwSt.
 
    Preismodell (Felix, 29.11.2026):
-   - Service-Formate (Anhänger, Live-Cooking, Buffet, Fingerfood):
-     Preis pro Kopf + Pauschale. Die Pauschale hängt von Format und
-     Gästezahl ab (kleiner Anhänger / wenige Gäste = weniger Aufwand
-     und Personal = niedrigere Pauschale) und enthält Geschirr & Besteck.
-     Im Ergebnis wird die Pauschale auf die Gäste umgelegt.
-   - Unterhalb von "schwelleService" Gästen nur Abholung & Rückgabe
-     (Essen und Equipment), dafür ohne Pauschale.
-   - Mittagstisch nach Absprache (kein Preis im Rechner).
+   - Service-Formate ab 60 Gästen: Speisen pro Kopf + Pauschale.
+     Die Pauschale enthält Auf-/Abbau, Personal und Mehrweggeschirr &
+     Besteck und wird im Ergebnis auf die Gäste umgelegt.
+   - Kopfpreis sinkt gleitend in 0,50-€-Schritten (Gästeregler in
+     5er-Schritten) zwischen den Ankerpunkten. Zusätzlich gilt: mehr
+     Gäste kosten nie weniger als weniger Gäste.
+   - Unter 60 Gästen Abholung & Rückgabe ohne Pauschale; Truck/Buffet
+     unter 60 auf Anfrage.
+   - Mittagstisch nach Absprache.
 
-   ⚠ ENTWURF: Alle mit "PLATZHALTER" markierten Zahlen sind NICHT
-   freigegeben. Solange entwurf: true gesetzt ist, zeigen Rechner und
-   Infosheet einen Hinweis. Nach Freigabe: Werte eintragen, entwurf: false.
+   Werte mit "VORSCHLAG" stammen von Claude und sind von Felix noch
+   nicht ausdrücklich bestätigt. Solange entwurf: true gesetzt ist,
+   zeigen Rechner und Infosheet einen Entwurfs-Hinweis.
    ===================================================================== */
 window.RL_PREISE = {
   entwurf: true,
   stand: "November 2026",
 
-  mindestGaeste: 30,            // Felix, 29.11.2026
-  schwelleService: 50,          // PLATZHALTER – darunter nur Abholung (Felix: "bei weniger Gästen")
-  maxGaeste: 300,               // darüber: individuelle Anfrage
+  mindestGaeste: 30,            // Felix, 29.11.2026 (Abholung)
+  schwelleService: 60,          // Felix, 29.11.2026: Truck/Buffet/Live-Cooking/Fingerfood ab 60 Gästen
+  maxGaeste: 300,
+  gaesteSchritt: 5,             // Felix, 29.11.2026: Regler im 5-Personen-Takt
+  preisRundung: 0.5,            // Felix, 29.11.2026: Kopfpreis in 0,50-€-Schritten
   mindestumsatzSpeisen: 1500,   // Felix, 08.11.2026 – gilt für Service-Formate
-  // Höherer Mindestumsatz an bestimmten Tagen. Gilt der höchste passende Wert.
+  anzahlungProzent: 25,         // Felix, 08.11.2026
+
+  // Höherer Mindestumsatz an bestimmten Tagen. Es gilt der höchste passende Wert.
   // wochentage: 0 = Sonntag … 3 = Mittwoch, 4 = Donnerstag, 5 = Freitag, 6 = Samstag
   mindestumsatzTage: [
     {
-      // Felix, 29.11.2026: Mi/Do stehen wir auf den Wochenmärkten Biberach und Laupheim –
-      // dort fast gleicher Umsatz, Stammkunden nicht im Stich lassen. Nur Großveranstaltungen,
-      // unter 2.000 € keine Annahme.
+      // Felix, 29.11.2026: Mi/Do Wochenmärkte Biberach und Laupheim – nur Großveranstaltungen
       name: "Markttag",
       wochentage: [3, 4], monate: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       betrag: 2000,
-      abholung: true,           // Felix, 29.11.2026: Abholung am Markt oder nachmittags/abends möglich
+      abholung: true,
       abholText: "Am Markttag könnt ihr direkt am Truck abholen (Mittwoch Biberach, Donnerstag Laupheim) oder nachmittags/abends bei uns in Warthausen. Sagt uns bitte rechtzeitig Bescheid, damit wir mehr vorkochen können.",
       text: "Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur Großveranstaltungen ab {betrag} Speisenumsatz."
     },
     {
-      // Felix, 29.11.2026: Sommer-Wochenenden sind begrenzt – ein kleines Event blockiert den
-      // Tag für ein großes; Arbeitszeit, Logistik und Nebenkosten bei 50 etwa wie bei 100 Gästen.
+      // Felix, 29.11.2026: Sommer-Wochenenden sind begrenzt
       name: "Sommer-Wochenende",
       wochentage: [5, 6], monate: [5, 6, 7, 8, 9],
-      betrag: 2000,             // Felix, 29.11.2026
+      betrag: 2000,
       abholung: true,
       text: "Freitags und samstags von Mai bis September gilt ein Mindestumsatz von {betrag} für Speisen."
     }
   ],
-  anzahlungProzent: 25,         // Felix, 08.11.2026
 
   anfahrt: {
-    inklusiveKm: 50,            // Felix, 08.11.2026: Anfahrt ab 50 km
+    inklusiveKm: 10,            // Felix, 29.11.2026: Umkreis 10 km inklusive
     euroProKm: 1.5,             // Felix, 08.11.2026: 1,50 €/km einfache Strecke
-    modus: "alle"               // PLATZHALTER – "alle": ab 51 km jeder km; "ueber": nur km über 50
+    modus: "ueber"              // VORSCHLAG: berechnet werden nur die km über 10 (kein Sprung bei 11 km)
   },
 
-  hauptsaison: {
-    monate: [5, 6, 7, 8, 9],    // Felix, 08.11.2026: Mai–September
-    zuschlagProzent: 0          // PLATZHALTER – Höhe offen
+  hauptsaison: { monate: [5, 6, 7, 8, 9], zuschlagProzent: 0 },
+
+  // Rabatte auf die Speisen (nach Mindestumsatz). VORSCHLAG – Höhe und Bedingungen
+  rabatte: {
+    fruehbucher: {
+      abMonatenVorher: 6,       // Buchung mindestens 6 Monate vor dem Event
+      prozent: 5,
+      abGaeste: 100,            // nur für große Events – kleine sollen Top-Termine nicht früh blockieren
+      text: "Frühbucher: {prozent} % auf die Speisen bei Buchung mindestens {monate} Monate vorher (ab {gaeste} Gästen)."
+    },
+    lastMinute: {
+      innerhalbTage: 30,        // Event in weniger als 30 Tagen und der Tag ist noch frei
+      prozent: 10,
+      text: "Last Minute: {prozent} % auf die Speisen, wenn euer Termin in weniger als {tage} Tagen liegt und der Tag noch frei ist."
+    }
   },
 
-  // staffel:    [ab Gäste, Euro pro Person für die Speisen]
-  // pauschale:  [ab Gäste, Euro pro Event] – enthält Auf-/Abbau, Personal, Geschirr & Besteck
+  // Anker für den gleitenden Kopfpreis: [Gäste, Euro pro Person für die Speisen]
+  // Zwischen den Ankern wird linear verlaufen und auf 0,50 € gerundet.
   formate: {
     anhaenger: {
       name: "Foodtruck-Catering",
       kurz: "Mit unserer Knutschkugel oder dem großen Truck vor Ort, 3 Stunden Ausgabe – eure Gäste essen, so viel sie möchten.",
-      service: true, hauptgerichte: true,
-      staffel:   [[50, 24], [150, 23], [250, 22]],           // PLATZHALTER – "Preis pro Kopf höher"
-      pauschale: [[50, 350], [100, 550], [150, 750]],         // PLATZHALTER – bis 99 Gäste Knutschkugel, darüber großer Truck?
-      pauschaleHinweis: "bis 99 Gäste mit der Knutschkugel, darüber mit dem großen Truck" // PLATZHALTER
+      service: true, inklusiveHauptgerichte: 2,
+      anker: [[60, 27], [100, 24], [150, 21], [250, 20]],   // Felix, 29.11.2026
+      // Felix, 29.11.2026: Knutschkugel 350 €, großer Truck 550 € (ab 100 Gästen oder vielen Gerichten)
+      pauschaleKlein: 350, pauschaleGross: 550,
+      grossAbGaeste: 100,
+      grossAbGerichten: 3,                                    // VORSCHLAG – "viele Gerichte"
+      kleinName: "Knutschkugel", grossName: "großer Truck"
     },
     livecooking: {
       name: "Live-Cooking-Station",
-      kurz: "Wir kochen vor den Augen eurer Gäste an einer Wok-Station in eurer Location.",
-      service: true, hauptgerichte: true,
-      staffel:   [[50, 26], [150, 25], [250, 24]],           // PLATZHALTER
-      pauschale: [[50, 450], [100, 650], [150, 850]]          // PLATZHALTER
+      kurz: "Wir kochen vor den Augen eurer Gäste an einer Wok-Station in eurer Location (Starkstrom nötig).",
+      service: true, inklusiveHauptgerichte: 2,
+      anker: [[60, 27], [100, 24], [150, 21], [250, 20]],   // wie Anhänger-Catering
+      // Felix, 29.11.2026: ohne Anhänger 200 € weniger Pauschale
+      pauschaleKlein: 150, pauschaleGross: 350,
+      grossAbGaeste: 100, grossAbGerichten: 3,
+      kleinName: "kleine Station", grossName: "große Station"
     },
     buffet: {
       name: "Buffet",
-      kurz: "Warmes Buffet, von uns aufgebaut, betreut und am Ende wieder abgeräumt.",
-      service: true, hauptgerichte: true,
-      staffel:   [[50, 24], [150, 23], [250, 22]],           // PLATZHALTER
-      pauschale: [[50, 350], [100, 550], [150, 750]]          // PLATZHALTER
+      kurz: "Warmes Buffet mit drei Hauptgerichten, von uns aufgebaut, betreut und am Ende wieder abgeräumt.",
+      service: true, inklusiveHauptgerichte: 3,              // Felix bestätigt Vorschlag, 29.11.2026
+      anker: [[60, 30], [100, 27], [150, 24], [250, 23]],   // Felix bestätigt Vorschlag, 29.11.2026
+      pauschaleKlein: 550, pauschaleGross: 550
     },
     fingerfood: {
       name: "Fingerfood",
-      kurz: "Fein angerichtete Häppchen für Empfang, Meeting oder als Ergänzung.",
-      service: true, hauptgerichte: false,
-      stueckOptionen: [6, 8, 10],                             // PLATZHALTER
-      preisProStueck: 2.8,                                    // PLATZHALTER
-      pauschale: [[50, 250], [100, 400], [150, 550]]          // PLATZHALTER
+      kurz: "Handgemachte Häppchen wie Sommerrollen, Dumplings und Miang Kham – für Empfang, Meeting oder als Ergänzung.",
+      service: true, fingerfood: true,
+      stueckOptionen: [[6, "6 Stück – Sektempfang"], [10, "10 Stück – Stehempfang"], [14, "14 Stück – als Hauptmahlzeit"]],
+      preisProStueck: 3,                                      // Felix bestätigt Vorschlag, 29.11.2026
+      pauschaleKlein: 350, pauschaleGross: 350
     },
     abholung: {
       name: "Abholung & Rückgabe",
-      kurz: "Ihr holt Essen und Warmhalte-Equipment in Warthausen ab – an Markttagen auch direkt am Markt – und bringt das Equipment zurück. Ohne Pauschale.",
-      service: false, hauptgerichte: true,
-      staffel:   [[30, 18], [80, 17], [150, 16]],            // PLATZHALTER
-      einwegProPerson: 1.5                                    // PLATZHALTER – Einweggeschirr & Besteck optional
+      kurz: "Gerichte von unserer Marktkarte: Ihr holt Essen und Warmhalte-Equipment in Warthausen ab – an Markttagen auch direkt am Markt – und bringt das Equipment zurück. Ohne Pauschale.",
+      service: false, inklusiveHauptgerichte: 1,
+      anker: [[30, 12]],                                      // Felix, 29.11.2026: ab 12 € mit einem Gericht
+      zusatzGerichtProPerson: 2,                              // Felix, 29.11.2026: +2 € je weiteres Marktgericht
+      maxHauptgerichte: 3,
+      einwegProPerson: 0.5                                    // Felix, 29.11.2026: Einweg 0,50 € pro Teller & Besteck
     }
   },
 
@@ -111,11 +132,24 @@ window.RL_PREISE = {
   },
 
   extras: {
-    inklusiveHauptgerichte: 2,   // Felix, 08.11.2026: 2 Hauptgerichte inklusive (mit Jasminreis)
     maxHauptgerichte: 4,
-    zusatzGerichtProPerson: 4,   // PLATZHALTER
+    zusatzGerichtProPerson: 4,   // VORSCHLAG – weiteres Hauptgericht bei Service-Formaten
     rindSeafoodProPerson: 3,     // Felix, 08.11.2026: +3 € pro Person je Gericht
-    vorspeiseProPerson: 4,       // PLATZHALTER
-    dessertProPerson: 4          // PLATZHALTER
+    vorspeiseProPerson: 4,       // VORSCHLAG
+    dessertProPerson: 4          // VORSCHLAG
   }
+};
+
+// Gleitender Kopfpreis: linear zwischen den Ankern, gerundet auf preisRundung.
+window.RL_KOPFPREIS = function (format, gaeste) {
+  const P = window.RL_PREISE, a = format.anker;
+  if (!a) return null;
+  let roh = a[a.length - 1][1];
+  if (gaeste <= a[0][0]) roh = a[0][1];
+  else for (let i = 0; i < a.length - 1; i++) {
+    const [g1, p1] = a[i], [g2, p2] = a[i + 1];
+    if (gaeste >= g1 && gaeste <= g2) { roh = p1 + (p2 - p1) * (gaeste - g1) / (g2 - g1); break; }
+  }
+  const r = P.preisRundung || 0.5;
+  return Math.round(roh / r) * r;
 };

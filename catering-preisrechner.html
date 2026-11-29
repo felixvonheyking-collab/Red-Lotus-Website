@@ -590,7 +590,7 @@
   <div class="wrap">
     <span class="breadcrumb"><a href="/">Start</a> · <a href="catering.html">Catering</a> · Preisrechner</span>
     <h1>Catering-Preisrechner</h1>
-    <p class="lead">In zwei Minuten zum unverbindlichen Richtpreis für euer asiatisches Catering: Format wählen, Gästezahl und Entfernung eintragen, fertig. Ab 30 Gästen, im Umkreis von rund 150&nbsp;km um Biberach.</p>
+    <p class="lead">In zwei Minuten zum unverbindlichen Richtpreis für euer asiatisches Catering: Format wählen, Gästezahl und Datum eintragen, fertig. Catering vor Ort ab 60 Gästen, Abholung ab 30 – im Umkreis von rund 150&nbsp;km um Biberach.</p>
   </div>
 </section>
 
@@ -625,7 +625,8 @@
               <select id="calcPremium"></select>
             </div>
           </div>
-          <div class="calc-checks">
+          <p class="calc-hint" id="calcExtrasAbholung">Vorspeisen und Desserts bei Abholung nur nach Absprache.</p>
+          <div class="calc-checks" id="calcExtras">
             <label class="calc-check"><input type="checkbox" id="calcVorspeise"> <span>Vorspeise für alle Gäste <small id="calcVorspeisePreis"></small></span></label>
             <label class="calc-check"><input type="checkbox" id="calcDessert"> <span>Dessert für alle Gäste <small id="calcDessertPreis"></small></span></label>
           </div>
@@ -633,7 +634,7 @@
 
         <fieldset class="calc-step">
           <legend><span class="calc-n">4</span> Geschirr</legend>
-          <p class="calc-hint" id="calcGeschirrService">Geschirr und Besteck sind in der Pauschale enthalten.</p>
+          <p class="calc-hint" id="calcGeschirrService">Mehrweggeschirr und Besteck sind in der Pauschale enthalten – kein Müll, kein Aufpreis.</p>
           <div class="calc-checks" id="calcGeschirrAbholung">
             <label class="calc-check"><input type="checkbox" id="calcEinweg"> <span>Einweggeschirr &amp; Besteck dazu <small id="calcEinwegPreis"></small></span></label>
           </div>
@@ -645,14 +646,14 @@
           <div class="calc-grid2" id="calcOrtFelder">
             <div class="field" id="calcKmFeld">
               <label for="calcKm">Entfernung ab Warthausen (km, einfach)</label>
-              <input type="number" id="calcKm" min="0" max="400" step="1" value="20" inputmode="numeric">
+              <input type="number" id="calcKm" min="0" max="400" step="1" value="10" inputmode="numeric">
             </div>
             <div class="field">
               <label for="calcDatum">Datum (optional)</label>
               <input type="date" id="calcDatum">
             </div>
           </div>
-          <p class="calc-hint" id="calcKmHint">Biberach ca. 5&nbsp;km, Laupheim ca. 15&nbsp;km, Ulm ca. 45&nbsp;km, Ravensburg ca. 55&nbsp;km. Bis <span id="calcFreiKm"></span>&nbsp;km ist die Anfahrt inklusive.</p>
+          <p class="calc-hint" id="calcKmHint">Biberach ca. 5&nbsp;km, Laupheim ca. 15&nbsp;km, Ulm ca. 45&nbsp;km, Ravensburg ca. 55&nbsp;km. Bis <span id="calcFreiKm"></span>&nbsp;km ist die Anfahrt inklusive, darüber 1,50&nbsp;€ je weiteren Kilometer.</p>
         </fieldset>
       </form>
 
@@ -815,68 +816,92 @@
   // =====================================================================
   // Catering-Preisrechner. Preise kommen ausschließlich aus
   // js/catering-preise.js (window.RL_PREISE) – hier keine Zahlen eintragen.
-  // Modell: Speisen pro Kopf + Pauschale (inkl. Geschirr), Pauschale wird
-  // auf die Gäste umgelegt. Unter P.schwelleService Gästen nur Abholung.
   // =====================================================================
   const P = window.RL_PREISE;
+  const kopfpreis = window.RL_KOPFPREIS;
   const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
   const $ = (id) => document.getElementById(id);
-  const zustand = { format: 'anhaenger' };
-  const stufe = (liste, gaeste) => { let w = liste[0][1]; liste.forEach(([ab, v]) => { if (gaeste >= ab) w = v; }); return w; };
-  const ab = (f) => f.staffel ? f.staffel[f.staffel.length - 1][1] : f.preisProStueck;
+  const zustand = { format: 'anhaenger', belegt: null };
+  const ab = (f) => f.anker ? f.anker[f.anker.length - 1][1] : f.preisProStueck;
+  const inkl = (f) => f.inklusiveHauptgerichte || 0;
+  const maxGer = (f) => f.maxHauptgerichte || P.extras.maxHauptgerichte;
+  const zusatz = (f) => f.zusatzGerichtProPerson != null ? f.zusatzGerichtProPerson : P.extras.zusatzGerichtProPerson;
 
   if (P.entwurf) {
     const box = document.createElement('div');
     box.className = 'calc-draft';
-    box.textContent = 'Vorschau: Die Preise in diesem Rechner sind noch Platzhalter und nicht freigegeben.';
+    box.textContent = 'Vorschau: Einige Preise in diesem Rechner sind noch nicht freigegeben.';
     document.querySelector('#rechner .wrap').prepend(box);
   }
 
-  // Formate als Auswahlkarten (inkl. Mittagstisch auf Anfrage)
+  // ---- Verfügbarkeit aus dem Eventkalender (Firestore-Collection "website",
+  // Dokumenttyp "verfuegbarkeit", Feld "belegt": ["JJJJ-MM-TT", …]).
+  // Nur belegte Daten, keine Kundendaten. Fehlt das Dokument, bleibt die
+  // Verfügbarkeit "unbekannt" und der Rechner sagt "sofern der Tag frei ist".
+  const FIRESTORE_KONFIG = { projektId: 'red-lotus-eventkalender', datenbank: 'default', schluessel: 'AIzaSyA0y6NWpF3N7241mA72Cj-gU_pvbqpNdD4' };
+  (async () => {
+    try {
+      const url = `https://firestore.googleapis.com/v1/projects/${FIRESTORE_KONFIG.projektId}/databases/${FIRESTORE_KONFIG.datenbank}/documents:runQuery?key=${FIRESTORE_KONFIG.schluessel}`;
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'website' }],
+          where: { fieldFilter: { field: { fieldPath: 'type' }, op: 'EQUAL', value: { stringValue: 'verfuegbarkeit' } } } } }) });
+      if (!res.ok) return;
+      const daten = await res.json();
+      const doc = (daten.find((d) => d.document) || {}).document;
+      const werte = doc && doc.fields && doc.fields.belegt && doc.fields.belegt.arrayValue && doc.fields.belegt.arrayValue.values;
+      if (werte) { zustand.belegt = new Set(werte.map((v) => v.stringValue)); rechne(); }
+    } catch (e) { /* lautlos: Verfügbarkeit unbekannt */ }
+  })();
+
+  // ---- Formate als Auswahlkarten (inkl. Mittagstisch auf Anfrage)
   const fWrap = $('calcFormats');
-  const karten = Object.entries(P.formate).concat([['mittagstisch', P.mittagstisch]]);
-  karten.forEach(([key, f]) => {
+  Object.entries(P.formate).concat([['mittagstisch', P.mittagstisch]]).forEach(([key, f]) => {
     let preis = 'nach Absprache';
-    if (f.staffel) preis = 'Speisen ab ' + eur(ab(f)) + ' pro Person';
-    else if (f.preisProStueck) preis = 'ab ' + eur(f.preisProStueck) + ' pro Stück';
-    const zusatz = f.service ? ` · ab ${P.schwelleService} Gästen` : (key === 'abholung' ? ' · ohne Pauschale' : '');
+    if (f.anker) preis = 'ab ' + eur(ab(f)) + ' pro Person' + (f.service ? ' + Pauschale' : '');
+    else if (f.preisProStueck) preis = eur(f.preisProStueck) + ' pro Stück + Pauschale';
+    const zus = f.service ? ` · ab ${P.schwelleService} Gästen` : (key === 'abholung' ? ` · ab ${P.mindestGaeste} Gästen` : '');
     const label = document.createElement('label');
     label.className = 'calc-format';
     label.dataset.key = key;
     label.innerHTML = `<input type="radio" name="format" value="${key}" ${key === zustand.format ? 'checked' : ''}>
-      <span class="calc-format-body"><b>${f.name}</b><span>${f.kurz}</span>
-      <em>${preis}${zusatz}</em></span>`;
+      <span class="calc-format-body"><b>${f.name}</b><span>${f.kurz}</span><em>${preis}${zus}</em></span>`;
     fWrap.appendChild(label);
   });
 
-  // Auswahllisten füllen
   const gSel = $('calcGerichte');
-  for (let i = P.extras.inklusiveHauptgerichte; i <= P.extras.maxHauptgerichte; i++) {
-    const extra = i - P.extras.inklusiveHauptgerichte;
-    gSel.add(new Option(i + ' Gerichte' + (extra ? ` (+${eur(extra * P.extras.zusatzGerichtProPerson)} p. P.)` : ' (inklusive)'), i));
+  function fillGerichte() {
+    const f = P.formate[zustand.format]; if (!f || f.fingerfood) return;
+    const alt = +gSel.value || inkl(f);
+    gSel.innerHTML = '';
+    for (let i = inkl(f); i <= maxGer(f); i++) {
+      const extra = i - inkl(f);
+      gSel.add(new Option(i + (i === 1 ? ' Gericht' : ' Gerichte') + (extra ? ` (+${eur(extra * zusatz(f))} p. P.)` : ' (inklusive)'), i));
+    }
+    gSel.value = Math.min(Math.max(alt, inkl(f)), maxGer(f));
+    fillPremium();
   }
-  const fillPremium = () => {
+  function fillPremium() {
     const pSel = $('calcPremium'), alt = +pSel.value || 0;
     pSel.innerHTML = '';
     for (let i = 0; i <= +gSel.value; i++) pSel.add(new Option(i === 0 ? 'keins' : `${i} (+${eur(i * P.extras.rindSeafoodProPerson)} p. P.)`, i));
     pSel.value = Math.min(alt, +gSel.value);
-  };
-  fillPremium();
+  }
   $('calcVorspeisePreis').textContent = '+' + eur(P.extras.vorspeiseProPerson) + ' p. P.';
   $('calcDessertPreis').textContent = '+' + eur(P.extras.dessertProPerson) + ' p. P.';
   $('calcEinwegPreis').textContent = '+' + eur(P.formate.abholung.einwegProPerson) + ' p. P.';
   $('calcFreiKm').textContent = P.anfahrt.inklusiveKm;
   $('calcAnzahlung').textContent = P.anzahlungProzent;
-  ['calcGaesteRange', 'calcGaeste'].forEach((id) => { $(id).min = P.mindestGaeste; $(id).max = P.maxGaeste; });
+  ['calcGaesteRange', 'calcGaeste'].forEach((id) => { $(id).min = P.mindestGaeste; $(id).max = P.maxGaeste; $(id).step = P.gaesteSchritt; });
+  $('calcGaeste').step = 1;
 
   // Fingerfood: Stückzahl statt Hauptgerichte
   const ffRow = document.createElement('div');
   ffRow.className = 'field';
   ffRow.id = 'calcFingerfoodRow';
-  ffRow.innerHTML = '<label for="calcStueck">Stück pro Gast</label><select id="calcStueck"></select>';
+  ffRow.innerHTML = '<label for="calcStueck">Menge pro Gast</label><select id="calcStueck"></select>';
   $('calcStepGerichte').insertBefore(ffRow, $('calcStepGerichte').querySelector('.calc-grid2'));
-  (P.formate.fingerfood.stueckOptionen || []).forEach((n) => $('calcStueck').add(new Option(n + ' Stück', n)));
-  $('calcStueck').selectedIndex = Math.min(1, $('calcStueck').options.length - 1);
+  P.formate.fingerfood.stueckOptionen.forEach(([n, t]) => $('calcStueck').add(new Option(t, n)));
+  $('calcStueck').selectedIndex = 1;
 
   function gaesteLesen() {
     const roh = Math.round(+$('calcGaeste').value || 0);
@@ -896,10 +921,19 @@
     if (klein && P.formate[zustand.format] && P.formate[zustand.format].service) {
       zustand.format = 'abholung';
       document.querySelector('input[name="format"][value="abholung"]').checked = true;
+      fillGerichte();
     }
     $('calcGaesteHint').textContent = klein
-      ? `Unter ${P.schwelleService} Gästen bieten wir Abholung & Rückgabe an – ohne Pauschale. Ab ${P.schwelleService} Gästen kommen wir mit Truck, Buffet oder Live-Cooking zu euch.`
+      ? `Unter ${P.schwelleService} Gästen bieten wir Abholung & Rückgabe an – ohne Pauschale. Truck, Buffet oder Live-Cooking für kleinere Runden gern auf Anfrage.`
       : `Mindestens ${P.mindestGaeste} Gäste. Mehr als ${P.maxGaeste}? Fragt uns direkt an.`;
+  }
+
+  // Speisen-Grundbetrag: Kopfpreis × Gäste, aber nie weniger als bei weniger Gästen
+  function speisenBasis(f, gaeste) {
+    let best = 0;
+    const start = f.anker[0][0];
+    for (let k = Math.min(start, gaeste); k <= gaeste; k++) best = Math.max(best, k * kopfpreis(f, k));
+    return best;
   }
 
   function rechne() {
@@ -918,36 +952,31 @@
     const { roh, gaeste } = gaesteLesen();
     const km = Math.max(0, Math.round(+$('calcKm').value || 0));
     const datum = $('calcDatum').value;
-    const zeilen = [];
+    const zeilen = [], hinweise = [], beschreibung = [];
     let speisen = 0;
-    const beschreibung = [];
 
-    if (f.hauptgerichte) {
-      const pp = stufe(f.staffel, gaeste);
-      const anz = +gSel.value, extra = anz - P.extras.inklusiveHauptgerichte, prem = +$('calcPremium').value;
-      speisen += gaeste * pp;
-      zeilen.push([`Speisen: ${gaeste} Gäste × ${eur(pp)}`, gaeste * pp]);
-      beschreibung.push(`${f.name}, ${anz} Hauptgerichte mit Jasminreis`);
-      if (extra > 0) { const b = gaeste * extra * P.extras.zusatzGerichtProPerson; speisen += b; zeilen.push([`${extra} weitere${extra > 1 ? '' : 's'} Gericht${extra > 1 ? 'e' : ''}`, b]); }
+    if (!f.fingerfood) {
+      const basis = speisenBasis(f, gaeste);
+      const kp = kopfpreis(f, gaeste);
+      speisen += basis;
+      const gedeckelt = basis > gaeste * kp + 0.001;
+      zeilen.push([gedeckelt ? `Speisen: ${gaeste} Gäste (Staffel-Ausgleich)` : `Speisen: ${gaeste} Gäste × ${eur(kp)}`, basis]);
+      const anz = +gSel.value, extra = anz - inkl(f), prem = f.service ? +$('calcPremium').value : 0;
+      beschreibung.push(`${f.name}, ${anz} ${anz === 1 ? 'Gericht' : 'Gerichte'}`);
+      if (extra > 0) { const b = gaeste * extra * zusatz(f); speisen += b; zeilen.push([`${extra} weitere${extra > 1 ? '' : 's'} Gericht${extra > 1 ? 'e' : ''}`, b]); }
       if (prem > 0) { const b = gaeste * prem * P.extras.rindSeafoodProPerson; speisen += b; zeilen.push([`Rind/Seafood (${prem}×)`, b]); beschreibung.push(`${prem}× Rind/Seafood`); }
     } else {
       const st = +$('calcStueck').value, b = gaeste * st * f.preisProStueck;
       speisen += b;
-      zeilen.push([`Fingerfood: ${gaeste} Gäste × ${st} Stück`, b]);
+      zeilen.push([`Fingerfood: ${gaeste} Gäste × ${st} Stück × ${eur(f.preisProStueck)}`, b]);
       beschreibung.push(`${f.name}, ${st} Stück pro Gast`);
     }
-    if ($('calcVorspeise').checked) { const b = gaeste * P.extras.vorspeiseProPerson; speisen += b; zeilen.push(['Vorspeise', b]); beschreibung.push('Vorspeise'); }
-    if ($('calcDessert').checked) { const b = gaeste * P.extras.dessertProPerson; speisen += b; zeilen.push(['Dessert', b]); beschreibung.push('Dessert'); }
+    if (f.service && $('calcVorspeise').checked) { const b = gaeste * P.extras.vorspeiseProPerson; speisen += b; zeilen.push(['Vorspeise', b]); beschreibung.push('Vorspeise'); }
+    if (f.service && $('calcDessert').checked) { const b = gaeste * P.extras.dessertProPerson; speisen += b; zeilen.push(['Dessert', b]); beschreibung.push('Dessert'); }
 
-    if (datum && P.hauptsaison.zuschlagProzent > 0 && P.hauptsaison.monate.includes(+datum.slice(5, 7))) {
-      const b = speisen * P.hauptsaison.zuschlagProzent / 100;
-      speisen += b; zeilen.push([`Hauptsaison-Zuschlag ${P.hauptsaison.zuschlagProzent} %`, b]);
-    }
-    const hinweise = [];
     // Mindestumsatz je nach Tag (Markttage Mi/Do, Sommer-Wochenenden) – höchster Wert gilt
     const tag = datum ? new Date(datum + 'T12:00:00') : null;
-    const regeln = (P.mindestumsatzTage || []).filter((r) => tag && r.monate.includes(tag.getMonth() + 1) && r.wochentage.includes(tag.getDay()));
-    const regel = regeln.sort((x, y) => y.betrag - x.betrag)[0];
+    const regel = (P.mindestumsatzTage || []).filter((r) => tag && r.monate.includes(tag.getMonth() + 1) && r.wochentage.includes(tag.getDay())).sort((x, y) => y.betrag - x.betrag)[0];
     const mindest = Math.max(P.mindestumsatzSpeisen, regel ? regel.betrag : 0);
     if (regel && f.service) hinweise.push(regel.text.replace('{betrag}', eur(regel.betrag)));
     if (regel && !f.service && regel.abholText) hinweise.push(regel.abholText);
@@ -957,35 +986,58 @@
       speisen = mindest;
     }
     if (f.service && !datum) hinweise.push('An Markttagen (Mi/Do) und Sommer-Wochenenden gilt ein höherer Mindestumsatz – tragt euer Datum ein für den genauen Preis.');
+
+    // Rabatte (auf die Speisen)
+    let belegt = false;
+    if (tag) {
+      const heute = new Date(); heute.setHours(0, 0, 0, 0);
+      const tage = Math.round((tag - heute) / 86400000);
+      belegt = !!(zustand.belegt && zustand.belegt.has(datum));
+      if (tage < 0) hinweise.unshift('Das Datum liegt in der Vergangenheit.');
+      else if (belegt) hinweise.unshift('Dieser Tag ist laut unserem Kalender leider schon vergeben – fragt gern nach einem Alternativtermin.');
+      const R = P.rabatte || {};
+      if (R.lastMinute && tage >= 0 && tage < R.lastMinute.innerhalbTage && !belegt) {
+        const b = -Math.round(speisen * R.lastMinute.prozent) / 100;
+        speisen += b; zeilen.push([`Last-Minute-Rabatt ${R.lastMinute.prozent} %${zustand.belegt ? '' : ' (sofern der Tag frei ist)'}`, b]);
+        beschreibung.push('Last Minute');
+      } else if (R.fruehbucher && f.service && gaeste >= R.fruehbucher.abGaeste) {
+        const grenze = new Date(heute); grenze.setMonth(grenze.getMonth() + R.fruehbucher.abMonatenVorher);
+        if (tag >= grenze && !belegt) {
+          const b = -Math.round(speisen * R.fruehbucher.prozent) / 100;
+          speisen += b; zeilen.push([`Frühbucher-Rabatt ${R.fruehbucher.prozent} %`, b]);
+          beschreibung.push('Frühbucher');
+        }
+      }
+    }
+
     let gesamt = speisen;
     if (f.service) {
-      const pau = stufe(f.pauschale, gaeste);
+      const gross = f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || (+gSel.value) >= (f.grossAbGerichten || Infinity));
+      const pau = gross ? f.pauschaleGross : f.pauschaleKlein;
       gesamt += pau;
-      zeilen.push([`Pauschale inkl. Geschirr &amp; Personal (${eur(Math.round(pau / gaeste * 100) / 100)} p. P.)`, pau]);
-      beschreibung.push('Geschirr inklusive');
+      const wer = f.kleinName ? ` – ${gross ? f.grossName : f.kleinName}` : '';
+      zeilen.push([`Pauschale${wer} (Personal, Auf-/Abbau, Mehrweggeschirr) · ${eur(Math.round(pau / gaeste * 100) / 100)} p. P.`, pau]);
       if (km > P.anfahrt.inklusiveKm) {
         const kmB = P.anfahrt.modus === 'ueber' ? km - P.anfahrt.inklusiveKm : km;
         const b = kmB * P.anfahrt.euroProKm;
         gesamt += b; zeilen.push([`Anfahrt (${kmB} km × ${eur(P.anfahrt.euroProKm)})`, b]);
       } else zeilen.push([`Anfahrt bis ${P.anfahrt.inklusiveKm} km`, 0]);
-      if (f.pauschaleHinweis) hinweise.push('Pauschale ' + f.pauschaleHinweis + '.');
     } else {
-      if ($('calcEinweg').checked) { const b = gaeste * f.einwegProPerson; gesamt += b; zeilen.push(['Einweggeschirr &amp; Besteck', b]); beschreibung.push('Einweggeschirr'); }
+      if ($('calcEinweg').checked) { const b = gaeste * f.einwegProPerson; gesamt += b; zeilen.push(['Einweggeschirr & Besteck', b]); beschreibung.push('Einweggeschirr'); }
       zeilen.push(['Pauschale und Anfahrt (Abholung)', 'entfällt']);
-      beschreibung.push('Abholung in Warthausen');
+      beschreibung.push('Abholung');
     }
     if (roh < P.mindestGaeste) hinweise.unshift(`Wir catern ab ${P.mindestGaeste} Gästen – gerechnet mit ${P.mindestGaeste}.`);
     if (roh > P.maxGaeste) hinweise.unshift(`Mehr als ${P.maxGaeste} Gäste? Fragt uns direkt an – gerechnet mit ${P.maxGaeste}.`);
 
-    const gesperrt = !!(!f.service && regel && regel.abholung === false);
     const proKopf = Math.round(gesamt / gaeste * 10) / 10;
     $('calcLabel').textContent = f.service ? 'Euer Richtpreis pro Person – alles inklusive' : 'Euer Richtpreis pro Person';
-    $('calcPP').textContent = gesperrt ? 'nicht möglich' : eur(proKopf);
-    $('calcTotal').textContent = gesperrt ? 'An Markttagen keine Abholung' : `Gesamt ca. ${eur(Math.round(gesamt))} für ${gaeste} Gäste`;
+    $('calcPP').textContent = eur(proKopf);
+    $('calcTotal').textContent = `Gesamt ca. ${eur(Math.round(gesamt))} für ${gaeste} Gäste`;
     $('calcTable').innerHTML = zeilen.map(([t, b]) => `<tr><td>${t}</td><td>${typeof b === 'string' ? b : b === 0 ? 'inklusive' : eur(Math.round(b * 100) / 100)}</td></tr>`).join('');
     $('calcNote').textContent = hinweise.join(' ');
     zustand.ergebnis = { gaeste, km: f.service ? km : 0, datum, gesamt: Math.round(gesamt), proKopf, beschreibung: beschreibung.join(', ') };
-    $('calcRecap').innerHTML = `<b>Eure Auswahl:</b> ${zustand.ergebnis.beschreibung}, ${gaeste} Gäste${f.service ? ', ' + km + ' km' : ''}${datum ? ', ' + new Date(datum).toLocaleDateString('de-DE') : ''} – Richtpreis ${eur(proKopf)} pro Person (gesamt ${eur(zustand.ergebnis.gesamt)})`;
+    $('calcRecap').innerHTML = `<b>Eure Auswahl:</b> ${zustand.ergebnis.beschreibung}, ${gaeste} Gäste${f.service ? ', ' + km + ' km' : ''}${datum ? ', ' + new Date(datum + 'T12:00:00').toLocaleDateString('de-DE') : ''} – Richtpreis ${eur(proKopf)} pro Person (gesamt ${eur(zustand.ergebnis.gesamt)})`;
   }
 
   function ansicht() {
@@ -994,8 +1046,11 @@
     ['calcStepGaeste', 'calcStepGerichte'].forEach((id) => $(id).hidden = mittag);
     document.querySelectorAll('.calc-step').forEach((fs, i) => { if (i >= 3) fs.hidden = mittag; });
     if (mittag) return rechne();
-    document.querySelector('#calcStepGerichte .calc-grid2').hidden = !f.hauptgerichte;
-    $('calcFingerfoodRow').hidden = f.hauptgerichte;
+    document.querySelector('#calcStepGerichte .calc-grid2').hidden = !!f.fingerfood;
+    $('calcPremium').closest('.field').hidden = !f.service;
+    $('calcFingerfoodRow').hidden = !f.fingerfood;
+    $('calcExtras').hidden = !f.service;
+    $('calcExtrasAbholung').hidden = f.service;
     $('calcGeschirrService').hidden = !f.service;
     $('calcGeschirrAbholung').hidden = f.service;
     $('calcOrtAbholung').hidden = f.service;
@@ -1008,10 +1063,11 @@
     if (e.target.id === 'calcGaesteRange') $('calcGaeste').value = e.target.value;
     if (e.target.id === 'calcGaeste') $('calcGaesteRange').value = e.target.value;
     if (e.target.id === 'calcGerichte') fillPremium();
-    if (e.target.name === 'format') zustand.format = e.target.value;
+    if (e.target.name === 'format') { zustand.format = e.target.value; fillGerichte(); }
     if (e.target.id === 'calcGaeste' || e.target.id === 'calcGaesteRange') formateFreigeben();
     ansicht();
   });
+  fillGerichte();
   formateFreigeben();
   ansicht();
 
