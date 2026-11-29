@@ -13,7 +13,7 @@ from PIL import Image
 
 HIER = pathlib.Path(__file__).resolve().parent
 ROOT = HIER.parent.parent
-ABSCHNITTE = ['vorspeisen', 'currys', 'nudeln', 'wok', 'reis', 'salate', 'suppe', 'dessert']
+ABSCHNITTE = ['vorspeisen', 'currys', 'nudeln', 'wok', 'reis', 'streetfood', 'salate', 'suppe', 'dessert']
 MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
 
 

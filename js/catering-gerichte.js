@@ -240,5 +240,22 @@ window.RL_GERICHTE = [
   "art": "schoepf",
   "veggie": "vegetarisch",
   "veggieImTopf": true
+ },
+ {
+  "name": "Pineapple Fried Rice",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Crispy Tofu",
+    "veggie": ""
+   }
+  ],
+  "kategorie": "Streetfood",
+  "art": "gebraten",
+  "veggie": "",
+  "veggieImTopf": false
  }
 ];
