@@ -2,6 +2,16 @@
 window.RL_GERICHTE = [
  {
   "name": "Grünes Thai Curry",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Süßkartoffel",
+    "veggie": "vegan"
+   }
+  ],
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
@@ -9,6 +19,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Gelbes Thai Curry",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Süßkartoffel",
+    "veggie": "vegan"
+   }
+  ],
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
@@ -16,6 +36,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Panang Thai Curry",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Süßkartoffel",
+    "veggie": "vegan"
+   }
+  ],
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
@@ -23,6 +53,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Massaman Thai Curry",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Süßkartoffel",
+    "veggie": "vegan"
+   }
+  ],
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
@@ -30,6 +70,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Nepalesisches Pilzcurry",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "extra Gemüse",
+    "veggie": "vegan"
+   }
+  ],
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
@@ -37,6 +87,7 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Java Curry",
+  "varianten": [],
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
@@ -44,6 +95,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Pad Thai",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Crispy Tofu",
+    "veggie": "vegetarisch"
+   }
+  ],
   "kategorie": "Nudelgerichte",
   "art": "gebraten",
   "veggie": "vegetarisch",
@@ -51,6 +112,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Yakisoba",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Crispy Tofu",
+    "veggie": "vegan"
+   }
+  ],
   "kategorie": "Nudelgerichte",
   "art": "gebraten",
   "veggie": "vegan",
@@ -58,6 +129,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Kimchi-Bacon Udonnudeln",
+  "varianten": [
+   {
+    "name": "Bacon",
+    "veggie": ""
+   },
+   {
+    "name": "Crispy Tofu",
+    "veggie": "vegetarisch"
+   }
+  ],
   "kategorie": "Nudelgerichte",
   "art": "gebraten",
   "veggie": "vegetarisch",
@@ -65,6 +146,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Ma Yi Shang Shu",
+  "varianten": [
+   {
+    "name": "Hackfleisch",
+    "veggie": ""
+   },
+   {
+    "name": "veganes Hack",
+    "veggie": "vegan"
+   }
+  ],
   "kategorie": "Nudelgerichte",
   "art": "gebraten",
   "veggie": "vegan",
@@ -72,6 +163,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Orange Chicken",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Crispy Tofu",
+    "veggie": "vegetarisch"
+   }
+  ],
   "kategorie": "Aus dem Wok",
   "art": "gebraten",
   "veggie": "vegetarisch",
@@ -79,6 +180,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Hoisin Chicken",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Crispy Tofu",
+    "veggie": "vegan"
+   }
+  ],
   "kategorie": "Aus dem Wok",
   "art": "gebraten",
   "veggie": "vegan",
@@ -86,6 +197,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Chicken Manchurian",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Blumenkohl",
+    "veggie": "vegetarisch"
+   }
+  ],
   "kategorie": "Aus dem Wok",
   "art": "gebraten",
   "veggie": "vegetarisch",
@@ -93,6 +214,7 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Pork Adobo",
+  "varianten": [],
   "kategorie": "Reisgerichte",
   "art": "schoepf",
   "veggie": "",
@@ -100,6 +222,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Creamy Cajun Chicken",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "vegetarisch",
+    "veggie": "vegetarisch"
+   }
+  ],
   "kategorie": "Reisgerichte",
   "art": "schoepf",
   "veggie": "vegetarisch",

@@ -18,11 +18,13 @@ for sid, titel, art in kategorien:
     m = re.search(r'<section id="%s"[^>]*>(.*?)</section>' % sid, s, re.S)
     if not m:
         continue
-    for block in re.findall(r'<article class="dish">(.*?)</article>', m.group(1), re.S):
+    for attr, block in re.findall(r'<article class="dish"(?: data-varianten="([^"]*)")?>(.*?)</article>', m.group(1), re.S):
         name = html.unescape(re.search(r'<h3>(.*?)</h3>', block, re.S).group(1).strip())
         tags = [html.unescape(t) for t in re.findall(r'<span class="tag">(.*?)</span>', block)]
         veggie = 'vegan' if any(t.startswith('vegan') for t in tags) else ('vegetarisch' if any(t.startswith('vegetarisch') for t in tags) else '')
-        out.append({'name': name, 'kategorie': titel, 'art': art, 'veggie': veggie, 'veggieImTopf': bool(veggie) and name in VEGGIE_IM_TOPF})
+        # data-varianten="Hähnchen;Crispy Tofu=vegetarisch" – Varianten laut Speisekarten-Text
+        varianten = [dict(zip(('name', 'veggie'), (v.split('=') + [''])[:2])) for v in html.unescape(attr).split(';') if v] if attr else []
+        out.append({'name': name, 'varianten': varianten, 'kategorie': titel, 'art': art, 'veggie': veggie, 'veggieImTopf': bool(veggie) and name in VEGGIE_IM_TOPF})
 js = ('/* Automatisch erzeugt aus speisekarte.html von tools/gerichte-export.py – nicht von Hand bearbeiten. */\n'
       'window.RL_GERICHTE = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
 (root / 'js' / 'catering-gerichte.js').write_text(js, encoding='utf-8')
