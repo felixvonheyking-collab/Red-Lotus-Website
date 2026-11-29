@@ -1,0 +1,51 @@
+@font-face{font-family:'Bricolage Grotesque';src:url('../../fonts/bricolage-grotesque-latin-var.woff2') format('woff2');font-weight:400 700;}
+@font-face{font-family:'Cormorant Garamond';src:url('../../fonts/cormorant-garamond-latin-var.woff2') format('woff2');font-weight:400 600;}
+@font-face{font-family:'Cormorant Garamond';src:url('../../fonts/cormorant-garamond-latin-italic-500.woff2') format('woff2');font-weight:500;font-style:italic;}
+@page{size:A4;margin:0;}
+:root{--ink:#0f0e0d;--paper:#f6f1e8;--text:#1c1714;--dim:#5e554d;--red:#d4392c;--red-t:#b8302a;--gold:#c9a86a;--gold-d:#7d5f27;--line:rgba(28,23,20,.14);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:210mm;height:297mm;}
+body{background:var(--paper);color:var(--text);font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:8.2pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.page{width:210mm;height:297mm;display:flex;flex-direction:column;overflow:hidden;}
+header{background:var(--ink);color:var(--paper);padding:7.5mm 14mm 6mm;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;}
+header img.logo{height:15mm;}
+header .kicker{font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:2mm;}
+header h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:22pt;line-height:1.02;}
+header h1 em{font-style:italic;font-weight:500;color:#e24a3c;}
+header .sub{color:#c9c2b4;font-size:8.4pt;margin-top:2mm;max-width:118mm;}
+.photos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:40mm;height:40mm;flex:0 0 40mm;overflow:hidden;background:var(--ink);gap:1.2mm;}
+.photos img{width:100%;height:40mm;min-height:0;object-fit:cover;display:block;}
+main{flex:1;min-height:0;padding:5mm 14mm 0;display:grid;grid-template-columns:1fr 1fr;gap:4.5mm 9mm;align-content:start;}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:13.5pt;line-height:1.1;margin-bottom:1.8mm;color:var(--text);}
+.label{font-size:6.4pt;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold-d);margin-bottom:1.4mm;display:block;}
+.full{grid-column:1/-1;}
+ul{list-style:none;}
+ul li{padding-left:4mm;position:relative;margin-bottom:1mm;}
+ul li::before{content:'';position:absolute;left:0;top:1.6mm;width:1.6mm;height:1.6mm;border-radius:50%;background:var(--red);}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+th{font-size:6.4pt;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);font-weight:600;text-align:left;padding:0 0 1.4mm;border-bottom:1px solid var(--line);}
+td{padding:1.15mm 0;border-bottom:1px solid var(--line);vertical-align:top;}
+td.num{text-align:right;font-weight:600;white-space:nowrap;}
+.price-hero{display:flex;align-items:baseline;gap:2mm;margin:1mm 0 2.5mm;}
+.price-hero .big{font-family:'Cormorant Garamond',Georgia,serif;font-size:27pt;line-height:1;color:var(--red-t);font-weight:500;}
+.box{background:#fff;border:1px solid var(--line);border-radius:2.5mm;padding:3.5mm 4.5mm;}
+.note{color:var(--dim);font-size:7.6pt;margin-top:2mm;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;}
+.steps .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:15pt;color:var(--red-t);line-height:1;}
+.steps b{display:block;margin:1mm 0 .6mm;}
+.chips{display:flex;flex-wrap:wrap;gap:1.5mm;}
+.chips span{border:1px solid var(--line);border-radius:10mm;padding:.8mm 2.6mm;font-size:7.4pt;background:#fff;}
+footer{flex:0 0 auto;background:var(--ink);color:var(--paper);padding:5.5mm 14mm;display:flex;align-items:center;justify-content:space-between;gap:8mm;margin-top:5mm;}
+footer .cta{font-family:'Cormorant Garamond',Georgia,serif;font-size:15pt;line-height:1.1;}
+footer .cta em{font-style:italic;color:#e24a3c;font-weight:500;}
+footer .contact{font-size:8pt;line-height:1.6;color:#e8e2d6;white-space:nowrap;}
+footer .contact b{color:var(--gold);font-weight:600;}
+footer .qr{background:#fff;padding:1.2mm;border-radius:1.5mm;width:22mm;height:22mm;}
+footer .qr img{width:100%;height:100%;display:block;}
+footer .qrwrap{display:flex;align-items:center;gap:3mm;font-size:6.6pt;color:#c9c2b4;flex:0 0 46mm;}
+.stand{font-size:6.6pt;color:#8a8178;margin-top:1.5mm;}
+.stars{color:var(--red);letter-spacing:.06em;}
+
+.inline-list{color:var(--dim);}
+.fmt small{display:block;color:var(--dim);font-size:7.4pt;}
+footer > div:first-child{flex:0 0 62mm;} footer .cta{font-size:14pt;}

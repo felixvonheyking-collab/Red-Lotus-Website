@@ -214,23 +214,34 @@ ist durchgehend günstiger als die mit Fleisch.
 - Beschreibung: Das bekannteste thailändische Dessert. Selbstgemachter Sticky Rice mit süß-salziger Kokossoße und hochwertiger Flugmango. Ein Nachtisch, der nicht zu süß ist.
 - Pro Portion: 6,90 €
 
-## Catering — nach Angebot
+## Catering
 
-Für Catering gibt es keine Festpreisliste. Jede Anfrage wird einzeln
-kalkuliert, weil sich der Preis aus mehreren Größen zusammensetzt:
+Stand: 2026-11-29. Infosheet als PDF:
+https://redlotus-asianfood.com/downloads/red-lotus-catering-infosheet.pdf
 
-- Anzahl der Gäste
-- gewähltes Format (Foodtruck mit Live-Cooking, Buffet, Menü, Fingerfood)
-- Auswahl und Anzahl der Gerichte
-- Anfahrt und Dauer vor Ort
-- Zusatzleistungen wie Geschirr, Personal, Aufbau
+### Foodtruck-Catering (Live-Cooking vor Ort)
 
-Anfrage über https://redlotus-asianfood.com/kontakt.html
+Preis pro Person inklusive Mehrwertsteuer, für 2 Hauptgerichte mit Jasminreis,
+3 Stunden Ausgabe (die Gäste essen, so viel sie möchten) und Einweggeschirr:
+
+- bis 149 Gäste: 20,00 € pro Person
+- ab 150 Gäste: 19,00 € pro Person
+- ab 250 Gäste: 18,00 € pro Person
+
+Extras und Konditionen:
+- Rind oder Seafood: 3,00 € pro Person je Gericht zusätzlich
+- Vorspeisen und Desserts: pro Stück nach Karte
+- Porzellangeschirr: gegen Aufpreis
+- Anfahrt ab 50 km (einfache Strecke): 1,50 € pro km
+- Mindestumsatz (Speisen): 1.500 €
+- Anzahlung bei Buchung: 25 %
+- Getränke sind nicht enthalten
+
+### Buffet, Fingerfood und sitzendes Menü — nach Angebot
+
+Diese Formate werden einzeln kalkuliert (Gästezahl, Gerichte, Personal,
+Geschirr, Anfahrt). Anfrage über https://redlotus-asianfood.com/kontakt.html
 oder direkt an info@redlotus-asianfood.com beziehungsweise +49 151 55460254.
-
-Als Anhaltspunkt: Die Einzelpreise oben gelten am Truck auf dem Wochenmarkt.
-Catering-Preise pro Person liegen je nach Format und Umfang darüber, weil
-Anfahrt, Aufbau und Personal enthalten sind.
 
 ## Kochkurse — nach Angebot
 
