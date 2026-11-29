@@ -482,6 +482,17 @@
   .calc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;}
   .calc-grid2[hidden],#calcFingerfoodRow[hidden]{display:none;}
   .calc-checks{display:grid;gap:10px;margin-bottom:18px;}
+  /* Gerichte-Auswahl (Chips) */
+  .calc-wahl{margin:2px 0 24px;}
+  .calc-wahl-gruppe{margin-top:14px;}
+  .calc-wahl-gruppe>b{display:block;font-size:0.66rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px;}
+  .calc-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .calc-chip{font-family:var(--sans);font-size:0.88rem;line-height:1.3;min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid rgba(244,241,238,0.2);background:transparent;color:var(--cream);cursor:pointer;text-align:left;transition:background-color .2s ease,border-color .2s ease;}
+  .calc-chip:hover{border-color:var(--gold);}
+  .calc-chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;}
+  .calc-chip:disabled{opacity:0.4;cursor:not-allowed;}
+  .calc-chip small{opacity:0.8;font-size:0.76rem;margin-left:4px;}
+  .calc-wahl .field{margin-top:16px;max-width:440px;}
   .calc-check{display:flex;gap:12px;align-items:flex-start;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:13px 15px;cursor:pointer;font-size:0.92rem;}
   .calc-check input{accent-color:var(--red);margin-top:3px;}
   .calc-check small{color:var(--cream-dim);margin-left:6px;}
@@ -640,6 +651,11 @@
 
         <fieldset class="calc-step" id="calcStepGerichte">
           <legend><span class="calc-n">3</span> Gerichte</legend>
+          <div class="calc-wahl" id="calcWahl" aria-live="polite"></div>
+          <div class="calc-checks" id="calcAndereWrap" hidden>
+            <label class="calc-check"><input type="checkbox" id="calcAndere"> <span>Andere Gerichte anfragen <small>aus unserer Speisekarte – nach Absprache</small></span></label>
+            <div class="field" id="calcAndereFeld" hidden><label for="calcAndereText">Welche Gerichte wünscht ihr euch?</label><textarea id="calcAndereText" rows="2"></textarea></div>
+          </div>
           <div class="calc-grid2">
             <div class="field">
               <label for="calcGerichte">Anzahl Hauptgerichte</label>
@@ -812,6 +828,7 @@
   </div>
 </footer>
 
+<script src="js/catering-gerichte.js"></script>
 <script src="js/catering-preise.js"></script>
 <script>
   document.documentElement.classList.add('js');
@@ -854,7 +871,7 @@
   const kopfpreis = window.RL_KOPFPREIS;
   const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
   const $ = (id) => document.getElementById(id);
-  const zustand = { format: 'anhaenger', belegt: null };
+  const zustand = { format: 'anhaenger', belegt: null, wahl: [], wahlQuelle: '', veggie: '', woche: null };
   const ab = (f) => f.anker ? f.anker[f.anker.length - 1][1] : f.preisProStueck;
   // Gesetzliche Feiertage Baden-Württemberg (für die Rabatt-Ausnahme)
   function feiertagBW(d) {
@@ -885,18 +902,53 @@
   // Nur belegte Daten, keine Kundendaten. Fehlt das Dokument, bleibt die
   // Verfügbarkeit "unbekannt" und der Rechner sagt "sofern der Tag frei ist".
   const FIRESTORE_KONFIG = { projektId: 'red-lotus-eventkalender', datenbank: 'default', schluessel: 'AIzaSyA0y6NWpF3N7241mA72Cj-gU_pvbqpNdD4' };
+  const fsWert = (v) => {
+    if (!v || typeof v !== 'object') return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return v.doubleValue;
+    if ('booleanValue' in v) return v.booleanValue;
+    if ('arrayValue' in v) return ((v.arrayValue && v.arrayValue.values) || []).map(fsWert);
+    if ('mapValue' in v) return Object.fromEntries(Object.entries((v.mapValue && v.mapValue.fields) || {}).map(([k, x]) => [k, fsWert(x)]));
+    return null;
+  };
+  // Wochenkarte (Dokumenttyp "speiseplan", gleiche Quelle wie Startseite/Aktuelles):
+  // für Abholung und Mittagstisch automatisch wählbar.
+  // Hinweise wie „Vertretung durch …“ stehen manchmal als Gericht im Speiseplan – gleiche Liste wie auf der Startseite.
+  const HINWEIS_WOERTER = ['vertretung', 'urlaub', 'ausfall', 'entfällt', 'entfaellt', 'kein markt', 'kein stand', 'geschlossen', 'feiertag', 'krank', 'pause'];
+  function wocheSetzen(gerichte) {
+    const map = new Map();
+    gerichte.forEach((g) => {
+      const name = String((g && g.name) || '').trim(); if (!name) return;
+      if (HINWEIS_WOERTER.some((w) => name.toLowerCase().includes(w))) return;
+      if (!map.has(name)) map.set(name, new Set());
+      const v = String((g && g.variante) || '').trim(); if (v && v.toLowerCase() !== 'standard') map.get(name).add(v);
+    });
+    zustand.woche = [...map].map(([name, v]) => ({ name, varianten: [...v].join(' / ') }));
+  }
   (async () => {
     try {
       const url = `https://firestore.googleapis.com/v1/projects/${FIRESTORE_KONFIG.projektId}/databases/${FIRESTORE_KONFIG.datenbank}/documents:runQuery?key=${FIRESTORE_KONFIG.schluessel}`;
       const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'website' }],
-          where: { fieldFilter: { field: { fieldPath: 'type' }, op: 'EQUAL', value: { stringValue: 'verfuegbarkeit' } } } } }) });
-      if (!res.ok) return;
+          where: { fieldFilter: { field: { fieldPath: 'type' }, op: 'IN', value: { arrayValue: { values: [{ stringValue: 'verfuegbarkeit' }, { stringValue: 'speiseplan' }] } } } } } }) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const daten = await res.json();
-      const doc = (daten.find((d) => d.document) || {}).document;
-      const werte = doc && doc.fields && doc.fields.belegt && doc.fields.belegt.arrayValue && doc.fields.belegt.arrayValue.values;
-      if (werte) { zustand.belegt = new Set(werte.map((v) => v.stringValue)); rechne(); }
-    } catch (e) { /* lautlos: Verfügbarkeit unbekannt */ }
+      const gerichte = [];
+      (Array.isArray(daten) ? daten : []).forEach((z) => {
+        const doc = z && z.document; if (!doc) return;
+        const felder = fsWert({ mapValue: { fields: doc.fields || {} } }) || {};
+        if (felder.type === 'verfuegbarkeit' && Array.isArray(felder.belegt)) zustand.belegt = new Set(felder.belegt);
+        if (felder.type === 'speiseplan' && Array.isArray(felder.gerichte)) gerichte.push(...felder.gerichte);
+      });
+      wocheSetzen(gerichte);
+      if (!zustand.woche.length && window.RL_WOCHE_VORSCHAU) wocheSetzen(window.RL_WOCHE_VORSCHAU);
+    } catch (e) {
+      /* lautlos: Verfügbarkeit unbekannt, Wochenkarte nicht verfügbar */
+      zustand.woche = [];
+      if (window.RL_WOCHE_VORSCHAU) wocheSetzen(window.RL_WOCHE_VORSCHAU);
+    }
+    ansicht();
   })();
 
   // ---- Formate als Auswahlkarten (inkl. Mittagstisch auf Anfrage)
@@ -950,6 +1002,55 @@
   P.formate.fingerfood.stueckOptionen.forEach(([n, t]) => $('calcStueck').add(new Option(t, n)));
   $('calcStueck').selectedIndex = 1;
 
+  // ---- Gerichte zum Auswählen: Speisekarte (Foodtruck, Live-Cooking, Buffet) bzw. Wochenkarte (Abholung, Mittagstisch)
+  const KATALOG = window.RL_GERICHTE || [];
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const quelleFuer = (key) => (key === 'abholung' || key === 'mittagstisch') ? 'woche' : (P.formate[key] && !P.formate[key].fingerfood ? 'karte' : '');
+  function wahlMax() { const f = P.formate[zustand.format]; return zustand.format === 'mittagstisch' ? 99 : maxGer(f); }
+  function renderWahl() {
+    const key = zustand.format, f = P.formate[key], quelle = quelleFuer(key), box = $('calcWahl');
+    if (quelle !== zustand.wahlQuelle) { zustand.wahl = []; zustand.veggie = ''; zustand.wahlQuelle = quelle; }
+    $('calcAndereWrap').hidden = key !== 'abholung';
+    $('calcAndereFeld').hidden = key !== 'abholung' || !$('calcAndere').checked;
+    if (!quelle) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    const max = wahlMax();
+    const chip = (name, zus) => {
+      const an = zustand.wahl.includes(name), voll = !an && zustand.wahl.length >= max;
+      return `<button type="button" class="calc-chip" data-gericht="${esc(name)}" aria-pressed="${an}"${voll ? ' disabled' : ''}>${esc(name)}${zus ? ` <small>${esc(zus)}</small>` : ''}</button>`;
+    };
+    let h = '';
+    if (quelle === 'karte') {
+      h += `<p class="calc-hint">Wählt eure Wunschgerichte: ${inkl(f)} ${f.veggieInklusive ? 'plus Veggie-Option ' : ''}inklusive, bis zu ${max}. Ohne Auswahl beraten wir euch gern.</p>`;
+      [...new Set(KATALOG.map((g) => g.kategorie))].forEach((k) => {
+        h += `<div class="calc-wahl-gruppe"><b>${esc(k)}</b><div class="calc-chips">${KATALOG.filter((g) => g.kategorie === k).map((g) => chip(g.name)).join('')}</div></div>`;
+      });
+      if (f.veggieInklusive) {
+        const opt = zustand.wahl.map((n) => KATALOG.find((g) => g.name === n)).filter((g) => g && g.veggie);
+        if (!opt.some((g) => g.name === zustand.veggie)) zustand.veggie = '';
+        h += `<div class="field"><label for="calcVeggie">Veggie-Option (inklusive)</label><select id="calcVeggie"><option value="">Schlagt uns eine vor</option>${opt.map((g) => `<option value="${esc(g.name)}"${zustand.veggie === g.name ? ' selected' : ''}>${esc(g.name)} – ${g.veggie}</option>`).join('')}</select></div>`;
+      }
+    } else {
+      const w = zustand.woche, mittag = key === 'mittagstisch';
+      h += `<p class="calc-hint">${mittag ? 'Unsere aktuelle Wochenkarte – sagt uns, was euch schmeckt.' : `Diese Woche auf unserer Marktkarte – wählt bis zu ${max} ${max === 1 ? 'Gericht' : 'Gerichte'}.`} Für spätere Termine stimmen wir die Auswahl mit euch ab.</p>`;
+      if (w === null) h += '<p class="calc-hint">Wochenkarte wird geladen …</p>';
+      else if (!w.length) h += '<p class="calc-hint">Die Wochenkarte ist gerade nicht abrufbar – schreibt uns eure Wünsche einfach in die Nachricht.</p>';
+      else h += `<div class="calc-chips">${w.map((g) => chip(g.name, g.varianten)).join('')}</div>`;
+    }
+    box.innerHTML = h;
+  }
+  $('calcWahl').addEventListener('click', (e) => {
+    const b = e.target.closest('.calc-chip'); if (!b || b.disabled) return;
+    const name = b.dataset.gericht, i = zustand.wahl.indexOf(name);
+    if (i >= 0) zustand.wahl.splice(i, 1); else zustand.wahl.push(name);
+    const f = P.formate[zustand.format];
+    if (f && !f.fingerfood) {
+      const n = Math.min(Math.max(inkl(f), zustand.wahl.length), maxGer(f));
+      if (n > +gSel.value) { gSel.value = n; fillPremium(); }
+    }
+    ansicht();
+  });
+
   function gaesteLesen() {
     const roh = Math.round(+$('calcGaeste').value || 0);
     return { roh, gaeste: Math.min(Math.max(roh, P.mindestGaeste), P.maxGaeste) };
@@ -985,14 +1086,14 @@
 
   function rechne() {
     if (zustand.format === 'mittagstisch') {
-      zustand.ergebnis = { gaeste: '', km: 0, datum: $('calcDatum').value, gesamt: null, beschreibung: 'Mittagstisch nach Absprache' };
+      zustand.ergebnis = { gaeste: '', km: 0, datum: $('calcDatum').value, gesamt: null, beschreibung: 'Mittagstisch nach Absprache' + (zustand.wahl.length ? ', Wunschgerichte: ' + zustand.wahl.join(', ') : '') };
       $('calcLabel').textContent = 'Mittagstisch';
       $('calcPP').textContent = 'nach Absprache';
       $('calcTotal').textContent = 'Erzählt uns, wie viele Personen an welchen Tagen essen möchten – wir machen euch ein Angebot.';
       $('calcTable').innerHTML = '';
       $('calcIncl').innerHTML = '';
       $('calcNote').textContent = '';
-      $('calcRecap').innerHTML = '<b>Eure Auswahl:</b> Mittagstisch nach Absprache';
+      $('calcRecap').innerHTML = '<b>Eure Auswahl:</b> ' + esc(zustand.ergebnis.beschreibung);
       $('anlass').value = 'Mittagstisch';
       return;
     }
@@ -1113,6 +1214,7 @@
     const drin = [], service = [], nichtDrin = ['Getränke'];
     if (f.service) {
       drin.push(f.fingerfood ? 'Fingerfood' : `${+gSel.value} Hauptgerichte${f.veggieInklusive ? ' + Veggie-Option' : ''} mit Jasminreis`);
+      if (!f.fingerfood && zustand.wahl.length) drin.push('Eure Wahl: ' + esc(zustand.wahl.join(', ')) + (f.veggieInklusive && zustand.veggie ? ' · Veggie: ' + esc(zustand.veggie) : ''));
       if ($('calcVorspeise').checked) drin.push('Vorspeise');
       if ($('calcDessert').checked) drin.push('Dessert');
       if (zustand.format === 'anhaenger') drin.push('3 Stunden Ausgabe – so viel eure Gäste möchten');
@@ -1130,6 +1232,7 @@
       if ($('calcPremiumZutaten').checked) nichtDrin.unshift('Aufpreis für Premium-Zutaten (kommt mit dem Angebot)');
     } else {
       drin.push(`${+gSel.value} ${+gSel.value === 1 ? 'Gericht' : 'Gerichte'} von unserer Marktkarte`);
+      if (zustand.wahl.length) drin.push('Eure Wahl: ' + esc(zustand.wahl.join(', ')));
       drin.push('Warmhalte-Equipment zum Ausleihen');
       if ($('calcEinweg').checked) drin.push('Einweggeschirr und Besteck');
       nichtDrin.unshift('Lieferung und Personal vor Ort');
@@ -1139,6 +1242,13 @@
       + (service.length ? `<b>Service-Pauschale – im Preis enthalten</b>${liste(service)}` : '')
       + `<b>Nicht enthalten</b>${liste(nichtDrin, 'calc-incl-no')}`;
 
+    if (zustand.wahl.length) beschreibung.push('Gerichte: ' + zustand.wahl.join(', '));
+    if (f.veggieInklusive && zustand.veggie) beschreibung.push('Veggie-Option: ' + zustand.veggie);
+    if (!f.service && $('calcAndere').checked) {
+      const t = $('calcAndereText').value.trim();
+      beschreibung.push('Andere Gerichte angefragt' + (t ? ': ' + t : ''));
+      hinweise.push('Andere Gerichte als die Wochenkarte stimmen wir mit euch ab – der Preis kann dafür abweichen.');
+    }
     const proKopf = Math.round(gesamt / gaeste * 10) / 10;
     $('calcLabel').textContent = f.service ? 'Pro Person inkl. Service-Pauschale' : 'Euer Richtpreis pro Person';
     $('calcPP').textContent = eur(proKopf);
@@ -1160,10 +1270,17 @@
     if (hochzeit) return;
     const key = zustand.format, f = P.formate[key];
     const mittag = key === 'mittagstisch';
-    ['calcStepGaeste', 'calcStepGerichte'].forEach((id) => $(id).hidden = mittag);
     document.querySelectorAll('.calc-step:not(.calc-anlass-step)').forEach((fs, i) => { fs.hidden = mittag && i >= 3; });
+    $('calcStepGaeste').hidden = mittag;
+    $('calcStepGerichte').hidden = false;
+    renderWahl();
+    $('calcGerichteHint').hidden = mittag || !(f && f.veggieInklusive);
     $('calcStepFormat').hidden = false;
-    if (mittag) return rechne();
+    if (mittag) {
+      document.querySelector('#calcStepGerichte .calc-grid2').hidden = true;
+      ['calcFingerfoodRow', 'calcExtras', 'calcExtrasAbholung'].forEach((id) => $(id).hidden = true);
+      return rechne();
+    }
     document.querySelector('#calcStepGerichte .calc-grid2').hidden = !!f.fingerfood;
     $('calcPremium').closest('.field').hidden = !f.service;
     $('calcFingerfoodRow').hidden = !f.fingerfood;
@@ -1181,7 +1298,9 @@
     if (e.target.id === 'calcGaesteRange') $('calcGaeste').value = e.target.value;
     if (e.target.id === 'calcGaeste') $('calcGaesteRange').value = e.target.value;
     if (e.target.id === 'calcGerichte') fillPremium();
-    if (e.target.name === 'format') { zustand.format = e.target.value; fillGerichte(); }
+    if (e.target.id === 'calcVeggie') zustand.veggie = e.target.value;
+    if (e.target.id === 'calcGerichte' && zustand.wahl.length > +gSel.value) zustand.wahl = zustand.wahl.slice(0, +gSel.value);
+    if (e.target.name === 'format') { zustand.format = e.target.value; gSel.value = ''; fillGerichte(); }
     if (e.target.id === 'calcGaeste' || e.target.id === 'calcGaesteRange') formateFreigeben();
     ansicht();
   });
