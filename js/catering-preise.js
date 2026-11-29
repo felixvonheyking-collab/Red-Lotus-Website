@@ -68,19 +68,13 @@ window.RL_PREISE = {
     { name: "Nebensaison", monate: [1, 2, 3], prozent: -10, text: "Januar bis März" }
   ],
 
-  // Rabatte auf die Speisen (nach Mindestumsatz). VORSCHLAG – Höhe und Bedingungen
+  // Rabatte auf die Speisen, automatisch mit Datum (Felix, 29.11.2026 13:34).
+  // Gilt nicht an Markttagen (Mi/Do) und Feiertagen (BW), nicht für Mittagstisch und Abholung,
+  // nicht wenn der Mindestumsatz für Speisen erst erreicht werden muss; nie unter den Mindestumsatz.
+  // Last Minute nicht zusätzlich zum Nebensaison-Rabatt.
   rabatte: {
-    fruehbucher: {
-      abMonatenVorher: 6,       // Buchung mindestens 6 Monate vor dem Event
-      prozent: 5,
-      abGaeste: 100,            // nur für große Events – kleine sollen Top-Termine nicht früh blockieren
-      text: "Frühbucher: {prozent} % auf die Speisen bei Buchung mindestens {monate} Monate vorher (ab {gaeste} Gästen)."
-    },
-    lastMinute: {
-      innerhalbTage: 30,        // Event in weniger als 30 Tagen und der Tag ist noch frei
-      prozent: 10,
-      text: "Last Minute: {prozent} % auf die Speisen, wenn euer Termin in weniger als {tage} Tagen liegt und der Tag noch frei ist."
-    }
+    fruehbucher: { abMonatenVorher: 9, prozent: 5 },
+    lastMinute: { stufen: [ { innerhalbTage: 30, prozent: 5 }, { innerhalbTage: 14, prozent: 10 } ] }
   },
 
   // Anker für den gleitenden Kopfpreis: [Gäste, Euro pro Person für die Speisen]
