@@ -90,6 +90,10 @@ window.RL_PREISE = {
       grossAbGaeste: 100,
       grossAbGerichten: 3,                                    // großer Truck ab 3 Hauptgerichten (+ Veggie-Option)
       gleitBisGaeste: 150,                                    // VORSCHLAG: Pauschale 100→150 Gäste gleitend 350→550 €
+      // Felix, 29.11.2026 13:53: Curry + 1 gebratenes Gericht (+ Veggie) geht immer in der Knutschkugel,
+      // ein zweites gebratenes Gericht braucht den großen Truck. Schöpfgerichte sind als Zusatz günstiger.
+      gebratenMaxKlein: 1,
+      zusatzSchoepfProPerson: 2,                              // VORSCHLAG (gebratenes Zusatzgericht: extras.zusatzGerichtProPerson)
       kleinName: "Knutschkugel", grossName: "großer Truck"
     },
     livecooking: {

@@ -8,17 +8,21 @@ import html, json, re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 s = (root / 'speisekarte.html').read_text(encoding='utf-8')
 # Für Catering wählbare Hauptgerichte (Vorspeise und Dessert laufen über eigene Häkchen)
-kategorien = [('currys', 'Currys'), ('nudeln', 'Nudelgerichte'), ('wok', 'Aus dem Wok'), ('reis', 'Reisgerichte')]
+# art: 'schoepf' = Schöpfgericht (Curry, Schmorgericht), 'gebraten' = frisch im Wok/in der Pfanne (Felix, 29.11.2026)
+kategorien = [('currys', 'Currys', 'schoepf'), ('nudeln', 'Nudelgerichte', 'gebraten'), ('wok', 'Aus dem Wok', 'gebraten'), ('reis', 'Reisgerichte', 'schoepf')]
+# Veggie-Variante im selben Topf (nur anderes Topping, kein eigenes Gericht) – Felix, 29.11.2026.
+# Bei allen anderen ist die vegane Variante ein eigenes Gericht (eigener Topf/eigene Pfanne).
+VEGGIE_IM_TOPF = ('Java Curry', 'Creamy Cajun Chicken', 'Nepalesisches Pilzcurry', 'Japanisches Curry')
 out = []
-for sid, titel in kategorien:
+for sid, titel, art in kategorien:
     m = re.search(r'<section id="%s"[^>]*>(.*?)</section>' % sid, s, re.S)
     if not m:
         continue
-    for art in re.findall(r'<article class="dish">(.*?)</article>', m.group(1), re.S):
-        name = html.unescape(re.search(r'<h3>(.*?)</h3>', art, re.S).group(1).strip())
-        tags = [html.unescape(t) for t in re.findall(r'<span class="tag">(.*?)</span>', art)]
+    for block in re.findall(r'<article class="dish">(.*?)</article>', m.group(1), re.S):
+        name = html.unescape(re.search(r'<h3>(.*?)</h3>', block, re.S).group(1).strip())
+        tags = [html.unescape(t) for t in re.findall(r'<span class="tag">(.*?)</span>', block)]
         veggie = 'vegan' if any(t.startswith('vegan') for t in tags) else ('vegetarisch' if any(t.startswith('vegetarisch') for t in tags) else '')
-        out.append({'name': name, 'kategorie': titel, 'veggie': veggie})
+        out.append({'name': name, 'kategorie': titel, 'art': art, 'veggie': veggie, 'veggieImTopf': bool(veggie) and name in VEGGIE_IM_TOPF})
 js = ('/* Automatisch erzeugt aus speisekarte.html von tools/gerichte-export.py – nicht von Hand bearbeiten. */\n'
       'window.RL_GERICHTE = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
 (root / 'js' / 'catering-gerichte.js').write_text(js, encoding='utf-8')

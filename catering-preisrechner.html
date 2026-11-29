@@ -666,7 +666,7 @@
               <select id="calcPremium"></select>
             </div>
           </div>
-          <p class="calc-hint" id="calcGerichteHint">Beim Foodtruck und Live-Cooking ist zusätzlich eine Veggie-Option inklusive. So zählen wir: Ein veganes Thai Curry ist ein eigenes Gericht und gilt als diese Veggie-Option. Andere Toppings oder vegane Varianten ohne eigenen Topf, z.&nbsp;B. beim Java Curry, zählen nicht extra.</p>
+          <p class="calc-hint" id="calcGerichteHint">Beim Foodtruck und Live-Cooking ist zusätzlich eine Veggie-Option inklusive. So zählen wir: Wegen der unterschiedlichen Toppings ist die vegane Variante meist ein eigenes Gericht, z.&nbsp;B. beim Thai Curry, und gilt dann als diese Veggie-Option. Nur beim Java Curry, Pilzcurry, japanischen Curry und Creamy Cajun Chicken kommt die Veggie-Variante aus demselben Topf und zählt nicht extra.</p>
           <p class="calc-hint" id="calcExtrasAbholung">Vorspeisen und Desserts bei Abholung nur nach Absprache.</p>
           <div class="calc-checks" id="calcExtras">
             <label class="calc-check"><input type="checkbox" id="calcVorspeise"> <span>Vorspeise für alle Gäste <small id="calcVorspeisePreis"></small></span></label>
@@ -889,6 +889,26 @@
   const inkl = (f) => f.inklusiveHauptgerichte || 0;
   const maxGer = (f) => f.maxHauptgerichte || P.extras.maxHauptgerichte;
   const zusatz = (f) => f.zusatzGerichtProPerson != null ? f.zusatzGerichtProPerson : P.extras.zusatzGerichtProPerson;
+  // Gewählte Gerichte nach Art zählen (Schöpfgericht vs. gebraten)
+  function wahlArten() {
+    let schoepf = 0, gebraten = 0;
+    const K = window.RL_GERICHTE || [];
+    zustand.wahl.forEach((n) => { const g = K.find((x) => x.name === n); if (g && g.art === 'schoepf') schoepf++; else if (g) gebraten++; });
+    // Vegane Variante eines gebratenen Gerichts ist eine eigene Pfanne (außer Veggie im selben Topf) – Felix 29.11.2026
+    const v = zustand.veggie && K.find((x) => x.name === zustand.veggie);
+    if (v && !v.veggieImTopf && v.art !== 'schoepf') gebraten++;
+    return { schoepf, gebraten };
+  }
+  // Braucht es den großen Truck / die große Station wegen der Gerichte?
+  // Mit Auswahl: ab dem 2. gebratenen Gericht (Felix 29.11.2026). Ohne Auswahl: wie bisher nach Anzahl.
+  function grossWegenGerichten(f) {
+    if (zustand.wahlQuelle === 'karte' && zustand.wahl.length && f.gebratenMaxKlein != null) {
+      const { gebraten, schoepf } = wahlArten();
+      const offen = Math.max(0, +gSel.value - zustand.wahl.length);   // gezählte, aber nicht gewählte Gerichte
+      return gebraten > f.gebratenMaxKlein || (offen > 0 && gebraten + offen > f.gebratenMaxKlein && schoepf + gebraten + offen >= (f.grossAbGerichten || Infinity));
+    }
+    return (+gSel.value) >= (f.grossAbGerichten || Infinity);
+  }
 
   if (P.entwurf) {
     const box = document.createElement('div');
@@ -1022,13 +1042,14 @@
     let h = '';
     if (quelle === 'karte') {
       h += `<p class="calc-hint">Wählt eure Wunschgerichte: ${inkl(f)} ${f.veggieInklusive ? 'plus Veggie-Option ' : ''}inklusive, bis zu ${max}. Ohne Auswahl beraten wir euch gern.</p>`;
+      if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) plus Veggie-Option passen immer in unsere Knutschkugel. Ab dem zweiten gebratenen Gericht, auch als vegane Variante, kommen wir mit dem großen Truck; weitere Currys sind als Zusatz günstiger.</p>`;
       [...new Set(KATALOG.map((g) => g.kategorie))].forEach((k) => {
         h += `<div class="calc-wahl-gruppe"><b>${esc(k)}</b><div class="calc-chips">${KATALOG.filter((g) => g.kategorie === k).map((g) => chip(g.name)).join('')}</div></div>`;
       });
       if (f.veggieInklusive) {
         const opt = zustand.wahl.map((n) => KATALOG.find((g) => g.name === n)).filter((g) => g && g.veggie);
         if (!opt.some((g) => g.name === zustand.veggie)) zustand.veggie = '';
-        h += `<div class="field"><label for="calcVeggie">Veggie-Option (inklusive)</label><select id="calcVeggie"><option value="">Schlagt uns eine vor</option>${opt.map((g) => `<option value="${esc(g.name)}"${zustand.veggie === g.name ? ' selected' : ''}>${esc(g.name)} – ${g.veggie}</option>`).join('')}</select></div>`;
+        h += `<div class="field"><label for="calcVeggie">Veggie-Option (inklusive)</label><select id="calcVeggie"><option value="">Schlagt uns eine vor</option>${opt.map((g) => `<option value="${esc(g.name)}"${zustand.veggie === g.name ? ' selected' : ''}>${esc(g.name)} – ${g.veggieImTopf ? g.veggie + ', im selben Topf' : g.veggie + 'e Variante als eigenes Gericht'}</option>`).join('')}</select></div>`;
       }
     } else {
       const w = zustand.woche, mittag = key === 'mittagstisch';
@@ -1112,7 +1133,16 @@
       zeilen.push([gedeckelt ? `Speisen: ${gaeste} Gäste (Staffel-Ausgleich)` : `Speisen: ${gaeste} Gäste × ${eur(kp)}`, basis]);
       const anz = +gSel.value, extra = anz - inkl(f), prem = f.service ? +$('calcPremium').value : 0;
       beschreibung.push(`${f.name}, ${anz} ${anz === 1 ? 'Gericht' : 'Gerichte'}${f.veggieInklusive ? ' + Veggie-Option' : ''}`);
-      if (extra > 0) { const b = gaeste * extra * zusatz(f); speisen += b; zeilen.push([`${extra} weitere${extra > 1 ? '' : 's'} Gericht${extra > 1 ? 'e' : ''}`, b]); }
+      if (extra > 0) {
+        if (f.zusatzSchoepfProPerson != null && zustand.wahlQuelle === 'karte' && zustand.wahl.length) {
+          // Inklusive-Plätze zuerst mit gebratenen Gerichten belegen; Schöpfgerichte als Zusatz sind günstiger
+          const { schoepf, gebraten } = wahlArten();
+          const exG = Math.max(0, gebraten - inkl(f)), freiInkl = Math.max(0, inkl(f) - gebraten);
+          const exS = Math.max(0, schoepf - freiInkl), offen = Math.max(0, extra - exG - exS);
+          if (exS) { const b = gaeste * exS * f.zusatzSchoepfProPerson; speisen += b; zeilen.push([`${exS} weitere${exS > 1 ? '' : 's'} Schöpfgericht${exS > 1 ? 'e' : ''}`, b]); }
+          if (exG + offen) { const n = exG + offen, b = gaeste * n * zusatz(f); speisen += b; zeilen.push([`${n} weitere${n > 1 ? '' : 's'} Gericht${n > 1 ? 'e' : ''}`, b]); }
+        } else { const b = gaeste * extra * zusatz(f); speisen += b; zeilen.push([`${extra} weitere${extra > 1 ? '' : 's'} Gericht${extra > 1 ? 'e' : ''}`, b]); }
+      }
       if (prem > 0) { const b = gaeste * prem * P.extras.rindSeafoodProPerson; speisen += b; zeilen.push([`Rind/Seafood (${prem}×)`, b]); beschreibung.push(`${prem}× Rind/Seafood`); }
     } else {
       const st = +$('calcStueck').value, b = gaeste * st * f.preisProStueck;
@@ -1184,11 +1214,11 @@
 
     let gesamt = speisen;
     if (f.service) {
-      const gross = f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || (+gSel.value) >= (f.grossAbGerichten || Infinity));
+      const gross = f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || grossWegenGerichten(f));
       let pau = gross ? f.pauschaleGross : f.pauschaleKlein;
       // Gleitende Pauschale: wegen der Gästezahl (nicht wegen vieler Gerichte) steigt sie
       // von grossAbGaeste bis gleitBisGaeste schrittweise – kein Preissprung beim 100. Gast.
-      if (gross && f.gleitBisGaeste && (+gSel.value) < (f.grossAbGerichten || Infinity)) {
+      if (gross && f.gleitBisGaeste && !grossWegenGerichten(f)) {
         const t = Math.min(1, Math.max(0, (gaeste - f.grossAbGaeste) / (f.gleitBisGaeste - f.grossAbGaeste)));
         pau = Math.round(f.pauschaleKlein + (f.pauschaleGross - f.pauschaleKlein) * t);
       }
@@ -1221,7 +1251,7 @@
       if (zeilen.some(([t]) => t.startsWith('Aufstockung'))) drin.push('Ausgleich auf den Mindestumsatz');
       // Service-Pauschale: benannt, aber ohne Betrag (Entscheidung Felix 29.11.2026)
       if (f.kleinName) {
-        const gross = f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || (+gSel.value) >= (f.grossAbGerichten || Infinity));
+        const gross = f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || grossWegenGerichten(f));
         const name = gross ? f.grossName : f.kleinName;
         service.push(zustand.format === 'anhaenger' ? `Foodtruck vor Ort (${name})` : `Live-Cooking-Station vor Ort (${name})`);
       }

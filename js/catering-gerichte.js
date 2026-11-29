@@ -3,76 +3,106 @@ window.RL_GERICHTE = [
  {
   "name": "Grünes Thai Curry",
   "kategorie": "Currys",
-  "veggie": "vegan"
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": false
  },
  {
   "name": "Gelbes Thai Curry",
   "kategorie": "Currys",
-  "veggie": "vegan"
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": false
  },
  {
   "name": "Panang Thai Curry",
   "kategorie": "Currys",
-  "veggie": "vegan"
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": false
  },
  {
   "name": "Massaman Thai Curry",
   "kategorie": "Currys",
-  "veggie": "vegan"
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": false
  },
  {
   "name": "Nepalesisches Pilzcurry",
   "kategorie": "Currys",
-  "veggie": "vegan"
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": true
  },
  {
   "name": "Java Curry",
   "kategorie": "Currys",
-  "veggie": "vegan"
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": true
  },
  {
   "name": "Pad Thai",
   "kategorie": "Nudelgerichte",
-  "veggie": "vegetarisch"
+  "art": "gebraten",
+  "veggie": "vegetarisch",
+  "veggieImTopf": false
  },
  {
   "name": "Yakisoba",
   "kategorie": "Nudelgerichte",
-  "veggie": "vegan"
+  "art": "gebraten",
+  "veggie": "vegan",
+  "veggieImTopf": false
  },
  {
   "name": "Kimchi-Bacon Udonnudeln",
   "kategorie": "Nudelgerichte",
-  "veggie": "vegetarisch"
+  "art": "gebraten",
+  "veggie": "vegetarisch",
+  "veggieImTopf": false
  },
  {
   "name": "Ma Yi Shang Shu",
   "kategorie": "Nudelgerichte",
-  "veggie": "vegan"
+  "art": "gebraten",
+  "veggie": "vegan",
+  "veggieImTopf": false
  },
  {
   "name": "Orange Chicken",
   "kategorie": "Aus dem Wok",
-  "veggie": "vegetarisch"
+  "art": "gebraten",
+  "veggie": "vegetarisch",
+  "veggieImTopf": false
  },
  {
   "name": "Hoisin Chicken",
   "kategorie": "Aus dem Wok",
-  "veggie": "vegan"
+  "art": "gebraten",
+  "veggie": "vegan",
+  "veggieImTopf": false
  },
  {
   "name": "Chicken Manchurian",
   "kategorie": "Aus dem Wok",
-  "veggie": "vegetarisch"
+  "art": "gebraten",
+  "veggie": "vegetarisch",
+  "veggieImTopf": false
  },
  {
   "name": "Pork Adobo",
   "kategorie": "Reisgerichte",
-  "veggie": ""
+  "art": "schoepf",
+  "veggie": "",
+  "veggieImTopf": false
  },
  {
   "name": "Creamy Cajun Chicken",
   "kategorie": "Reisgerichte",
-  "veggie": "vegetarisch"
+  "art": "schoepf",
+  "veggie": "vegetarisch",
+  "veggieImTopf": true
  }
 ];
