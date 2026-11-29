@@ -30,6 +30,9 @@ RedirectMatch 404 ^/\.fuse_hidden
 RedirectMatch 404 ^/(DESIGN|DESIGN-PLAN|PRODUCT|LIVE-SCHALTUNG_DNS|HOSTINGER-ANFRAGE_GPTBot)\.md$
 RedirectMatch 404 ^/(tools|referenzen|\.impeccable|\.github)/
 
+# 0c. Eigene Fehlerseite statt der englischen Hostinger-Standardseite (Checkup 29.11.2026)
+ErrorDocument 404 /404.html
+
 RewriteEngine On
 
 # ---------------------------------------------------------------------------
