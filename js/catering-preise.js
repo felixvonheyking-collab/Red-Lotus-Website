@@ -26,6 +26,14 @@ window.RL_PREISE = {
   schwelleService: 50,          // PLATZHALTER – darunter nur Abholung (Felix: "bei weniger Gästen")
   maxGaeste: 300,               // darüber: individuelle Anfrage
   mindestumsatzSpeisen: 1500,   // Felix, 08.11.2026 – gilt für Service-Formate
+  // Felix, 29.11.2026: Begehrte Termine (Sommer-Wochenenden) sind begrenzt – ein kleines Event
+  // blockiert den Tag für ein großes. Arbeitszeit, Logistik und Nebenkosten sind bei 50 Gästen
+  // etwa gleich wie bei 100. Deshalb an diesen Tagen ein höherer Mindestumsatz.
+  mindestumsatzTopTermin: {
+    betrag: 2000,               // PLATZHALTER – Höhe offen
+    monate: [5, 6, 7, 8, 9],    // Hauptsaison Mai–September
+    wochentage: [5, 6]          // 5 = Freitag, 6 = Samstag
+  },
   anzahlungProzent: 25,         // Felix, 08.11.2026
 
   anfahrt: {

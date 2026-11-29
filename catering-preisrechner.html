@@ -944,11 +944,17 @@
       speisen += b; zeilen.push([`Hauptsaison-Zuschlag ${P.hauptsaison.zuschlagProzent} %`, b]);
     }
     const hinweise = [];
-    if (f.service && speisen < P.mindestumsatzSpeisen) {
-      zeilen.push([`Aufstockung auf Mindestumsatz Speisen`, P.mindestumsatzSpeisen - speisen]);
-      hinweise.push(`Für Speisen gilt ein Mindestumsatz von ${eur(P.mindestumsatzSpeisen)} – ein weiteres Gericht, Vorspeise oder Dessert kostet hier nichts extra.`);
-      speisen = P.mindestumsatzSpeisen;
+    // Mindestumsatz: an Top-Terminen (Fr/Sa in der Hauptsaison) höher
+    const T = P.mindestumsatzTopTermin;
+    const tag = datum ? new Date(datum + 'T12:00:00') : null;
+    const topTermin = !!(T && tag && T.monate.includes(tag.getMonth() + 1) && T.wochentage.includes(tag.getDay()));
+    const mindest = topTermin ? T.betrag : P.mindestumsatzSpeisen;
+    if (f.service && speisen < mindest) {
+      zeilen.push([`Aufstockung auf Mindestumsatz${topTermin ? ' (Sommer-Wochenende)' : ''}`, mindest - speisen]);
+      hinweise.push(`Für Speisen gilt${topTermin ? ' an Freitagen und Samstagen von Mai bis September' : ''} ein Mindestumsatz von ${eur(mindest)} – ein weiteres Gericht, Vorspeise oder Dessert kostet hier nichts extra.`);
+      speisen = mindest;
     }
+    if (f.service && !datum && T) hinweise.push(`An Freitagen und Samstagen von Mai bis September gilt ein Mindestumsatz von ${eur(T.betrag)} – tragt euer Datum ein für den genauen Preis.`);
     let gesamt = speisen;
     if (f.service) {
       const pau = stufe(f.pauschale, gaeste);
