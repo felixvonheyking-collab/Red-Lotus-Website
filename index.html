@@ -593,6 +593,12 @@
   .plan-note{border-radius:14px;}
   .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
   .chip{letter-spacing:0.16em;}
+  /* Werte als kompakte Leiste statt eigener großer Sektion (Startseite gekürzt, 29.11.2026) */
+  .werte-kompakt{padding:64px 0;}
+  .werte-titel{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;font-family:var(--sans);font-weight:600;color:var(--gold);text-align:center;margin-bottom:24px;}
+  .werte-kompakt .value-card{padding:26px 24px;}
+  .werte-kompakt .value-card h3{font-size:1.15rem;margin-bottom:6px;}
+  @media(max-width:640px){.werte-kompakt .values{grid-template-columns:1fr 1fr;gap:10px;}.werte-kompakt .value-card{padding:18px 16px;}.werte-kompakt .value-card h3{font-size:1rem;}.werte-kompakt .value-card p{font-size:0.8rem;}}
   /* Roter Band-Abschnitt: einziger vollflächiger Rot-Moment der Seite */
   .rl-band{background:var(--red);padding:64px 0;}
   .rl-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
@@ -788,29 +794,25 @@
   </div>
 </section>
 
-<section id="werte">
+<section id="werte" class="werte-kompakt" aria-labelledby="werte-titel">
   <div class="wrap">
-    <div class="section-head">
-      <span class="chip">Warum Red Lotus</span>
-      <h2>Handwerk statt <em>Beliebigkeit</em></h2>
-      <p>Seit Sommer 2022 bringen wir unsere asiatische Küche zu Firmenfeiern, Hochzeiten und privaten Anlässen – im Umkreis von 150&nbsp;km um Biberach.</p>
-    </div>
+    <h2 id="werte-titel" class="werte-titel">Warum Red Lotus</h2>
     <div class="values">
       <div class="value-card reveal">
-        <h3>Frisch &amp; von Hand</h3>
-        <p>Kein Convenience-Food, keine künstlichen Geschmacksverstärker – von Hand zubereitet, vegan &amp; ohne glutenhaltige Zutaten möglich.</p>
+        <h3>Frisch von Hand</h3>
+        <p>Kein Convenience-Food. Vegan und ohne glutenhaltige Zutaten möglich.</p>
       </div>
       <div class="value-card reveal" style="--d:.08s">
-        <h3>Individuell geplant</h3>
-        <p>Von der ersten Anfrage bis zum Abbau begleiten wir jeden Anlass persönlich und passen uns eurer Gästezahl an.</p>
+        <h3>Persönlich geplant</h3>
+        <p>Ein Ansprechpartner von der Anfrage bis zum Abbau.</p>
       </div>
       <div class="value-card reveal" style="--d:.16s">
-        <h3>Erprobtes Team</h3>
-        <p>Firmenfeiern, Hochzeiten, Festivals und private Feste im Umkreis von 150&nbsp;km um Biberach – zuverlässig begleitet.</p>
+        <h3>Seit 2022 unterwegs</h3>
+        <p>Firmenfeiern, Hochzeiten und Feste im Umkreis von 150&nbsp;km.</p>
       </div>
       <div class="value-card reveal" style="--d:.24s">
-        <h3>Erlebnis-Faktor</h3>
-        <p>Vom Live-Cooking-Truck bis zum stillen Buffet: modernes Asian Catering mit besonderer Präsentation.</p>
+        <h3>Mit Erlebnis-Faktor</h3>
+        <p>Vom Live-Cooking-Truck bis zum stillen Buffet.</p>
       </div>
     </div>
   </div>
