@@ -36,7 +36,8 @@ window.RL_PREISE = {
       name: "Markttag",
       wochentage: [3, 4], monate: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       betrag: 2000,
-      abholung: false,          // ANNAHME – an Markttagen keine Abholung (bitte bestätigen)
+      abholung: true,           // Felix, 29.11.2026: Abholung am Markt oder nachmittags/abends möglich
+      abholText: "Am Markttag könnt ihr direkt am Truck abholen (Mittwoch Biberach, Donnerstag Laupheim) oder nachmittags/abends bei uns in Warthausen. Sagt uns bitte rechtzeitig Bescheid, damit wir mehr vorkochen können.",
       text: "Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur Großveranstaltungen ab {betrag} Speisenumsatz."
     },
     {
@@ -44,7 +45,7 @@ window.RL_PREISE = {
       // Tag für ein großes; Arbeitszeit, Logistik und Nebenkosten bei 50 etwa wie bei 100 Gästen.
       name: "Sommer-Wochenende",
       wochentage: [5, 6], monate: [5, 6, 7, 8, 9],
-      betrag: 2000,             // PLATZHALTER – Höhe offen (Vorschlag Claude: 2.400 €)
+      betrag: 2000,             // Felix, 29.11.2026
       abholung: true,
       text: "Freitags und samstags von Mai bis September gilt ein Mindestumsatz von {betrag} für Speisen."
     }
@@ -97,7 +98,7 @@ window.RL_PREISE = {
     },
     abholung: {
       name: "Abholung & Rückgabe",
-      kurz: "Ihr holt Essen und Warmhalte-Equipment in Warthausen ab und bringt das Equipment zurück – ohne Pauschale.",
+      kurz: "Ihr holt Essen und Warmhalte-Equipment in Warthausen ab – an Markttagen auch direkt am Markt – und bringt das Equipment zurück. Ohne Pauschale.",
       service: false, hauptgerichte: true,
       staffel:   [[30, 18], [80, 17], [150, 16]],            // PLATZHALTER
       einwegProPerson: 1.5                                    // PLATZHALTER – Einweggeschirr & Besteck optional

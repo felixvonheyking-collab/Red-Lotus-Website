@@ -949,7 +949,8 @@
     const regeln = (P.mindestumsatzTage || []).filter((r) => tag && r.monate.includes(tag.getMonth() + 1) && r.wochentage.includes(tag.getDay()));
     const regel = regeln.sort((x, y) => y.betrag - x.betrag)[0];
     const mindest = Math.max(P.mindestumsatzSpeisen, regel ? regel.betrag : 0);
-    if (regel) hinweise.push(regel.text.replace('{betrag}', eur(regel.betrag)));
+    if (regel && f.service) hinweise.push(regel.text.replace('{betrag}', eur(regel.betrag)));
+    if (regel && !f.service && regel.abholText) hinweise.push(regel.abholText);
     if (f.service && speisen < mindest) {
       zeilen.push([`Aufstockung auf Mindestumsatz${regel ? ' (' + regel.name + ')' : ''}`, mindest - speisen]);
       hinweise.push(`${regel ? '' : 'Für Speisen gilt ein Mindestumsatz von ' + eur(mindest) + '. '}Bis zu diesem Betrag kosten ein weiteres Gericht, Vorspeise oder Dessert nichts extra.`);
@@ -973,11 +974,10 @@
       zeilen.push(['Pauschale und Anfahrt (Abholung)', 'entfällt']);
       beschreibung.push('Abholung in Warthausen');
     }
-    if (!f.service && regel && regel.abholung === false) hinweise.unshift('An diesem Tag ist keine Abholung möglich – bitte wählt einen anderen Tag oder fragt direkt an.');
     if (roh < P.mindestGaeste) hinweise.unshift(`Wir catern ab ${P.mindestGaeste} Gästen – gerechnet mit ${P.mindestGaeste}.`);
     if (roh > P.maxGaeste) hinweise.unshift(`Mehr als ${P.maxGaeste} Gäste? Fragt uns direkt an – gerechnet mit ${P.maxGaeste}.`);
 
-    const gesperrt = !f.service && regel && regel.abholung === false;
+    const gesperrt = !!(!f.service && regel && regel.abholung === false);
     const proKopf = Math.round(gesamt / gaeste * 10) / 10;
     $('calcLabel').textContent = f.service ? 'Euer Richtpreis pro Person – alles inklusive' : 'Euer Richtpreis pro Person';
     $('calcPP').textContent = gesperrt ? 'nicht möglich' : eur(proKopf);
