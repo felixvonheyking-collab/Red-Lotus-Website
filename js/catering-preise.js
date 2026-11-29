@@ -20,7 +20,7 @@
    zeigen Rechner und Infosheet einen Entwurfs-Hinweis.
    ===================================================================== */
 window.RL_PREISE = {
-  entwurf: true,
+  entwurf: false,                // Felix, 29.11.2026: Vorschläge freigegeben („gehe mit allem mit“, „ja mach das“)
   stand: "November 2026",
 
   mindestGaeste: 30,            // Felix, 29.11.2026 (Abholung)
@@ -124,6 +124,13 @@ window.RL_PREISE = {
       maxHauptgerichte: 3,
       einwegProPerson: 0.5                                    // Felix, 29.11.2026: Einweg 0,50 € pro Teller & Besteck
     }
+  },
+
+  // Felix, 29.11.2026: statt „Bio“ (dafür wäre eine Bio-AHVV-Zertifizierung nötig)
+  premium: {
+    name: "Premium-Zutaten",
+    text: "z. B. besondere Fleischqualitäten oder Zutaten aus der Region",
+    preis: "Aufpreis nach Angebot"
   },
 
   mittagstisch: {
