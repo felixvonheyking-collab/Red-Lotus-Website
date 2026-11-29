@@ -14,7 +14,7 @@
    - Abholung & Rückgabe und Mittagstisch ab 10 Personen, ohne Pauschale;
      Truck/Buffet unter 50 auf Anfrage.
    - Zielwerte Felix (29.11.2026): Foodtruck 65 Gäste 25 €/P. + Pauschale, 100 Gäste ca. 2.300 € gesamt
-     (Normalsaison); Hauptsaison +10 %, Nebensaison −10 % auf die Speisen.
+     (Normalsaison); Hauptsaison (Juni–September, Dezember) +10 %, Nebensaison −10 % auf die Speisen.
    - Pauschale steigt ab grossAbGaeste gleitend bis gleitBisGaeste (kein Preissprung).
    - Mittagstisch nach Absprache.
 
@@ -64,7 +64,7 @@ window.RL_PREISE = {
 
   // Felix, 29.11.2026 13:23 („mach mal so“): Saison-Zu-/Abschlag auf die Speisen, Pauschale bleibt gleich
   saisons: [
-    { name: "Hauptsaison", monate: [5, 6, 7, 8, 9, 12], prozent: 10, text: "Mai bis September und Dezember" },
+    { name: "Hauptsaison", monate: [6, 7, 8, 9, 12], prozent: 10, text: "Juni bis September und Dezember" },   // Felix 29.11.2026 13:42: Juni statt Mai
     { name: "Nebensaison", monate: [1, 2, 3], prozent: -10, text: "Januar bis März" }
   ],
 
