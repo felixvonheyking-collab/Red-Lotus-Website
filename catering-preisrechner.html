@@ -661,7 +661,12 @@
 
         <fieldset class="calc-step">
           <legend><span class="calc-n">4</span> Geschirr</legend>
-          <p class="calc-hint" id="calcGeschirrService">Mehrweggeschirr und Besteck sind inklusive – kein Müll, kein Aufpreis.</p>
+          <div id="calcGeschirrService">
+            <p class="calc-hint">Einweggeschirr und Besteck sind inklusive.</p>
+            <div class="calc-checks">
+              <label class="calc-check"><input type="checkbox" id="calcMehrweg"> <span>Mehrweggeschirr dazubuchen <small>Teller, Schälchen, Messer und Gabel</small></span></label>
+            </div>
+          </div>
           <div class="calc-checks" id="calcGeschirrAbholung">
             <label class="calc-check"><input type="checkbox" id="calcEinweg"> <span>Einweggeschirr &amp; Besteck dazu <small id="calcEinwegPreis"></small></span></label>
           </div>
@@ -1088,7 +1093,8 @@
       }
       gesamt += pau;
       const wer = f.kleinName ? ` – ${gross ? f.grossName : f.kleinName}` : '';
-      zeilen.push([`Pauschale${wer} (Personal, Auf-/Abbau, Mehrweggeschirr) · ${eur(Math.round(pau / gaeste * 100) / 100)} p. P.`, pau]);
+      zeilen.push([`Pauschale${wer} (Personal, Auf-/Abbau, Einweggeschirr) · ${eur(Math.round(pau / gaeste * 100) / 100)} p. P.`, pau]);
+      if ($('calcMehrweg').checked) { const b = gaeste * P.extras.mehrwegProPerson; gesamt += b; zeilen.push([`Mehrweggeschirr (${gaeste} × ${eur(P.extras.mehrwegProPerson)})`, b]); beschreibung.push('Mehrweggeschirr'); }
       if (km > P.anfahrt.inklusiveKm) {
         const kmB = P.anfahrt.modus === 'ueber' ? km - P.anfahrt.inklusiveKm : km;
         const b = kmB * P.anfahrt.euroProKm;
@@ -1119,7 +1125,7 @@
       }
       service.push('Personal vor Ort');
       service.push('Auf- und Abbau');
-      service.push('Mehrweggeschirr und Besteck');
+      service.push($('calcMehrweg').checked ? 'Mehrweggeschirr: Teller, Schälchen, Messer und Gabel (zugebucht)' : 'Einweggeschirr und Besteck');
       service.push(km > P.anfahrt.inklusiveKm ? `Anfahrt (${km} km)` : `Anfahrt bis ${P.anfahrt.inklusiveKm} km`);
       if ($('calcPremiumZutaten').checked) nichtDrin.unshift('Aufpreis für Premium-Zutaten (kommt mit dem Angebot)');
     } else {

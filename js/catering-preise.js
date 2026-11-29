@@ -6,8 +6,8 @@
 
    Preismodell (Felix, 29.11.2026):
    - Service-Formate ab 50 Gästen (Felix, 29.11.2026 13:00): Speisen pro Kopf + Pauschale.
-     Die Pauschale enthält Auf-/Abbau, Personal und Mehrweggeschirr &
-     Besteck und wird im Ergebnis auf die Gäste umgelegt.
+     Die Pauschale enthält Auf-/Abbau, Personal und Einweggeschirr &
+     Besteck (Mehrweggeschirr zubuchbar, Felix 29.11.2026 13:39) und wird im Ergebnis auf die Gäste umgelegt.
    - Kopfpreis sinkt gleitend in 0,50-€-Schritten (Gästeregler in
      5er-Schritten) zwischen den Ankerpunkten. Zusätzlich gilt: mehr
      Gäste kosten nie weniger als weniger Gäste.
@@ -141,6 +141,7 @@ window.RL_PREISE = {
   },
 
   extras: {
+    mehrwegProPerson: 2.5,        // Felix, 29.11.2026 13:39: Mehrweggeschirr zubuchbar (Messer, Gabel, 1 Teller, 1 Schälchen); Einweg inklusive
     maxHauptgerichte: 4,
     zusatzGerichtProPerson: 4,   // VORSCHLAG – weiteres Hauptgericht bei Service-Formaten
     rindSeafoodProPerson: 3,     // Felix, 08.11.2026: +3 € pro Person je Gericht
