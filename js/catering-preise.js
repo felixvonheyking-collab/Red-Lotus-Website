@@ -30,7 +30,7 @@ window.RL_PREISE = {
   maxGaeste: 300,
   gaesteSchritt: 5,             // Felix, 29.11.2026: Regler im 5-Personen-Takt
   preisRundung: 0.5,            // Felix, 29.11.2026: Kopfpreis in 0,50-€-Schritten
-  mindestumsatzSpeisen: 1500,   // Felix, 08.11.2026 – gilt für Service-Formate
+  mindestumsatzSpeisen: 1150,   // Felix, 29.11.2026 13:05: 50 Gäste Foodtruck mit Pauschale = 1.500 € (vorher 1.500 € nur Speisen)
   anzahlungProzent: 25,         // Felix, 08.11.2026
 
   // Höherer Mindestumsatz an bestimmten Tagen. Es gilt der höchste passende Wert.
