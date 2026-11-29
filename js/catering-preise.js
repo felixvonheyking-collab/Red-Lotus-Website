@@ -28,7 +28,7 @@ window.RL_PREISE = {
 
   mindestGaeste: 10,            // Felix, 29.11.2026 13:00: Abholung und Mittagstisch ab 10 Personen
   schwelleService: 50,          // Felix, 29.11.2026 13:00: Buffet und Foodtruck ab 50 (gilt für alle Service-Formate)
-  maxGaeste: 300,
+  maxGaeste: 800,               // Felix, 29.11.2026 13:37: mit Vorlauf machbar
   gaesteSchritt: 5,             // Felix, 29.11.2026: Regler im 5-Personen-Takt
   preisRundung: 0.5,            // Felix, 29.11.2026: Kopfpreis in 0,50-€-Schritten
   mindestumsatzSpeisen: 1150,   // Felix, 29.11.2026 13:05: 50 Gäste Foodtruck mit Pauschale = 1.500 € (vorher 1.500 € nur Speisen)
@@ -38,13 +38,13 @@ window.RL_PREISE = {
   // wochentage: 0 = Sonntag … 3 = Mittwoch, 4 = Donnerstag, 5 = Freitag, 6 = Samstag
   mindestumsatzTage: [
     {
-      // Felix, 29.11.2026: Mi/Do Wochenmärkte Biberach und Laupheim – nur Großveranstaltungen
+      // Felix, 29.11.2026: Mi/Do Wochenmärkte Biberach und Laupheim – nur größere Veranstaltungen (ab 2.500 €, Felix 29.11.2026 13:37)
       name: "Markttag",
       wochentage: [3, 4], monate: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      betrag: 2000,
+      betrag: 2500,                // Felix, 29.11.2026 13:37: Markttage nur größere Veranstaltungen ab 2.500 €
       abholung: true,
       abholText: "Am Markttag könnt ihr direkt am Truck abholen (Mittwoch Biberach, Donnerstag Laupheim) oder nachmittags/abends bei uns in Warthausen. Sagt uns bitte rechtzeitig Bescheid, damit wir mehr vorkochen können.",
-      text: "Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur Großveranstaltungen ab {betrag} Speisenumsatz."
+      text: "Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur größere Veranstaltungen ab {betrag} Speisenumsatz."
     },
     {
       // Felix, 29.11.2026: Sommer-Wochenenden sind begrenzt
