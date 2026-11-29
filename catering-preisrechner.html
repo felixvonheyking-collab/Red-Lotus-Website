@@ -919,16 +919,19 @@
     const { liste, veggieEinheit, topfVeggie } = einheiten(wahl || zustand.wahl, f);
     let schoepf = 0, gebraten = 0, gebratenAlle = 0;
     liste.forEach((e) => { if (e.art !== 'schoepf') gebratenAlle++; if (e === veggieEinheit) return; if (e.art === 'schoepf') schoepf++; else gebraten++; });
-    return { schoepf, gebraten, gebratenAlle, haupt: schoepf + gebraten, veggie: veggieEinheit, topfVeggie };
+    // Für den Truck zählt jedes gebratene Gericht nur einmal: mehrere Toppings = eine Pfanne (Felix 29.11.2026)
+    const gebratenPfannen = new Set(liste.filter((e) => e.art !== 'schoepf').map((e) => e.name)).size;
+    return { schoepf, gebraten, gebratenAlle, gebratenPfannen, haupt: schoepf + gebraten, veggie: veggieEinheit, topfVeggie };
   }
   // Braucht es den großen Truck / die große Station wegen der Gerichte?
   // Mit Auswahl: ab dem 2. gebratenen Gericht (Felix 29.11.2026). Ohne Auswahl: wie bisher nach Anzahl.
   function grossWegenGerichten(f) {
     if (zustand.wahlQuelle === 'karte' && zustand.wahl.length && f.gebratenMaxKlein != null) {
-      const { gebraten, haupt } = wahlArten();
+      const { gebratenPfannen, haupt } = wahlArten();
       const offen = Math.max(0, +gSel.value - haupt);   // gezählte, aber nicht gewählte Gerichte
-      // Die Veggie-Option zählt nicht mit: bei gebratenen Gerichten reicht dafür ein anderes Topping (Felix 29.11.2026)
-      return gebraten > f.gebratenMaxKlein || (offen > 0 && gebraten + offen > f.gebratenMaxKlein && haupt + offen >= (f.grossAbGerichten || Infinity));
+      // Zwei verschiedene gebratene Gerichte = 2 Pfannen, 2 Herdplatten, 2 Bain-Maries → großer Truck.
+      // Mehrere Toppings (Fleisch/Veggie) vom selben Gericht = eine Pfanne → Knutschkugel reicht (Felix 29.11.2026)
+      return gebratenPfannen > f.gebratenMaxKlein || (offen > 0 && gebratenPfannen + offen > f.gebratenMaxKlein && haupt + offen >= (f.grossAbGerichten || Infinity));
     }
     return (+gSel.value) >= (f.grossAbGerichten || Infinity);
   }
@@ -1065,7 +1068,7 @@
     let h = '';
     if (quelle === 'karte') {
       h += `<p class="calc-hint">Wählt eure Wunschgerichte: ${inkl(f)} ${f.veggieInklusive ? 'plus Veggie-Option ' : ''}inklusive, bis zu ${max}. Ohne Auswahl beraten wir euch gern.</p>`;
-      if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) plus Veggie-Option passen immer in unsere Knutschkugel. Ab dem zweiten gebratenen Gericht kommen wir mit dem großen Truck; weitere Currys sind als Zusatz günstiger.</p>`;
+      if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) plus Veggie-Option passen immer in unsere Knutschkugel. Mehrere Toppings vom selben Gericht, z. B. Pad Thai mit Hähnchen und Tofu, gehen auch. Ab dem zweiten gebratenen Gericht kommen wir mit dem großen Truck; weitere Currys sind als Zusatz günstiger.</p>`;
       const vChip = (g, v) => {
         const key = g.name + '|' + (v ? v.name : ''), an = zustand.wahl.includes(key);
         const voll = !an && wahlArten(zustand.wahl.concat(key)).haupt > max;
