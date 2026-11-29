@@ -670,7 +670,7 @@
               <select id="calcPremium"></select>
             </div>
           </div>
-          <p class="calc-hint" id="calcGerichteHint">Beim Foodtruck und Live-Cooking ist zusätzlich eine Veggie-Option inklusive. So zählen wir: Von einem Gericht könnt ihr auch zwei Varianten nehmen, z.&nbsp;B. Pad Thai mit Hähnchen und mit Crispy Tofu. Wegen der Toppings ist jede Variante ein eigenes Gericht; die erste vegetarische oder vegane Variante gilt als Veggie-Option. Nur beim Java Curry, Pilzcurry, japanischen Curry und Creamy Cajun Chicken kommen alle Varianten aus demselben Topf und zählen als ein Gericht.</p>
+          <p class="calc-hint" id="calcGerichteHint">Beim Foodtruck und Live-Cooking ist zusätzlich eine Veggie-Option inklusive. So zählen wir: Von einem Gericht könnt ihr auch zwei Varianten nehmen, z.&nbsp;B. Pad Thai mit Hähnchen und mit Crispy Tofu. Wegen der Toppings ist jede Variante ein eigenes Gericht; die erste vegetarische oder vegane Variante gilt als Veggie-Option. Nur beim Java Curry, Pilzcurry, japanischen Curry und Creamy Cajun Chicken wählt ihr einfach Veggie- oder Fleisch-Topping; beides zusammen zählt als ein Gericht.</p>
           <p class="calc-hint" id="calcExtrasAbholung">Vorspeisen und Desserts bei Abholung nur nach Absprache.</p>
           <div class="calc-checks" id="calcExtras">
             <label class="calc-check"><input type="checkbox" id="calcVorspeise"> <span>Vorspeise für alle Gäste <small id="calcVorspeisePreis"></small></span></label>
@@ -1076,13 +1076,13 @@
         h += `<div class="calc-wahl-gruppe"><b>${esc(k)}</b>`;
         KATALOG.filter((g) => g.kategorie === k).forEach((g) => {
           const vs = g.varianten && g.varianten.length ? g.varianten.map((v) => vChip(g, v)) : [vChip(g, null)];
-          h += `<div class="calc-gericht"><span>${esc(g.name)}${g.veggieImTopf ? ' <small>Veggie aus demselben Topf</small>' : ''}</span><div class="calc-chips">${vs.join('')}</div></div>`;
+          h += `<div class="calc-gericht"><span>${esc(g.name)}${g.veggieImTopf ? ' <small>Veggie- oder Fleisch-Topping</small>' : ''}</span><div class="calc-chips">${vs.join('')}</div></div>`;
         });
         h += '</div>';
       });
       if (f.veggieInklusive) {
         const a = wahlArten();
-        h += `<p class="calc-hint" id="calcVeggieInfo">${a.veggie ? `Eure inklusive Veggie-Option: ${esc(a.veggie.label)}.` : a.topfVeggie ? `Veggie: ${esc(a.topfVeggie)} kommt aus demselben Topf und zählt nicht extra.` : 'Veggie-Option: Wählt eine vegetarische oder vegane Variante, sonst schlagen wir euch eine vor.'}</p>`;
+        h += `<p class="calc-hint" id="calcVeggieInfo">${a.veggie ? `Eure inklusive Veggie-Option: ${esc(a.veggie.label)}.` : a.topfVeggie ? `Veggie: ${esc(a.topfVeggie)} ist nur ein anderes Topping und zählt nicht extra.` : 'Veggie-Option: Wählt eine vegetarische oder vegane Variante, sonst schlagen wir euch eine vor.'}</p>`;
       }
     } else {
       const w = zustand.woche, mittag = key === 'mittagstisch';
