@@ -2,60 +2,58 @@
 name: Red Lotus Asian Food
 description: Premium asiatisches Catering & Kochkurse in Biberach & Ulm
 colors:
-  bg: "#0f0e0d"
-  bg-2: "#1a1816"
-  bg-3: "#22201d"
-  red: "#d4392c"
-  red-bright: "#e24a3c"
-  gold: "#c9a86a"
-  gold-soft: "#b39459"
-  cream: "#f6f1e8"
-  cream-dim: "#c9c2b4"
-  scrollbar-thumb: "#33302c"
-  line: "rgba(201,168,106,0.16)"
-  glass: "rgba(246,241,232,0.07)"
-  glass-line: "rgba(246,241,232,0.16)"
-  # Halbtransparente Werte: Scrims verdunkeln Fotos für Textlesbarkeit
-  # (Verläufe 0.06–0.94 über rgba(15,14,13,ALPHA)); Glass-Flächen liegen
-  # mit backdrop-blur über Fotos oder dem Canvas.
-  # Helle Sektionen (class="light", seit 29.11.2026): Variablen werden in der
-  # Sektion umgedreht — bg #f6f1e8, bg-2 #ffffff, cream (Text) #1c1714,
-  # cream-dim #5e554d, gold #7d5f27, red-text #b8302a, line rgba(28,23,20,0.12).
-  # Rhythmus: Hero/Bewertungsfotos/Formulare dunkel, Inhalts- und Kachelblöcke hell.
+  # Palette „Graphit & Lotusrot" (Richtung B, Palette 2, von Felix gewählt 29.11.2026)
+  bg: "#141414"
+  bg-2: "#1f1f1f"
+  bg-3: "#272727"
+  red: "#d23a2e"
+  red-bright: "#e5493c"
+  red-text: "#ef6b5f"
+  gold: "#f2a48f"        # Variablenname historisch; Wert ist Lotus-Koralle
+  gold-soft: "#d9927f"
+  cream: "#f4f1ee"
+  cream-dim: "#c9c3be"
+  scrollbar-thumb: "#3a3a3a"
+  line: "rgba(244,241,238,0.10)"
+  glass: "rgba(244,241,238,0.06)"
+  glass-line: "rgba(244,241,238,0.14)"
+  # Scrims über Fotos: rgba(20,20,20,ALPHA).
+  # class="light" ist seit 29.11.2026 (Abend) KEINE Papierfläche mehr, sondern
+  # eine etwas hellere Graphitstufe: bg #1b1b1b, bg-2 #252525, bg-3 #2c2c2c.
 typography:
   display:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
+    fontFamily: "RL Display (= Bricolage Grotesque, size-adjust 84%)"
     fontSize: "clamp(2.9rem, 6.4vw, 5.6rem)"
-    fontWeight: 400
-    lineHeight: 1.02
+    fontWeight: 700
+    lineHeight: 1.0
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
+    fontFamily: "RL Display"
     fontSize: "clamp(2.1rem, 3.9vw, 3rem)"
-    fontWeight: 400
+    fontWeight: 700
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
+    fontFamily: "RL Display"
     fontSize: "1.2rem–1.7rem"
-    fontWeight: 400
+    fontWeight: 400–700
   em-accent:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
-    fontStyle: italic
-    fontWeight: 500
+    fontStyle: normal
+    fontWeight: 700
     color: "{colors.red-bright}"
   label:
-    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontFamily: "Inter Tight, sans-serif"
     fontSize: "0.6rem–0.78rem"
     fontWeight: 600
-    letterSpacing: "0.22em"
+    letterSpacing: "0.16em"
   body:
-    fontFamily: "Bricolage Grotesque, sans-serif"
+    fontFamily: "Inter Tight, sans-serif"
     fontSize: "0.88rem–1.08rem"
     fontWeight: 400
     lineHeight: 1.6
 rounded:
   focus: "4px"
-  scrollbar: "5px"
-  card: "10px"
-  img: "10px"
+  card: "18px"
+  img: "14px"
   menu: "14px"
   pill: "999px"
   full: "50%"
@@ -67,30 +65,28 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.red}"
-    textColor: "{colors.cream}"
+    textColor: "#ffffff"
     rounded: "{rounded.pill}"
-    padding: "16px 32px"
-    shadow: "0 4px 20px rgba(0,0,0,0.35)"
-  button-primary-hover:
-    backgroundColor: "{colors.red-bright}"
   button-outline:
-    backgroundColor: "transparent"
-    borderColor: "rgba(246,241,232,0.35)"
+    borderColor: "rgba(244,241,238,0.35)"
     textColor: "{colors.cream}"
     rounded: "{rounded.pill}"
-    padding: "16px 32px"
   chip:
     backgroundColor: "{colors.glass}"
     borderColor: "{colors.glass-line}"
     textColor: "{colors.gold}"
     rounded: "{rounded.pill}"
-    padding: "8px 18px"
-    effect: "backdrop-blur(14px) saturate(1.3), inset 0 1px 0 rgba(246,241,232,0.08)"
+  red-band:
+    backgroundColor: "{colors.red}"
+    textColor: "#ffffff"
+    button: "#141414 Pille mit #f4f1ee Text"
 ---
 
 # Design System: Red Lotus Asian Food
 
 ## Overview
+
+> **Stand 29.11.2026 (Abend): Umstellung auf „Graphit & Lotusrot".** Neutrales Graphit statt Warmschwarz, Lotus-Koralle (#f2a48f) statt Champagner-Gold, fette Grotesk (Bricolage Grotesque 700) statt Cormorant-Serif, Inter Tight für Text, 18px-Karten. Das Akzentwort in Headlines ist jetzt **gerade** und rot (nicht mehr kursiv). Durchgehend dunkel; `class="light"` ist nur noch eine hellere Graphitstufe. Pro Seite höchstens **ein** rotes Band (Startseite: „Was kostet euer Catering?" → Preisrechner). Wo unten noch Gold/Cormorant/Warmschwarz steht, gilt sinngemäß die neue Palette.
 
 **Creative North Star: „Der private Vorführraum" (The Private Screening)**
 
@@ -146,6 +142,6 @@ Gated: `html.js` (sonst alles sichtbar) und `prefers-reduced-motion` (alles aus)
 ### Don't
 - Keine 2px-Kanten-Buttons, kein 1px-Hairline-Grid, keine nackten Eyebrow-Zeilen mehr — das war das alte System.
 - Kein Unicode-Zeichen als Icon (✆ ◎ ✉ ⓕ ❊ sind abgelöst); Icons sind Stroke-SVGs in einheitlicher Strichstärke.
-- Rot nicht als Flächenfarbe, Gold nicht als Fließtextfarbe; Body-Text nie unter 4.5:1 Kontrast.
-- Keine Schatten als Karten-Schmuck; kein Parallax auf Text; keine Endlos-Animationen.
+- Rot als Fläche nur im einen roten Band pro Seite und in Buttons; Akzent-Koralle nicht als Fließtextfarbe; Body-Text nie unter 4.5:1 Kontrast.
+- Keine Schatten als Karten-Schmuck; kein Parallax auf Text; Endlos-Animation nur für die Hero-Diashow (Crossfade, 30 s Zyklus, bei reduced-motion aus).
 - Kein Stock- oder KI-Bildmaterial für Menschen, Trucks, Events (unverändert; Gerichtefotos in `img/gerichte/` dürfen retuschierte Studiokulisse haben).
