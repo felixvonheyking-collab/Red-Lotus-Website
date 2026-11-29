@@ -86,7 +86,7 @@ components:
 
 ## Overview
 
-> **Stand 29.11.2026 (Abend): Umstellung auf „Graphit & Lotusrot".** Neutrales Graphit statt Warmschwarz, Lotus-Koralle (#f2a48f) statt Champagner-Gold, fette Grotesk (Bricolage Grotesque 700) statt Cormorant-Serif, Inter Tight für Text, 18px-Karten. Das Akzentwort in Headlines ist jetzt **gerade** und rot (nicht mehr kursiv). Durchgehend dunkel; `class="light"` ist nur noch eine hellere Graphitstufe. Pro Seite höchstens **ein** rotes Band (Startseite: „Was kostet euer Catering?" → Preisrechner). Wo unten noch Gold/Cormorant/Warmschwarz steht, gilt sinngemäß die neue Palette.
+> **Stand 29.11.2026 (Abend): Umstellung auf „Graphit & Lotusrot".** Neutrales Graphit statt Warmschwarz, Lotus-Koralle (#f2a48f) statt Champagner-Gold, fette Grotesk (Bricolage Grotesque 700) statt Cormorant-Serif, Inter Tight für Text, 18px-Karten. Das Akzentwort in Headlines ist jetzt **gerade** und rot (nicht mehr kursiv). Durchgehend dunkel; `class="light"` ist nur noch eine hellere Graphitstufe. Pro Seite höchstens **ein** rotes Band (Startseite: „Was kostet euer Catering?" → Preisrechner). Wo unten noch Gold/Cormorant/Warmschwarz steht, gilt sinngemäß die neue Palette. **Ausnahme:** Die Druck-Infosheets in `tools/infosheets/` behalten bewusst das helle Drucklayout mit Cormorant Garamond und Bricolage Grotesque.
 
 **Creative North Star: „Der private Vorführraum" (The Private Screening)**
 

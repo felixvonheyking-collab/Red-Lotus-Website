@@ -56,6 +56,42 @@
         ],
         "createdAt": "2026-11-29T08:50:43.534Z",
         "reason": "user confirmed: Felix approved the proposed rice-paper #f6f1e8 light sections on 29.11.2026 ('okay alles mal ändern')"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bricolage grotesque",
+        "files": [
+          "tools/infosheets/catering.html"
+        ],
+        "createdAt": "2026-11-29T11:03:44.483Z",
+        "reason": "Print infosheets intentionally keep the previous light print layout and fonts (documented in DESIGN.md overview, 29.11.2026); website pages use the new Graphit system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cormorant garamond",
+        "files": [
+          "tools/infosheets/catering.html"
+        ],
+        "createdAt": "2026-11-29T11:03:44.483Z",
+        "reason": "Print infosheets intentionally keep the previous light print layout and fonts (documented in DESIGN.md overview, 29.11.2026); website pages use the new Graphit system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bricolage grotesque",
+        "files": [
+          "tools/infosheets/veranstalter.html"
+        ],
+        "createdAt": "2026-11-29T11:03:44.483Z",
+        "reason": "Print infosheets intentionally keep the previous light print layout and fonts (documented in DESIGN.md overview, 29.11.2026); website pages use the new Graphit system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cormorant garamond",
+        "files": [
+          "tools/infosheets/veranstalter.html"
+        ],
+        "createdAt": "2026-11-29T11:03:44.483Z",
+        "reason": "Print infosheets intentionally keep the previous light print layout and fonts (documented in DESIGN.md overview, 29.11.2026); website pages use the new Graphit system"
       }
     ]
   }
