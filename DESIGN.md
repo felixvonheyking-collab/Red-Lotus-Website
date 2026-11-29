@@ -2,22 +2,26 @@
 name: Red Lotus Asian Food
 description: Premium asiatisches Catering & Kochkurse in Biberach & Ulm
 colors:
-  bg: "#131110"
-  bg-2: "#1e1a16"
-  bg-3: "#242019"
-  red: "#c8382b"
-  red-bright: "#e0473a"
-  gold: "#d3b78c"
-  gold-soft: "#bfa274"
-  cream: "#f5f0e6"
+  bg: "#0f0e0d"
+  bg-2: "#1a1816"
+  bg-3: "#22201d"
+  red: "#d4392c"
+  red-bright: "#e24a3c"
+  gold: "#c9a86a"
+  gold-soft: "#b39459"
+  cream: "#f6f1e8"
   cream-dim: "#c9c2b4"
-  scrollbar-thumb: "#3a322a"
-  line: "rgba(211,183,140,0.16)"
-  glass: "rgba(245,240,230,0.07)"
-  glass-line: "rgba(245,240,230,0.16)"
+  scrollbar-thumb: "#33302c"
+  line: "rgba(201,168,106,0.16)"
+  glass: "rgba(246,241,232,0.07)"
+  glass-line: "rgba(246,241,232,0.16)"
   # Halbtransparente Werte: Scrims verdunkeln Fotos für Textlesbarkeit
-  # (Verläufe 0.06–0.94 über rgba(19,17,16,ALPHA)); Glass-Flächen liegen
+  # (Verläufe 0.06–0.94 über rgba(15,14,13,ALPHA)); Glass-Flächen liegen
   # mit backdrop-blur über Fotos oder dem Canvas.
+  # Helle Sektionen (class="light", seit 29.11.2026): Variablen werden in der
+  # Sektion umgedreht — bg #f6f1e8, bg-2 #ffffff, cream (Text) #1c1714,
+  # cream-dim #5e554d, gold #7d5f27, red-text #b8302a, line rgba(28,23,20,0.12).
+  # Rhythmus: Hero/Bewertungsfotos/Formulare dunkel, Inhalts- und Kachelblöcke hell.
 typography:
   display:
     fontFamily: "Cormorant Garamond, Georgia, serif"
@@ -71,7 +75,7 @@ components:
     backgroundColor: "{colors.red-bright}"
   button-outline:
     backgroundColor: "transparent"
-    borderColor: "rgba(245,240,230,0.35)"
+    borderColor: "rgba(246,241,232,0.35)"
     textColor: "{colors.cream}"
     rounded: "{rounded.pill}"
     padding: "16px 32px"
@@ -81,7 +85,7 @@ components:
     textColor: "{colors.gold}"
     rounded: "{rounded.pill}"
     padding: "8px 18px"
-    effect: "backdrop-blur(14px) saturate(1.3), inset 0 1px 0 rgba(245,240,230,0.08)"
+    effect: "backdrop-blur(14px) saturate(1.3), inset 0 1px 0 rgba(246,241,232,0.08)"
 ---
 
 # Design System: Red Lotus Asian Food
@@ -101,11 +105,11 @@ Redesign vom 22.08.2026 (Referenz: Sequel „Private screening after dark", styl
 
 ## Colors
 
-- **Lotus Red** (`#c8382b`): einziger gefüllter Akzent — Primär-CTA-Pille, Heute-Linie der Wochenkarte. **Lotus Red Bright** (`#e0473a`): Hover des CTAs und Farbe des kursiven Akzentworts.
-- **Champagne Gold** (`#d3b78c`) / **Gold Soft** (`#bfa274`): Chips, Labels, Icon-Strokes, Footer-Spaltentitel, Sterne, Meta-Angaben.
-- **Anthrazit-Nacht** (`#131110`): Canvas. **Fläche** (`#1e1a16`, `--bg-2`): Karten, Panels, Footer, Markt-Zeile. **Fläche hell** (`#242019`, `--bg-3`): Hover-Zustand von Karten.
-- **Warm Cream** (`#f5f0e6`): Primärtext/Headlines. **Cream Dim** (`#c9c2b4`): Fließtext.
-- **Hairline Gold** (`rgba(211,183,140,0.16)`): einzige Linienfarbe. **Glass** (`rgba(245,240,230,0.07)`) + **Glass Line** (`rgba(245,240,230,0.16)`): Chips, Icon-Buttons, gescrollter Header, Dropdowns.
+- **Lotus Red** (`#d4392c`): einziger gefüllter Akzent — Primär-CTA-Pille, Heute-Linie der Wochenkarte. **Lotus Red Bright** (`#e24a3c`): Hover des CTAs und Farbe des kursiven Akzentworts.
+- **Champagne Gold** (`#c9a86a`) / **Gold Soft** (`#b39459`): Chips, Labels, Icon-Strokes, Footer-Spaltentitel, Sterne, Meta-Angaben.
+- **Anthrazit-Nacht** (`#0f0e0d`): Canvas. **Fläche** (`#1a1816`, `--bg-2`): Karten, Panels, Footer, Markt-Zeile. **Fläche hell** (`#22201d`, `--bg-3`): Hover-Zustand von Karten.
+- **Warm Cream** (`#f6f1e8`): Primärtext/Headlines. **Cream Dim** (`#c9c2b4`): Fließtext.
+- **Hairline Gold** (`rgba(201,168,106,0.16)`): einzige Linienfarbe. **Glass** (`rgba(246,241,232,0.07)`) + **Glass Line** (`rgba(246,241,232,0.16)`): Chips, Icon-Buttons, gescrollter Header, Dropdowns.
 
 **The One Accent Rule (unverändert):** Rot nie als Fläche jenseits von Buttons und kleinen Marken. **Neu — The Photo Rule:** Scrims nur so stark, wie Text-Lesbarkeit es verlangt (4.5:1); das Foto bleibt erkennbar Hauptdarsteller.
 
