@@ -117,7 +117,7 @@ window.RL_PREISE = {
     },
     abholung: {
       name: "Abholung & Rückgabe",
-      kurz: "Gerichte von unserer Marktkarte: Ihr holt Essen und Warmhalte-Equipment in Warthausen ab – an Markttagen auch direkt am Markt – und bringt das Equipment zurück. Ohne Pauschale.",
+      kurz: "Gerichte von unserer Marktkarte: Ihr holt Essen und Warmhalte-Equipment in Warthausen ab – an Markttagen auch direkt am Markt – und bringt das Equipment zurück – ohne Servicekosten.",
       service: false, inklusiveHauptgerichte: 1,
       anker: [[30, 12]],                                      // Felix, 29.11.2026: ab 12 € mit einem Gericht
       zusatzGerichtProPerson: 2,                              // Felix, 29.11.2026: +2 € je weiteres Marktgericht

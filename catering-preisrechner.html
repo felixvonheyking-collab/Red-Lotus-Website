@@ -500,6 +500,16 @@
   .calc [hidden]{display:none !important;}
   .calc-format.is-off{opacity:.45;cursor:not-allowed;}
   .calc-format.is-off em::after{content:' – bei dieser Gästezahl nicht verfügbar';}
+  .calc-anlass{display:flex;flex-wrap:wrap;gap:10px;}
+  .calc-anlass label{cursor:pointer;}
+  .calc-anlass input{position:absolute;opacity:0;}
+  .calc-anlass span{display:inline-block;padding:11px 20px;border:1px solid var(--line);border-radius:999px;background:var(--bg-2);font-size:0.9rem;}
+  .calc-anlass input:checked + span{border-color:var(--red);box-shadow:0 0 0 1px var(--red);color:var(--red-text);font-weight:600;}
+  .calc-anlass input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px;}
+  .calc-anlass-step legend{font-size:1.25rem;}
+  .calc-hochzeit{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-card);padding:24px 26px;margin:6px 0 24px;}
+  .calc-hochzeit h3{font-size:1.5rem;margin-bottom:10px;}
+  .calc-hochzeit p{color:var(--cream-dim);margin-bottom:18px;}
   .calc-draft{background:#fff4d6;color:#5c4300;border:1px solid #e9c46a;border-radius:8px;padding:12px 16px;font-size:0.86rem;margin-bottom:28px;}
   @media(max-width:900px){
     .calc{grid-template-columns:1fr;}
@@ -590,7 +600,7 @@
   <div class="wrap">
     <span class="breadcrumb"><a href="/">Start</a> · <a href="catering.html">Catering</a> · Preisrechner</span>
     <h1>Catering-Preisrechner</h1>
-    <p class="lead">In zwei Minuten zum unverbindlichen Richtpreis für euer asiatisches Catering: Format wählen, Gästezahl und Datum eintragen, fertig. Catering vor Ort ab 60 Gästen, Abholung ab 30 – im Umkreis von rund 150&nbsp;km um Biberach.</p>
+    <p class="lead">Für Firmenfeiern und private Feste: in zwei Minuten zum unverbindlichen Richtpreis. Catering vor Ort ab 60 Gästen, Abholung ab 30 – im Umkreis von rund 150&nbsp;km um Biberach. Hochzeiten planen wir persönlich mit euch.</p>
   </div>
 </section>
 
@@ -599,7 +609,20 @@
     <!--PREIS-ENTWURF-HINWEIS-->
     <div class="calc">
       <form class="calc-steps" id="calcForm" novalidate>
-        <fieldset class="calc-step">
+        <fieldset class="calc-step calc-anlass-step">
+          <legend>Wofür plant ihr?</legend>
+          <div class="calc-anlass" id="calcAnlass">
+            <label><input type="radio" name="calcAnlass" value="Firmenevent" checked><span>Firmenfeier</span></label>
+            <label><input type="radio" name="calcAnlass" value="Private Feier"><span>Private Feier</span></label>
+            <label><input type="radio" name="calcAnlass" value="Hochzeit"><span>Hochzeit</span></label>
+          </div>
+        </fieldset>
+        <div class="calc-hochzeit" id="calcHochzeit" hidden>
+          <h3>Hochzeiten planen wir persönlich mit euch</h3>
+          <p>Menü, Ablauf, Sektempfang oder Mitternachtssnack – jede Hochzeit ist anders. Deshalb gibt es bei uns keinen Pauschalpreis aus dem Rechner, sondern ein persönliches Beratungsgespräch und ein Angebot, das genau zu eurem Tag passt.</p>
+          <a href="catering-hochzeiten.html#anfrage" class="btn btn-primary">Beratung anfragen</a>
+        </div>
+        <fieldset class="calc-step" id="calcStepFormat">
           <legend><span class="calc-n">1</span> Format</legend>
           <div class="calc-formats" id="calcFormats"></div>
         </fieldset>
@@ -635,7 +658,7 @@
 
         <fieldset class="calc-step">
           <legend><span class="calc-n">4</span> Geschirr</legend>
-          <p class="calc-hint" id="calcGeschirrService">Mehrweggeschirr und Besteck sind in der Pauschale enthalten – kein Müll, kein Aufpreis.</p>
+          <p class="calc-hint" id="calcGeschirrService">Mehrweggeschirr und Besteck sind inklusive – kein Müll, kein Aufpreis.</p>
           <div class="calc-checks" id="calcGeschirrAbholung">
             <label class="calc-check"><input type="checkbox" id="calcEinweg"> <span>Einweggeschirr &amp; Besteck dazu <small id="calcEinwegPreis"></small></span></label>
           </div>
@@ -654,7 +677,7 @@
               <input type="date" id="calcDatum">
             </div>
           </div>
-          <p class="calc-hint" id="calcKmHint">Biberach ca. 5&nbsp;km, Laupheim ca. 15&nbsp;km, Ulm ca. 45&nbsp;km, Ravensburg ca. 55&nbsp;km. Bis <span id="calcFreiKm"></span>&nbsp;km ist die Anfahrt inklusive, darüber 1,50&nbsp;€ je weiteren Kilometer.</p>
+          <p class="calc-hint" id="calcKmHint">Biberach ca. 5&nbsp;km, Laupheim ca. 15&nbsp;km, Ulm ca. 45&nbsp;km, Ravensburg ca. 55&nbsp;km. Bis <span id="calcFreiKm"></span>&nbsp;km ist die Anfahrt inklusive.</p>
         </fieldset>
       </form>
 
@@ -662,7 +685,7 @@
         <span class="calc-label" id="calcLabel">Euer Richtpreis pro Person</span>
         <div class="calc-total" id="calcPP">–</div>
         <div class="calc-pp" id="calcTotal"></div>
-        <table class="calc-table" id="calcTable"></table>
+        <table class="calc-table" id="calcTable" hidden></table>
         <p class="calc-note" id="calcNote"></p>
         <a href="#anfrage" class="btn btn-primary calc-cta">Mit diesem Richtpreis anfragen</a>
         <p class="calc-fine">Unverbindlicher Richtpreis inkl. MwSt., ohne Getränke. Verbindlich ist unser schriftliches Angebot. Bei Buchung <span id="calcAnzahlung"></span>&nbsp;% Anzahlung.</p>
@@ -857,10 +880,9 @@
   // ---- Formate als Auswahlkarten (inkl. Mittagstisch auf Anfrage)
   const fWrap = $('calcFormats');
   Object.entries(P.formate).concat([['mittagstisch', P.mittagstisch]]).forEach(([key, f]) => {
-    let preis = 'nach Absprache';
-    if (f.anker) preis = 'ab ' + eur(ab(f)) + ' pro Person' + (f.service ? ' + Pauschale' : '');
-    else if (f.preisProStueck) preis = eur(f.preisProStueck) + ' pro Stück + Pauschale';
-    const zus = f.service ? ` · ab ${P.schwelleService} Gästen` : (key === 'abholung' ? ` · ab ${P.mindestGaeste} Gästen` : '');
+    // Bewusst ohne Einzelpreise (Entscheidung Felix 29.11.2026): Kunden sehen nur das Ergebnis.
+    const preis = f.service ? `ab ${P.schwelleService} Gästen` : (key === 'abholung' ? `ab ${P.mindestGaeste} Gästen` : 'nach Absprache');
+    const zus = '';
     const label = document.createElement('label');
     label.className = 'calc-format';
     label.dataset.key = key;
@@ -876,7 +898,7 @@
     gSel.innerHTML = '';
     for (let i = inkl(f); i <= maxGer(f); i++) {
       const extra = i - inkl(f);
-      gSel.add(new Option(i + (i === 1 ? ' Gericht' : ' Gerichte') + (extra ? ` (+${eur(extra * zusatz(f))} p. P.)` : ' (inklusive)'), i));
+      gSel.add(new Option(i + (i === 1 ? ' Gericht' : ' Gerichte') + (extra ? '' : ' (inklusive)'), i));
     }
     gSel.value = Math.min(Math.max(alt, inkl(f)), maxGer(f));
     fillPremium();
@@ -884,14 +906,14 @@
   function fillPremium() {
     const pSel = $('calcPremium'), alt = +pSel.value || 0;
     pSel.innerHTML = '';
-    for (let i = 0; i <= +gSel.value; i++) pSel.add(new Option(i === 0 ? 'keins' : `${i} (+${eur(i * P.extras.rindSeafoodProPerson)} p. P.)`, i));
+    for (let i = 0; i <= +gSel.value; i++) pSel.add(new Option(i === 0 ? 'keins' : String(i), i));
     pSel.value = Math.min(alt, +gSel.value);
   }
-  $('calcVorspeisePreis').textContent = '+' + eur(P.extras.vorspeiseProPerson) + ' p. P.';
-  $('calcDessertPreis').textContent = '+' + eur(P.extras.dessertProPerson) + ' p. P.';
-  $('calcEinwegPreis').textContent = '+' + eur(P.formate.abholung.einwegProPerson) + ' p. P.';
+  $('calcVorspeisePreis').textContent = '';
+  $('calcDessertPreis').textContent = '';
+  $('calcEinwegPreis').textContent = '';
   $('calcPremiumName').textContent = P.premium.name;
-  $('calcPremiumText').textContent = P.premium.text + ' – ' + P.premium.preis;
+  $('calcPremiumText').textContent = P.premium.text + ' – auf Anfrage';
   $('calcFreiKm').textContent = P.anfahrt.inklusiveKm;
   $('calcAnzahlung').textContent = P.anzahlungProzent;
   ['calcGaesteRange', 'calcGaeste'].forEach((id) => { $(id).min = P.mindestGaeste; $(id).max = P.maxGaeste; $(id).step = P.gaesteSchritt; });
@@ -927,7 +949,7 @@
       fillGerichte();
     }
     $('calcGaesteHint').textContent = klein
-      ? `Unter ${P.schwelleService} Gästen bieten wir Abholung & Rückgabe an – ohne Pauschale. Truck, Buffet oder Live-Cooking für kleinere Runden gern auf Anfrage.`
+      ? `Unter ${P.schwelleService} Gästen bieten wir Abholung & Rückgabe an – ohne Servicekosten. Truck, Buffet oder Live-Cooking für kleinere Runden gern auf Anfrage.`
       : `Mindestens ${P.mindestGaeste} Gäste. Mehr als ${P.maxGaeste}? Fragt uns direkt an.`;
   }
 
@@ -986,7 +1008,7 @@
     if (regel && !f.service && regel.abholText) hinweise.push(regel.abholText);
     if (f.service && speisen < mindest) {
       zeilen.push([`Aufstockung auf Mindestumsatz${regel ? ' (' + regel.name + ')' : ''}`, mindest - speisen]);
-      hinweise.push(`${regel ? '' : 'Für Speisen gilt ein Mindestumsatz von ' + eur(mindest) + '. '}Bis zu diesem Betrag kosten ein weiteres Gericht, Vorspeise oder Dessert nichts extra.`);
+      hinweise.push(`${regel ? '' : 'Für Speisen gilt ein Mindestumsatz von ' + eur(mindest) + '. '}Bei dieser Gästezahl kosten ein weiteres Gericht, Vorspeise oder Dessert deshalb nichts extra.`);
       speisen = mindest;
     }
     if (f.service && !datum) hinweise.push('An Markttagen (Mi/Do) und Sommer-Wochenenden gilt ein höherer Mindestumsatz – tragt euer Datum ein für den genauen Preis.');
@@ -1003,13 +1025,13 @@
       if (R.lastMinute && tage >= 0 && tage < R.lastMinute.innerhalbTage && !belegt) {
         const b = -Math.round(speisen * R.lastMinute.prozent) / 100;
         speisen += b; zeilen.push([`Last-Minute-Rabatt ${R.lastMinute.prozent} %${zustand.belegt ? '' : ' (sofern der Tag frei ist)'}`, b]);
-        beschreibung.push('Last Minute');
+        beschreibung.push('Last Minute'); hinweise.push(`Darin enthalten: ${R.lastMinute.prozent} % Last-Minute-Rabatt${zustand.belegt ? '' : ' (sofern der Tag noch frei ist)'}.`);
       } else if (R.fruehbucher && f.service && gaeste >= R.fruehbucher.abGaeste) {
         const grenze = new Date(heute); grenze.setMonth(grenze.getMonth() + R.fruehbucher.abMonatenVorher);
         if (tag >= grenze && !belegt) {
           const b = -Math.round(speisen * R.fruehbucher.prozent) / 100;
           speisen += b; zeilen.push([`Frühbucher-Rabatt ${R.fruehbucher.prozent} %`, b]);
-          beschreibung.push('Frühbucher');
+          beschreibung.push('Frühbucher'); hinweise.push(`Darin enthalten: ${R.fruehbucher.prozent} % Frühbucher-Rabatt.`);
         }
       }
     }
@@ -1045,10 +1067,19 @@
   }
 
   function ansicht() {
+    const anlass = (document.querySelector('input[name="calcAnlass"]:checked') || {}).value;
+    const hochzeit = anlass === 'Hochzeit';
+    $('calcHochzeit').hidden = !hochzeit;
+    document.querySelectorAll('.calc-step:not(.calc-anlass-step)').forEach((fs) => fs.hidden = hochzeit);
+    document.querySelector('.calc-summary').hidden = hochzeit;
+    $('anfrage').hidden = hochzeit;
+    if (anlass && $('anlass').value !== anlass && !(zustand.format === 'mittagstisch')) $('anlass').value = anlass;
+    if (hochzeit) return;
     const key = zustand.format, f = P.formate[key];
     const mittag = key === 'mittagstisch';
     ['calcStepGaeste', 'calcStepGerichte'].forEach((id) => $(id).hidden = mittag);
-    document.querySelectorAll('.calc-step').forEach((fs, i) => { if (i >= 3) fs.hidden = mittag; });
+    document.querySelectorAll('.calc-step:not(.calc-anlass-step)').forEach((fs, i) => { fs.hidden = mittag && i >= 3; });
+    $('calcStepFormat').hidden = false;
     if (mittag) return rechne();
     document.querySelector('#calcStepGerichte .calc-grid2').hidden = !!f.fingerfood;
     $('calcPremium').closest('.field').hidden = !f.service;
@@ -1099,10 +1130,12 @@
       return;
     }
     const r = zustand.ergebnis;
-    const rechnerText = r.gesamt === null ? `Preisrechner: ${r.beschreibung}` : `Preisrechner: ${r.beschreibung}; ${r.gaeste} Gäste; ${r.km} km; Richtpreis ${eur(r.proKopf)} pro Person, gesamt ${eur(r.gesamt)}`;
+    const posten = [...document.querySelectorAll('#calcTable tr')].map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()).join('; ');
+    const rechnerText0 = r.gesamt === null ? `Preisrechner: ${r.beschreibung}` : `Preisrechner: ${r.beschreibung}; ${r.gaeste} Gäste; ${r.km} km; Richtpreis ${eur(r.proKopf)} pro Person, gesamt ${eur(r.gesamt)}`;
+    const rechnerText = rechnerText0 + (posten ? `\nKalkulation (intern): ${posten}` : '');
     const subject = encodeURIComponent('Catering-Anfrage (Preisrechner): ' + d.get('name'));
     const body = encodeURIComponent(
-      `Name: ${d.get('name')}\nE-Mail: ${d.get('email')}\nTelefon: ${d.get('telefon')}\nAnlass: ${d.get('anlass')}\nDatum: ${r.datum}\nLocation: ${d.get('location')}\n${rechnerText}\n\nNachricht:\n${d.get('nachricht')}`
+      `Name: ${d.get('name')}\nE-Mail: ${d.get('email')}\nTelefon: ${d.get('telefon')}\nAnlass: ${d.get('anlass')}\nDatum: ${r.datum}\nLocation: ${d.get('location')}\n${rechnerText0}\n\nNachricht:\n${d.get('nachricht')}`
     );
     const mailtoLink = `mailto:info@redlotus-asianfood.com?subject=${subject}&body=${body}`;
     const notizen = [
