@@ -1061,27 +1061,37 @@
     if (roh > P.maxGaeste) hinweise.unshift(`Mehr als ${P.maxGaeste} Gäste? Fragt uns direkt an – gerechnet mit ${P.maxGaeste}.`);
 
     // Leistungsumfang ohne Einzelbeträge: Kunden sehen, was im Preis steckt
-    const drin = [], nichtDrin = ['Getränke'];
+    const drin = [], service = [], nichtDrin = ['Getränke'];
     if (f.service) {
-      drin.push(f.fingerfood ? 'Fingerfood' : `Speisen: ${+gSel.value} Hauptgerichte mit Jasminreis`);
-      if (zustand.format === 'anhaenger') drin.push('3 Stunden Ausgabe – so viel eure Gäste möchten');
+      drin.push(f.fingerfood ? 'Fingerfood' : `${+gSel.value} Hauptgerichte mit Jasminreis`);
       if ($('calcVorspeise').checked) drin.push('Vorspeise');
       if ($('calcDessert').checked) drin.push('Dessert');
-      drin.push('Personal, Auf- und Abbau');
-      drin.push('Mehrweggeschirr und Besteck');
-      drin.push(km > P.anfahrt.inklusiveKm ? `Anfahrt (${km} km)` : `Anfahrt bis ${P.anfahrt.inklusiveKm} km`);
+      if (zustand.format === 'anhaenger') drin.push('3 Stunden Ausgabe – so viel eure Gäste möchten');
       if (zeilen.some(([t]) => t.startsWith('Aufstockung'))) drin.push('Ausgleich auf den Mindestumsatz');
+      // Service-Pauschale: benannt, aber ohne Betrag (Entscheidung Felix 29.11.2026)
+      if (f.kleinName) {
+        const gross = f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || (+gSel.value) >= (f.grossAbGerichten || Infinity));
+        const name = gross ? f.grossName : f.kleinName;
+        service.push(zustand.format === 'anhaenger' ? `Foodtruck vor Ort (${name})` : `Live-Cooking-Station vor Ort (${name})`);
+      }
+      service.push('Personal vor Ort');
+      service.push('Auf- und Abbau');
+      service.push('Mehrweggeschirr und Besteck');
+      service.push(km > P.anfahrt.inklusiveKm ? `Anfahrt (${km} km)` : `Anfahrt bis ${P.anfahrt.inklusiveKm} km`);
       if ($('calcPremiumZutaten').checked) nichtDrin.unshift('Aufpreis für Premium-Zutaten (kommt mit dem Angebot)');
     } else {
-      drin.push(`Speisen: ${+gSel.value} ${+gSel.value === 1 ? 'Gericht' : 'Gerichte'} von unserer Marktkarte`);
+      drin.push(`${+gSel.value} ${+gSel.value === 1 ? 'Gericht' : 'Gerichte'} von unserer Marktkarte`);
       drin.push('Warmhalte-Equipment zum Ausleihen');
       if ($('calcEinweg').checked) drin.push('Einweggeschirr und Besteck');
       nichtDrin.unshift('Lieferung und Personal vor Ort');
     }
-    $('calcIncl').innerHTML = `<b>Im Preis enthalten</b><ul>${drin.map((x) => `<li>${x}</li>`).join('')}</ul><b>Nicht enthalten</b><ul class="calc-incl-no">${nichtDrin.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    const liste = (xs, cls) => `<ul${cls ? ` class="${cls}"` : ''}>${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    $('calcIncl').innerHTML = `<b>${f.service ? 'Speisen' : 'Im Preis enthalten'}</b>${liste(drin)}`
+      + (service.length ? `<b>Service-Pauschale – im Preis enthalten</b>${liste(service)}` : '')
+      + `<b>Nicht enthalten</b>${liste(nichtDrin, 'calc-incl-no')}`;
 
     const proKopf = Math.round(gesamt / gaeste * 10) / 10;
-    $('calcLabel').textContent = f.service ? 'Euer Richtpreis pro Person – alles inklusive' : 'Euer Richtpreis pro Person';
+    $('calcLabel').textContent = f.service ? 'Pro Person inkl. Service-Pauschale' : 'Euer Richtpreis pro Person';
     $('calcPP').textContent = eur(proKopf);
     $('calcTotal').textContent = `Gesamt ca. ${eur(Math.round(gesamt))} für ${gaeste} Gäste`;
     $('calcTable').innerHTML = zeilen.map(([t, b]) => `<tr><td>${t}</td><td>${typeof b === 'string' ? b : b === 0 ? 'inklusive' : eur(Math.round(b * 100) / 100)}</td></tr>`).join('');
