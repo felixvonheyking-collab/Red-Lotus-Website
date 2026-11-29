@@ -182,7 +182,13 @@ def baue_koerper(gruppen) -> str:
             text = html.escape(beschreibung, quote=False)
             zeilen.append(f'            <div class="dish-info">{text}</div>')
         if varianten:
-            text = html.escape(" · ".join(varianten), quote=False)
+            # Varianten sind Alternativen (Topping-Wahl), keine Kombination:
+            # "Wahlweise Bacon, Hühnchen oder Vegan" statt "Bacon · Hühnchen · Vegan".
+            if len(varianten) < 2:
+                auswahl = "".join(varianten)
+            else:
+                auswahl = "Wahlweise " + ", ".join(varianten[:-1]) + " oder " + varianten[-1]
+            text = html.escape(auswahl, quote=False)
             zeilen.append(f'            <div class="dish-desc">{text}</div>')
         zeilen.append('          </div>')
     return "\n".join(zeilen)
