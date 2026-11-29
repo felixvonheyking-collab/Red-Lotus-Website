@@ -1246,7 +1246,7 @@
       }
     }
 
-    let gesamt = speisen;
+    let gesamt = speisen, pauSumme = 0;
     if (f.service) {
       const gross = f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || grossWegenGerichten(f));
       let pau = gross ? f.pauschaleGross : f.pauschaleKlein;
@@ -1256,9 +1256,9 @@
         const t = Math.min(1, Math.max(0, (gaeste - f.grossAbGaeste) / (f.gleitBisGaeste - f.grossAbGaeste)));
         pau = Math.round(f.pauschaleKlein + (f.pauschaleGross - f.pauschaleKlein) * t);
       }
-      gesamt += pau;
+      gesamt += pau; pauSumme = pau;
       const wer = f.kleinName ? ` – ${gross ? f.grossName : f.kleinName}` : '';
-      zeilen.push([`Pauschale${wer} (Personal, Auf-/Abbau, Einweggeschirr) · ${eur(Math.round(pau / gaeste * 100) / 100)} p. P.`, pau]);
+      zeilen.push([`Pauschale${wer} (Personal, Auf-/Abbau, Einweggeschirr)`, pau]);
       if ($('calcMehrweg').checked) { const b = gaeste * P.extras.mehrwegProPerson; gesamt += b; zeilen.push([`Mehrweggeschirr (${gaeste} × ${eur(P.extras.mehrwegProPerson)})`, b]); beschreibung.push('Mehrweggeschirr'); }
       if (km > P.anfahrt.inklusiveKm) {
         const kmB = P.anfahrt.modus === 'ueber' ? km - P.anfahrt.inklusiveKm : km;
@@ -1303,7 +1303,7 @@
     }
     const liste = (xs, cls) => `<ul${cls ? ` class="${cls}"` : ''}>${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
     $('calcIncl').innerHTML = `<b>${f.service ? 'Speisen' : 'Im Preis enthalten'}</b>${liste(drin)}`
-      + (service.length ? `<b>Service-Pauschale – im Preis enthalten</b>${liste(service)}` : '')
+      + (service.length ? `<b>Service-Pauschale – im Gesamtpreis enthalten</b>${liste(service)}` : '')
       + `<b>Nicht enthalten</b>${liste(nichtDrin, 'calc-incl-no')}`;
 
     if (zustand.wahl.length) beschreibung.push('Gerichte: ' + wahlText());
@@ -1314,9 +1314,18 @@
       hinweise.push('Andere Gerichte als die Wochenkarte stimmen wir mit euch ab – der Preis kann dafür abweichen.');
     }
     const proKopf = Math.round(gesamt / gaeste * 10) / 10;
-    $('calcLabel').textContent = f.service ? 'Pro Person inkl. Service-Pauschale' : 'Euer Richtpreis pro Person';
-    $('calcPP').textContent = eur(proKopf);
-    $('calcTotal').textContent = `Gesamt ca. ${eur(Math.round(gesamt))} für ${gaeste} Gäste`;
+    if (f.service) {
+      // Gesamtpreis groß (§ 3 Abs. 3 PAngV: bei Aufgliederung ist der Gesamtpreis hervorzuheben),
+      // darunter Speisen pro Person und Service-Pauschale getrennt – Felix 29.11.2026
+      const extras = gesamt - speisen - pauSumme;
+      $('calcLabel').textContent = `Richtpreis gesamt für ${gaeste} Gäste`;
+      $('calcPP').textContent = 'ca. ' + eur(Math.round(gesamt));
+      $('calcTotal').textContent = `Speisen ${eur(Math.round(speisen / gaeste * 10) / 10)} pro Person + Service-Pauschale ${eur(pauSumme)}` + (extras > 0.5 ? ` + Extras ${eur(Math.round(extras))}` : '');
+    } else {
+      $('calcLabel').textContent = 'Euer Richtpreis pro Person';
+      $('calcPP').textContent = eur(proKopf);
+      $('calcTotal').textContent = `Gesamt ca. ${eur(Math.round(gesamt))} für ${gaeste} Gäste`;
+    }
     $('calcTable').innerHTML = zeilen.map(([t, b]) => `<tr><td>${t}</td><td>${typeof b === 'string' ? b : b === 0 ? 'inklusive' : eur(Math.round(b * 100) / 100)}</td></tr>`).join('');
     $('calcNote').textContent = hinweise.join(' ');
     zustand.ergebnis = { gaeste, km: f.service ? km : 0, datum, gesamt: Math.round(gesamt), proKopf, beschreibung: beschreibung.join(', ') };
