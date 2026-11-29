@@ -3,83 +3,182 @@
 <head>
 <meta charset="utf-8">
 <title>Red Lotus Asian Food – Catering-Infosheet</title>
-<!-- Quelle für das PDF downloads/red-lotus-catering-infosheet.pdf.
-     Preise: Entscheidung Felix, Stand 08.11.2026 (Staffel, Mindestumsatz,
-     Anfahrt, Anzahlung). Bei Preisänderungen hier anpassen und das PDF neu
-     erzeugen: python3 tools/infosheets/build.py -->
+<!-- Quelle für das PDF downloads/red-lotus-catering-infosheet.pdf (2 Seiten).
+     ALLE PREISE kommen aus js/catering-preise.js (gleiche Datei wie der
+     Preisrechner auf der Website). Hier keine Zahlen eintragen.
+     PDF neu erzeugen: python3 tools/infosheets/build.py -->
 <link rel="stylesheet" href="infosheet.css">
+<script src="../../js/catering-preise.js"></script>
+<style>
+  .page + .page{break-before:page;}
+  header.slim{padding:6mm 14mm 5mm;align-items:center;}
+  header.slim h1{font-size:19pt;}
+  header.slim img.logo{height:11mm;}
+  .fmt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;}
+  .fmt-card{background:#fff;border:1px solid var(--line);border-radius:2.5mm;padding:4mm 4.2mm;display:flex;flex-direction:column;}
+  .fmt-card h2{margin-bottom:1.2mm;}
+  .fmt-card .ab{font-family:'Cormorant Garamond',Georgia,serif;font-size:19pt;color:var(--red-t);line-height:1;margin:1mm 0 2mm;}
+  .fmt-card .ab small{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:7.4pt;color:var(--dim);}
+  .fmt-card p{margin-bottom:2mm;}
+  .fmt-card .fit{margin-top:auto;color:var(--dim);font-size:7.4pt;border-top:1px solid var(--line);padding-top:1.8mm;}
+  .draft{position:absolute;top:3mm;right:14mm;background:#fff4d6;color:#5c4300;border:1px solid #e9c46a;border-radius:2mm;padding:1mm 3mm;font-size:7pt;font-weight:600;}
+</style>
 </head>
 <body>
-<div class="page">
+
+<!-- ================= Seite 1: Foodtruck-Catering mit den Anhängern ================= -->
+<div class="page" style="position:relative">
   <header>
     <div>
-      <div class="kicker">Catering-Infosheet · Biberach, Ulm &amp; Umgebung</div>
-      <h1>Asiatisches Catering<br>für <em>besondere</em> Momente.</h1>
-      <p class="sub">Firmenevents, Hochzeiten und private Feiern – frisch vor Ort gekocht, persönlich geplant, im Umkreis von 150&nbsp;km um Biberach.</p>
+      <div class="kicker">Catering-Infosheet · Seite 1 von 2 · Biberach, Ulm &amp; Umgebung</div>
+      <h1>Foodtruck-Catering<br>mit <em>unseren</em> Anhängern.</h1>
+      <p class="sub">Wir kommen mit der kleinen „Knutschkugel“ oder dem großen Truck zu eurem Event und kochen frisch vor Ort – für Firmenfeiern, Hochzeiten und private Feste ab <span data-p="mindestGaeste"></span> Gästen.</p>
+    </div>
+    <img class="logo" src="../../img/logo-wordmark-400.png" alt="Red Lotus Asian Food">
+  </header>
+
+  <div class="photos">
+    <img src="bilder/night-event.jpg" alt="">
+    <img src="bilder/foodtruck-gross.jpg" alt="">
+    <img src="bilder/foodtrucklein.jpg" alt="" style="object-position:center 60%">
+  </div>
+
+  <main>
+    <section>
+      <span class="label">So läuft Foodtruck-Catering</span>
+      <h2>Frisch aus dem Truck, so viel ihr wollt</h2>
+      <ul>
+        <li><span data-p="extras.inklusiveHauptgerichte"></span> Hauptgerichte nach Wahl mit Jasminreis</li>
+        <li>3 Stunden Ausgabe – eure Gäste essen, so viel sie möchten</li>
+        <li>Vegane Gerichte und Gerichte ohne glutenhaltige Zutaten möglich</li>
+        <li>Einweggeschirr inklusive, Porzellan auf Wunsch</li>
+        <li><span class="stars">★★★★★</span> 5,0 aus 28 Google-Bewertungen</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <span class="label">Preis pro Person · inkl. MwSt.</span>
+      <div class="price-hero"><span class="big" id="abAnhaenger"></span><span>pro Gast</span></div>
+      <table id="staffelAnhaenger"><tr><th>Gäste</th><th style="text-align:right">pro Person</th></tr></table>
+      <p class="note">Zzgl. Pauschale pro Event (siehe Konditionen). Getränke sind nicht enthalten.</p>
+    </section>
+
+    <section class="full box">
+      <span class="label">Unsere zwei Anhänger</span>
+      <table>
+        <tr><th></th><th>Großer Truck</th><th>Kleine „Knutschkugel“</th></tr>
+        <tr><td><b>Ideal für</b></td><td>größere Firmen- und Hochzeitsevents</td><td>kleinere Events, enge Standorte</td></tr>
+        <tr><td><b>Stellfläche</b></td><td>ca. 4,50&nbsp;m × 2,60&nbsp;m (mit Deichsel)</td><td>ca. 3,20&nbsp;m × 2,00&nbsp;m (mit Deichsel)</td></tr>
+        <tr><td><b>Strom</b></td><td>Starkstrom CEE: 1×16&nbsp;A, 1×32&nbsp;A oder 2×16&nbsp;A</td><td>Starkstrom CEE: 1×16&nbsp;A</td></tr>
+        <tr><td><b>Wasser &amp; Gas</b></td><td colspan="2">Kein Wasseranschluss nötig (eigener Vorrat), kein Gas – wir kochen vollständig elektrisch</td></tr>
+      </table>
+    </section>
+
+    <section class="full">
+      <span class="label">Extras &amp; Konditionen</span>
+      <table>
+        <tr><td>Pauschale pro Event (Auf- und Abbau, Personal)</td><td class="num" data-eur="pauschale"></td>
+            <td style="width:8mm"></td>
+            <td>Rind oder Seafood</td><td class="num"><span data-eur="extras.rindSeafoodProPerson"></span> p.&nbsp;P. je Gericht</td></tr>
+        <tr><td>Weiteres Hauptgericht</td><td class="num"><span data-eur="extras.zusatzGerichtProPerson"></span> p.&nbsp;P.</td>
+            <td></td>
+            <td>Vorspeise / Dessert</td><td class="num">je <span data-eur="extras.vorspeiseProPerson"></span> p.&nbsp;P.</td></tr>
+        <tr><td>Porzellan &amp; Besteck</td><td class="num"><span data-eur="extras.porzellanProPerson"></span> p.&nbsp;P.</td>
+            <td></td>
+            <td>Anfahrt ab <span data-p="anfahrt.inklusiveKm"></span>&nbsp;km (einfache Strecke)</td><td class="num"><span data-eur="anfahrt.euroProKm"></span>/km</td></tr>
+        <tr><td>Mindestumsatz Speisen</td><td class="num" data-eur="mindestumsatzSpeisen"></td>
+            <td></td>
+            <td>Anzahlung bei Buchung</td><td class="num"><span data-p="anzahlungProzent"></span>&nbsp;%</td></tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <div class="cta">Euren Preis in 2 Minuten<br><em>selbst berechnen.</em></div>
+      <div class="stand">Stand: <span data-p="stand"></span> · Alle Preise inkl. MwSt. · Verbindlich ist das individuelle Angebot.</div>
+    </div>
+    <div class="contact">
+      <b>WhatsApp &amp; Telefon</b> +49 151 55460254<br>
+      <b>E-Mail</b> info@redlotus-asianfood.com<br>
+      <b>Web</b> redlotus-asianfood.com<br>
+      <b>Instagram</b> @red_lotus_asianfood
+    </div>
+    <div class="qrwrap">
+      <div class="qr"><img src="qr-preisrechner.png" alt="QR-Code zum Catering-Preisrechner"></div>
+      <span>Scannen für den Preisrechner und das Anfrageformular</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= Seite 2: Buffet, Live-Cooking, Fingerfood ================= -->
+<div class="page" style="position:relative">
+  <header class="slim">
+    <div>
+      <div class="kicker">Catering-Infosheet · Seite 2 von 2</div>
+      <h1>Buffet, <em>Live-Cooking</em> &amp; Fingerfood.</h1>
     </div>
     <img class="logo" src="../../img/logo-wordmark-400.png" alt="Red Lotus Asian Food">
   </header>
 
   <div class="photos">
     <img src="bilder/hero-buffet.jpg" alt="">
-    <img src="bilder/pad-thai-live-cooking.jpg" alt="">
-    <img src="bilder/summer-rolls-lantern.jpg" alt="">
+    <img src="bilder/pad-thai-live-cooking.jpg" alt="" style="object-position:center 30%">
+    <img src="bilder/fingerfood-miang-kham.jpg" alt="">
   </div>
 
   <main>
+    <section class="full">
+      <span class="label">Drei Formate für eure Location</span>
+      <div class="fmt-cards">
+        <div class="fmt-card">
+          <h2>Live-Cooking</h2>
+          <div class="ab" data-ab="livecooking"></div>
+          <p>Wir kochen an einer Wok-Station direkt vor euren Gästen – das Erlebnis zum Essen.</p>
+          <p class="fit">Passt zu: Firmenfeiern, Sommerfesten, Hochzeiten</p>
+        </div>
+        <div class="fmt-card">
+          <h2>Buffet</h2>
+          <div class="ab" data-ab="buffet"></div>
+          <p>Warmes Buffet mit asiatischen Klassikern, von uns aufgebaut, betreut und wieder abgeräumt.</p>
+          <p class="fit">Passt zu: Weihnachtsfeiern, Geburtstagen, Jubiläen</p>
+        </div>
+        <div class="fmt-card">
+          <h2>Fingerfood</h2>
+          <div class="ab" data-ab="fingerfood"></div>
+          <p>Fein angerichtete Häppchen – als Empfang, für Meetings oder als Ergänzung zum Hauptgang.</p>
+          <p class="fit">Passt zu: Sektempfang, Kundenterminen, Meetings</p>
+        </div>
+      </div>
+      <p class="note">Alle Formate ab <span data-p="mindestGaeste"></span> Gästen und kombinierbar, zzgl. Pauschale und Anfahrt wie auf Seite 1. Ein sitzendes Mehrgangmenü stellen wir auf Anfrage zusammen.</p>
+    </section>
+
     <section>
       <span class="label">Warum Red Lotus</span>
       <h2>Handwerk statt Beliebigkeit</h2>
       <ul>
         <li>Seit 2022 asiatische Küche, frisch und von Hand – kein Convenience-Food</li>
-        <li>Vegane Gerichte und Gerichte ohne glutenhaltige Zutaten möglich</li>
-        <li>Für 50 bis 300 Gäste, ein fester Ansprechpartner von der Anfrage bis zum Abbau</li>
-        <li>Live-Cooking am Truck, Buffet, Fingerfood oder sitzendes Menü</li>
+        <li>Ein fester Ansprechpartner von der Anfrage bis zum Abbau</li>
+        <li>Im Umkreis von 150&nbsp;km um Biberach im Einsatz</li>
         <li><span class="stars">★★★★★</span> 5,0 aus 28 Google-Bewertungen</li>
       </ul>
     </section>
 
-    <section class="box">
-      <span class="label">Foodtruck-Catering · Preis pro Person</span>
-      <div class="price-hero"><span class="big">ab 18&nbsp;€</span><span>pro Gast, inkl. MwSt.</span></div>
-      <table>
-        <tr><th>Gäste</th><th style="text-align:right">pro Person</th></tr>
-        <tr><td>bis 149 Gäste</td><td class="num">20&nbsp;€</td></tr>
-        <tr><td>ab 150 Gäste</td><td class="num">19&nbsp;€</td></tr>
-        <tr><td>ab 250 Gäste</td><td class="num">18&nbsp;€</td></tr>
-      </table>
-      <p class="note">Enthalten: 2 Hauptgerichte mit Jasminreis, 3&nbsp;Stunden Ausgabe – eure Gäste essen, so viel sie möchten – und Einweggeschirr.</p>
-    </section>
-
     <section>
-      <span class="label">Extras &amp; Konditionen</span>
-      <table>
-        <tr><td>Rind oder Seafood</td><td class="num">+3&nbsp;€ p.&nbsp;P. je Gericht</td></tr>
-        <tr><td>Vorspeisen &amp; Desserts</td><td class="num">pro Stück nach Karte</td></tr>
-        <tr><td>Porzellangeschirr</td><td class="num">gegen Aufpreis</td></tr>
-        <tr><td>Anfahrt ab 50&nbsp;km (einfache Strecke)</td><td class="num">1,50&nbsp;€/km</td></tr>
-        <tr><td>Mindestumsatz (Speisen)</td><td class="num">1.500&nbsp;€</td></tr>
-        <tr><td>Anzahlung bei Buchung</td><td class="num">25&nbsp;%</td></tr>
-      </table>
-      <p class="note">Getränke sind nicht enthalten. Buffet, Fingerfood und sitzendes Menü kalkulieren wir individuell.</p>
-    </section>
-
-    <section>
-      <span class="label">Vier Formate</span>
-      <h2>Was passt zu eurem Anlass?</h2>
-      <table>
-        <tr><td class="fmt"><b>Foodtruck vor Ort</b> – Live gekocht vor den Augen der Gäste<small>Passt zu: Sommerfeste, Festivals, Mitternachtssnack</small></td></tr>
-        <tr><td class="fmt"><b>Buffet</b> – Warm oder kalt, auf- und abgebaut<small>Passt zu: Weihnachtsfeiern, Geburtstage, Jubiläen</small></td></tr>
-        <tr><td class="fmt"><b>Fingerfood</b> – Fein angerichtete Häppchen<small>Passt zu: Sektempfang, Meetings, Kundentermine</small></td></tr>
-        <tr><td class="fmt"><b>Sitzendes Menü</b> – Mehrere Gänge am Tisch<small>Passt zu: Hochzeiten, festliche Anlässe</small></td></tr>
-      </table>
+      <span class="label">Häufig kombiniert</span>
+      <h2>Ideen für euer Event</h2>
+      <ul>
+        <li>Sektempfang mit Fingerfood, danach Buffet</li>
+        <li>Hochzeit: Menü am Abend, Foodtruck als Mitternachtssnack</li>
+        <li>Firmenfeier: Live-Cooking-Station plus Dessert</li>
+      </ul>
     </section>
 
     <section class="full">
       <span class="label">So läuft’s ab</span>
       <div class="steps">
-        <div><div class="n">01</div><b>Anfrage</b>Termin, ungefähre Gästezahl, Anlass – per Formular oder WhatsApp.</div>
-        <div><div class="n">02</div><b>Gespräch</b>Format, Menü und Budget – persönlich, am Telefon oder schriftlich.</div>
+        <div><div class="n">01</div><b>Preis berechnen</b>Mit dem Preisrechner auf unserer Website oder per WhatsApp anfragen.</div>
+        <div><div class="n">02</div><b>Gespräch</b>Format, Gerichte und Ablauf – persönlich, am Telefon oder schriftlich.</div>
         <div><div class="n">03</div><b>Angebot</b>Ein klares Angebot mit allen Kosten, ohne versteckte Posten.</div>
         <div><div class="n">04</div><b>Durchführung</b>Wir bauen auf, kochen frisch und übernehmen den Abbau.</div>
       </div>
@@ -89,7 +188,7 @@
   <footer>
     <div>
       <div class="cta">Euer Termin ist noch frei?<br><em>Fragt einfach an.</em></div>
-      <div class="stand">Stand: November 2026 · Alle Preise inkl. MwSt. · Verbindlich ist das individuelle Angebot.</div>
+      <div class="stand">Stand: <span data-p="stand"></span> · Alle Preise inkl. MwSt.</div>
     </div>
     <div class="contact">
       <b>WhatsApp &amp; Telefon</b> +49 151 55460254<br>
@@ -98,10 +197,31 @@
       <b>Instagram</b> @red_lotus_asianfood
     </div>
     <div class="qrwrap">
-      <div class="qr"><img src="qr-catering.png" alt="QR-Code zur Catering-Seite"></div>
-      <span>Scannen für alle Catering-Infos und das Anfrageformular</span>
+      <div class="qr"><img src="qr-preisrechner.png" alt="QR-Code zum Catering-Preisrechner"></div>
+      <span>Scannen für den Preisrechner und das Anfrageformular</span>
     </div>
   </footer>
 </div>
+
+<script>
+  const P = window.RL_PREISE;
+  const get = (pfad) => pfad.split('.').reduce((o, k) => o[k], P);
+  const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
+  document.querySelectorAll('[data-p]').forEach((el) => el.textContent = get(el.dataset.p));
+  document.querySelectorAll('[data-eur]').forEach((el) => el.textContent = eur(get(el.dataset.eur)));
+  const f = P.formate;
+  const ab = (fm) => fm.staffel ? fm.staffel[fm.staffel.length - 1][1] : fm.preisProStueck;
+  document.getElementById('abAnhaenger').textContent = 'ab ' + eur(ab(f.anhaenger));
+  const st = f.anhaenger.staffel;
+  document.getElementById('staffelAnhaenger').insertAdjacentHTML('beforeend', st.map(([von, preis], i) => {
+    const bis = st[i + 1] ? st[i + 1][0] - 1 : P.maxGaeste;
+    return `<tr><td>${von}–${bis} Gäste</td><td class="num">${eur(preis)}</td></tr>`;
+  }).join(''));
+  document.querySelectorAll('[data-ab]').forEach((el) => {
+    const fm = f[el.dataset.ab];
+    el.innerHTML = 'ab ' + eur(ab(fm)) + (fm.staffel ? ' <small>pro Person</small>' : ' <small>pro Stück</small>');
+  });
+  if (P.entwurf) document.querySelectorAll('.page').forEach((p) => p.insertAdjacentHTML('afterbegin', '<div class="draft">ENTWURF – Preise nicht freigegeben</div>'));
+</script>
 </body>
 </html>

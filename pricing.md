@@ -216,32 +216,14 @@ ist durchgehend günstiger als die mit Fleisch.
 
 ## Catering
 
-Stand: 2026-11-29. Infosheet als PDF:
-https://redlotus-asianfood.com/downloads/red-lotus-catering-infosheet.pdf
+Stand: 2026-11-29. Die Catering-Preise werden gerade neu festgelegt.
+Aktueller Richtpreis für jede Kombination aus Format, Gästezahl (ab 30),
+Gerichten, Geschirr und Anfahrt: https://redlotus-asianfood.com/catering-preisrechner.html
 
-### Foodtruck-Catering (Live-Cooking vor Ort)
-
-Preis pro Person inklusive Mehrwertsteuer, für 2 Hauptgerichte mit Jasminreis,
-3 Stunden Ausgabe (die Gäste essen, so viel sie möchten) und Einweggeschirr:
-
-- bis 149 Gäste: 20,00 € pro Person
-- ab 150 Gäste: 19,00 € pro Person
-- ab 250 Gäste: 18,00 € pro Person
-
-Extras und Konditionen:
-- Rind oder Seafood: 3,00 € pro Person je Gericht zusätzlich
-- Vorspeisen und Desserts: pro Stück nach Karte
-- Porzellangeschirr: gegen Aufpreis
-- Anfahrt ab 50 km (einfache Strecke): 1,50 € pro km
-- Mindestumsatz (Speisen): 1.500 €
-- Anzahlung bei Buchung: 25 %
-- Getränke sind nicht enthalten
-
-### Buffet, Fingerfood und sitzendes Menü — nach Angebot
-
-Diese Formate werden einzeln kalkuliert (Gästezahl, Gerichte, Personal,
-Geschirr, Anfahrt). Anfrage über https://redlotus-asianfood.com/kontakt.html
-oder direkt an info@redlotus-asianfood.com beziehungsweise +49 151 55460254.
+Formate: Foodtruck-Catering mit unseren Anhängern (3 Stunden Ausgabe), Live-Cooking-Station,
+Buffet, Fingerfood. Sitzendes Menü auf Anfrage. Getränke sind nicht enthalten.
+Anfrage über den Preisrechner, https://redlotus-asianfood.com/kontakt.html,
+info@redlotus-asianfood.com oder +49 151 55460254.
 
 ## Kochkurse — nach Angebot
 

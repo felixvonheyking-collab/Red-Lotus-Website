@@ -564,6 +564,17 @@
     .js .reveal{opacity:1;transform:none;}
   }
 
+
+  /* Bewegter Hero (29.11.2026): echte Event-Fotos blenden nacheinander über
+     das Startbild – mit langsamem Zoom. Keine KI-Bilder (PRODUCT.md).
+     Bei "weniger Bewegung" bleibt nur das Startbild stehen. */
+  .hero-bg img.slide{position:absolute;inset:0;opacity:0;transform:scale(1.06);}
+  .js .hero-bg img.slide{animation:heroslide 24s linear infinite;will-change:opacity,transform;}
+  .js .hero-bg img.slide:nth-of-type(2){animation-delay:6s;}
+  .js .hero-bg img.slide:nth-of-type(3){animation-delay:12s;}
+  .js .hero-bg img.slide:nth-of-type(4){animation-delay:18s;}
+  @keyframes heroslide{0%{opacity:0;transform:scale(1.08);}5%{opacity:1;}25%{opacity:1;}30%{opacity:0;transform:scale(1);}100%{opacity:0;transform:scale(1);}}
+  @media (prefers-reduced-motion: reduce){.js .hero-bg img.slide{animation:none;display:none;}}
   /* ============================================================
      Helle Sektionen (Farbschema-Modernisierung 29.11.2026)
      Hell-Dunkel-Rhythmus: Abschnitte mit class="light" stehen auf
@@ -652,6 +663,9 @@
 <section class="hero" id="top">
   <div class="hero-bg">
     <img src="img/hero-buffet.jpg" srcset="img/hero-buffet-800.webp 800w, img/hero-buffet-1400.webp 1400w, img/hero-buffet-1800.webp 1800w" sizes="100vw" alt="Festlich angerichtetes asiatisches Catering-Buffet von Red Lotus im warmen Kerzenlicht" width="1800" height="1200" fetchpriority="high">
+    <img class="slide" src="img/night-event.jpg" srcset="img/night-event-800.webp 800w, img/night-event-1400.webp 1400w, img/night-event-1800.webp 1800w" sizes="100vw" alt="Red Lotus Foodtruck bei einem Abendevent mit Gästen" loading="lazy" decoding="async" fetchpriority="low" aria-hidden="true">
+    <img class="slide" style="object-position:72% 30%" src="img/pad-thai-live-cooking.jpg" srcset="img/pad-thai-live-cooking-800.webp 800w, img/pad-thai-live-cooking-1400.webp 1400w" sizes="100vw" alt="Pearl beim Live-Cooking von Pad Thai am Catering-Buffet" loading="lazy" decoding="async" fetchpriority="low" aria-hidden="true">
+    <img class="slide" src="img/firmenevent-buffet.jpg" srcset="img/firmenevent-buffet-800.webp 800w, img/firmenevent-buffet-1400.webp 1400w" sizes="100vw" alt="Asiatisches Buffet von Red Lotus bei einem Firmenevent" loading="lazy" decoding="async" fetchpriority="low" aria-hidden="true">
   </div>
   <div class="wrap">
     <div class="hero-content">
@@ -901,7 +915,7 @@
     </div>
     <div style="text-align:center;margin-top:40px;">
       <a href="downloads/red-lotus-catering-infosheet.pdf" class="btn btn-outline" download>Catering-Infosheet (PDF)</a>
-      <p style="margin-top:12px;font-size:0.82rem;color:var(--cream-dim);">Foodtruck-Catering ab 18&nbsp;€ pro Person – alle Preise und Konditionen auf einer Seite.</p>
+      <p style="margin-top:12px;font-size:0.82rem;color:var(--cream-dim);">Alle Formate und Konditionen auf zwei Seiten – oder euren Preis direkt <a href="catering-preisrechner.html" style="color:var(--gold);border-bottom:1px solid var(--line);">im Preisrechner</a> berechnen.</p>
     </div>
   </div>
 </section>
