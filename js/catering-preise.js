@@ -1,74 +1,97 @@
 /* =====================================================================
    Red Lotus Asian Food – Catering-Preise
    EINZIGE Stelle für alle Preise des Catering-Preisrechners
-   (catering-preisrechner.html). Preise in Euro, inklusive MwSt.
+   (catering-preisrechner.html) und des Catering-Infosheets
+   (tools/infosheets/catering.html). Preise in Euro, inklusive MwSt.
 
-   ⚠ ENTWURF (29.11.2026): Felix hat die bisherige Staffel 20/19/18 € als
-   zu niedrig bezeichnet, neue Werte und die Pauschale fehlen noch.
-   Alle mit "PLATZHALTER" markierten Werte sind NICHT freigegeben.
-   Solange entwurf: true gesetzt ist, zeigt die Seite einen Hinweis.
-   Nach Freigabe: Werte eintragen, entwurf auf false setzen.
+   Preismodell (Felix, 29.11.2026):
+   - Service-Formate (Anhänger, Live-Cooking, Buffet, Fingerfood):
+     Preis pro Kopf + Pauschale. Die Pauschale hängt von Format und
+     Gästezahl ab (kleiner Anhänger / wenige Gäste = weniger Aufwand
+     und Personal = niedrigere Pauschale) und enthält Geschirr & Besteck.
+     Im Ergebnis wird die Pauschale auf die Gäste umgelegt.
+   - Unterhalb von "schwelleService" Gästen nur Abholung & Rückgabe
+     (Essen und Equipment), dafür ohne Pauschale.
+   - Mittagstisch nach Absprache (kein Preis im Rechner).
+
+   ⚠ ENTWURF: Alle mit "PLATZHALTER" markierten Zahlen sind NICHT
+   freigegeben. Solange entwurf: true gesetzt ist, zeigen Rechner und
+   Infosheet einen Hinweis. Nach Freigabe: Werte eintragen, entwurf: false.
    ===================================================================== */
 window.RL_PREISE = {
   entwurf: true,
   stand: "November 2026",
 
-  mindestGaeste: 30,          // Felix, 29.11.2026
-  maxGaeste: 300,             // darüber: individuelle Anfrage
-  mindestumsatzSpeisen: 1500, // Felix, 08.11.2026
-  anzahlungProzent: 25,       // Felix, 08.11.2026
-
-  // Pauschale pro Event (Aufbau, Abbau, Personal, Nebenkosten).
-  pauschale: 750,             // PLATZHALTER – Wiki-Notiz Juni 2026 "Nebenkostenpauschale 750 €", aktuell unbestätigt
+  mindestGaeste: 30,            // Felix, 29.11.2026
+  schwelleService: 50,          // PLATZHALTER – darunter nur Abholung (Felix: "bei weniger Gästen")
+  maxGaeste: 300,               // darüber: individuelle Anfrage
+  mindestumsatzSpeisen: 1500,   // Felix, 08.11.2026 – gilt für Service-Formate
+  anzahlungProzent: 25,         // Felix, 08.11.2026
 
   anfahrt: {
-    inklusiveKm: 50,          // Felix, 08.11.2026: Anfahrt ab 50 km
-    euroProKm: 1.5,           // Felix, 08.11.2026: 1,50 €/km einfache Strecke
-    // "alle": ab 51 km wird jeder Kilometer berechnet; "ueber": nur die Kilometer über 50
-    modus: "alle"             // PLATZHALTER – noch zu klären
+    inklusiveKm: 50,            // Felix, 08.11.2026: Anfahrt ab 50 km
+    euroProKm: 1.5,             // Felix, 08.11.2026: 1,50 €/km einfache Strecke
+    modus: "alle"               // PLATZHALTER – "alle": ab 51 km jeder km; "ueber": nur km über 50
   },
 
   hauptsaison: {
-    monate: [5, 6, 7, 8, 9],  // Felix, 08.11.2026: Mai–September
-    zuschlagProzent: 0        // PLATZHALTER – Felix will höhere Preise in der Hauptsaison, Höhe offen
+    monate: [5, 6, 7, 8, 9],    // Felix, 08.11.2026: Mai–September
+    zuschlagProzent: 0          // PLATZHALTER – Höhe offen
   },
 
-  // Preis pro Person nach Gästezahl: [ab Gäste, Euro pro Person]
+  // staffel:    [ab Gäste, Euro pro Person für die Speisen]
+  // pauschale:  [ab Gäste, Euro pro Event] – enthält Auf-/Abbau, Personal, Geschirr & Besteck
   formate: {
     anhaenger: {
       name: "Foodtruck-Catering",
       kurz: "Mit unserer Knutschkugel oder dem großen Truck vor Ort, 3 Stunden Ausgabe – eure Gäste essen, so viel sie möchten.",
-      hauptgerichte: true,
-      staffel: [[30, 20], [150, 19], [250, 18]]   // PLATZHALTER – alte Staffel, laut Felix zu niedrig
+      service: true, hauptgerichte: true,
+      staffel:   [[50, 24], [150, 23], [250, 22]],           // PLATZHALTER – "Preis pro Kopf höher"
+      pauschale: [[50, 350], [100, 550], [150, 750]],         // PLATZHALTER – bis 99 Gäste Knutschkugel, darüber großer Truck?
+      pauschaleHinweis: "bis 99 Gäste mit der Knutschkugel, darüber mit dem großen Truck" // PLATZHALTER
     },
     livecooking: {
       name: "Live-Cooking-Station",
       kurz: "Wir kochen vor den Augen eurer Gäste an einer Wok-Station in eurer Location.",
-      hauptgerichte: true,
-      staffel: [[30, 20], [150, 19], [250, 18]]   // PLATZHALTER
+      service: true, hauptgerichte: true,
+      staffel:   [[50, 26], [150, 25], [250, 24]],           // PLATZHALTER
+      pauschale: [[50, 450], [100, 650], [150, 850]]          // PLATZHALTER
     },
     buffet: {
       name: "Buffet",
       kurz: "Warmes Buffet, von uns aufgebaut, betreut und am Ende wieder abgeräumt.",
-      hauptgerichte: true,
-      staffel: [[30, 20], [150, 19], [250, 18]]   // PLATZHALTER
+      service: true, hauptgerichte: true,
+      staffel:   [[50, 24], [150, 23], [250, 22]],           // PLATZHALTER
+      pauschale: [[50, 350], [100, 550], [150, 750]]          // PLATZHALTER
     },
     fingerfood: {
       name: "Fingerfood",
       kurz: "Fein angerichtete Häppchen für Empfang, Meeting oder als Ergänzung.",
-      hauptgerichte: false,
-      stueckOptionen: [6, 8, 10],                 // Stück pro Gast zur Auswahl – PLATZHALTER
-      preisProStueck: 2.5                         // PLATZHALTER
+      service: true, hauptgerichte: false,
+      stueckOptionen: [6, 8, 10],                             // PLATZHALTER
+      preisProStueck: 2.8,                                    // PLATZHALTER
+      pauschale: [[50, 250], [100, 400], [150, 550]]          // PLATZHALTER
+    },
+    abholung: {
+      name: "Abholung & Rückgabe",
+      kurz: "Ihr holt Essen und Warmhalte-Equipment in Warthausen ab und bringt das Equipment zurück – ohne Pauschale.",
+      service: false, hauptgerichte: true,
+      staffel:   [[30, 18], [80, 17], [150, 16]],            // PLATZHALTER
+      einwegProPerson: 1.5                                    // PLATZHALTER – Einweggeschirr & Besteck optional
     }
+  },
+
+  mittagstisch: {
+    name: "Mittagstisch",
+    kurz: "Regelmäßiger Mittagstisch für euer Team – Umfang, Lieferung und Preis nach Absprache."
   },
 
   extras: {
     inklusiveHauptgerichte: 2,   // Felix, 08.11.2026: 2 Hauptgerichte inklusive (mit Jasminreis)
     maxHauptgerichte: 4,
-    zusatzGerichtProPerson: 4,   // PLATZHALTER – "weitere gegen Aufpreis", Höhe offen
+    zusatzGerichtProPerson: 4,   // PLATZHALTER
     rindSeafoodProPerson: 3,     // Felix, 08.11.2026: +3 € pro Person je Gericht
-    vorspeiseProPerson: 4,       // PLATZHALTER – "pro Stück nach Karte"
-    dessertProPerson: 4,         // PLATZHALTER – "pro Stück nach Karte"
-    porzellanProPerson: 3        // PLATZHALTER – "Porzellan gegen Aufpreis", Höhe offen
+    vorspeiseProPerson: 4,       // PLATZHALTER
+    dessertProPerson: 4          // PLATZHALTER
   }
 };
