@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "tools/infosheets/catering.html"
+        ],
+        "createdAt": "2026-11-29T08:50:43.499Z",
+        "reason": "Brand system: DESIGN.md defines em-accent as Cormorant Garamond italic red, used site-wide; infosheet mirrors the website hero"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "tools/infosheets/catering.html"
+        ],
+        "createdAt": "2026-11-29T08:50:43.507Z",
+        "reason": "Print A4 one-pager: two-line headline at 22pt, verified in rendered PDF to leave the full page for content"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tools/infosheets/catering.html"
+        ],
+        "createdAt": "2026-11-29T08:50:43.514Z",
+        "reason": "user confirmed: Felix approved the proposed rice-paper #f6f1e8 light sections on 29.11.2026 ('okay alles mal ändern')"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "tools/infosheets/veranstalter.html"
+        ],
+        "createdAt": "2026-11-29T08:50:43.520Z",
+        "reason": "Brand system: DESIGN.md defines em-accent as Cormorant Garamond italic red, used site-wide; infosheet mirrors the website hero"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "tools/infosheets/veranstalter.html"
+        ],
+        "createdAt": "2026-11-29T08:50:43.527Z",
+        "reason": "Print A4 one-pager: two-line headline at 22pt, verified in rendered PDF to leave the full page for content"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tools/infosheets/veranstalter.html"
+        ],
+        "createdAt": "2026-11-29T08:50:43.534Z",
+        "reason": "user confirmed: Felix approved the proposed rice-paper #f6f1e8 light sections on 29.11.2026 ('okay alles mal ändern')"
+      }
+    ]
+  }
+}
