@@ -479,6 +479,7 @@
   .calc-row input[type=range]{flex:1;accent-color:var(--red);}
   .calc-row input[type=number]{width:96px;background:var(--bg-2);border:1px solid var(--line);color:var(--cream);padding:11px 12px;border-radius:8px;font-family:var(--sans);font-size:1rem;}
   .calc-hint{font-size:0.8rem;color:var(--cream-dim);margin:10px 0 14px;}
+  .calc-hint a{color:var(--gold);border-bottom:1px solid currentColor;}
   .calc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;}
   .calc-grid2[hidden],#calcFingerfoodRow[hidden]{display:none;}
   .calc-checks{display:grid;gap:10px;margin-bottom:18px;}
@@ -1067,7 +1068,7 @@
     };
     let h = '';
     if (quelle === 'karte') {
-      h += `<p class="calc-hint">Wählt eure Wunschgerichte: ${inkl(f)} ${f.veggieInklusive ? 'plus Veggie-Option ' : ''}inklusive, bis zu ${max}. Ohne Auswahl beraten wir euch gern.</p>`;
+      h += `<p class="calc-hint">Wählt eure Wunschgerichte: ${inkl(f)} ${f.veggieInklusive ? 'plus Veggie-Option ' : ''}inklusive, bis zu ${max}. Ohne Auswahl beraten wir euch gern. Alle Gerichte mit Fotos: <a href="downloads/red-lotus-speisekatalog.pdf" download>Speisekatalog (PDF)</a>.</p>`;
       if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) plus Veggie-Option passen immer in unsere Knutschkugel. Mehrere Toppings vom selben Gericht, z. B. Pad Thai mit Hähnchen und Tofu, gehen auch. Ab dem zweiten gebratenen Gericht kommen wir mit dem großen Truck; weitere Currys sind als Zusatz günstiger.</p>`;
       const vChip = (g, v) => {
         const key = g.name + '|' + (v ? v.name : ''), an = zustand.wahl.includes(key);

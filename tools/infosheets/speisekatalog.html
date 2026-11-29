@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Red Lotus Asian Food – Speisekatalog</title>
+<!-- AUTOMATISCH ERZEUGT von tools/infosheets/speisekatalog.py aus speisekarte.html – nicht von Hand bearbeiten. -->
+<link rel="stylesheet" href="infosheet.css">
+<style>
+  @page{size:A4;margin:13mm 0 15mm;}
+  @page :first{margin:0;}
+  html,body{height:auto;}
+  body{background:#fff;}
+  .cover{width:210mm;height:297mm;display:flex;flex-direction:column;background:var(--paper);break-after:page;}
+  .cover header{padding:10mm 14mm 8mm;}
+  .cover header h1{font-size:30pt;}
+  .cover .hero{flex:0 0 128mm;height:128mm;overflow:hidden;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:63.4mm 63.4mm;gap:1.2mm;background:var(--ink);}
+  .cover .hero img{width:100%;height:100%;object-fit:cover;display:block;min-height:0;}
+  .cover .hero img:first-child{grid-row:1/3;}
+  .cover main{display:grid;grid-template-columns:1.25fr 1fr;gap:6mm 10mm;padding:8mm 14mm 0;font-size:8.8pt;}
+  .cover main h2{font-size:15pt;}
+  .cover footer{margin-top:auto;}
+  .kat{padding:0 14mm;}
+  .kat + .kat{margin-top:7mm;}
+  .kat-start{break-inside:avoid;}
+  .grid.weiter{margin-top:5mm;}
+  .kat-head{border-bottom:1px solid var(--line);padding-bottom:2.5mm;margin-bottom:4mm;break-after:avoid;}
+  .kat-head h2{font-size:19pt;margin:0;}
+  .kat-head p{color:var(--dim);font-size:8.6pt;margin-top:1mm;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm;}
+  .dish{display:grid;grid-template-columns:30mm 1fr;gap:4mm;break-inside:avoid;align-items:start;}
+  .dish img{width:30mm;height:30mm;object-fit:cover;border-radius:2mm;display:block;}
+  .dish h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:12.5pt;line-height:1.1;margin-bottom:1mm;}
+  .dish p{font-size:8pt;color:var(--text);}
+  .dish .var{margin-top:1.6mm;font-size:7.4pt;display:flex;flex-wrap:wrap;gap:1.2mm;align-items:center;}
+  .dish .var b{font-weight:600;color:var(--gold-d);font-size:6.6pt;letter-spacing:.12em;text-transform:uppercase;}
+  .dish .var span{border:1px solid var(--line);border-radius:10mm;padding:.4mm 2.2mm;}
+  .dish .var i{font-style:normal;color:var(--red-t);}
+  .dish .tags{margin-top:1.4mm;display:flex;flex-wrap:wrap;gap:1.2mm;}
+  .dish .tags span{font-size:6.6pt;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);}
+  .dish .tags span + span::before{content:'·';margin-right:1.2mm;}
+  .schluss{margin:8mm 14mm 0;break-inside:avoid;}
+</style>
+</head>
+<body>
+<div class="cover">
+  <header>
+    <div>
+      <div class="kicker">Speisekatalog · Stand November 2026</div>
+      <h1>Unsere Gerichte<br>für <em>euer</em> Catering.</h1>
+      <p class="sub">Alles frisch gekocht von Pearl – für Foodtruck, Live-Cooking, Buffet und Abholung. Wählt eure Lieblingsgerichte, wir beraten euch gern.</p>
+    </div>
+    <img class="logo" src="../../img/logo-wordmark-400.png" alt="Red Lotus Asian Food">
+  </header>
+  <div class="hero">
+    <img src="bilder/hero-buffet.jpg" alt="">
+    <img src="bilder/foodtruck-pad-thai-plate.jpg" alt="">
+    <img src="bilder/summer-rolls-lantern.jpg" alt="">
+  </div>
+  <main>
+    <section>
+      <span class="label">So wählt ihr</span>
+      <h2>Gerichte, Toppings, Veggie</h2>
+      <ul>
+        <li>Viele Gerichte gibt es mit Fleisch oder als vegetarische bzw. vegane Variante – im Katalog steht bei jedem Gericht, was wählbar ist.</li>
+        <li>Von einem Gericht könnt ihr auch mehrere Varianten nehmen, z. B. Pad Thai mit Hähnchen und mit Crispy Tofu.</li>
+        <li>Alle Currys und Reisgerichte servieren wir mit Jasminreis.</li>
+      </ul>
+    </section>
+    <section>
+      <span class="label">Preise</span>
+      <h2>Euer Preis in zwei Minuten</h2>
+      <p>Die Kosten hängen von Format, Gästezahl, Datum und Gerichten ab. Im Preisrechner auf unserer Website seht ihr sofort euren Richtpreis und könnt direkt anfragen.</p>
+      <p class="note">Die Beschreibungen nennen die Hauptzutaten, sind aber keine vollständige Allergenauskunft. Sprecht uns bei Allergien einfach an.</p>
+    </section>
+  </main>
+  <footer>
+    <div><div class="cta">Lust bekommen?<br><em>Fragt euren Termin an.</em></div></div>
+    <div class="contact">
+      <b>WhatsApp &amp; Telefon</b> +49 151 55460254<br>
+      <b>E-Mail</b> info@redlotus-asianfood.com<br>
+      <b>Web</b> redlotus-asianfood.com<br>
+      <b>Instagram</b> @red_lotus_asianfood
+    </div>
+    <div class="qrwrap"><div class="qr"><img src="qr-preisrechner.png" alt=""></div>Zum Preisrechner</div>
+  </footer>
+</div>
+<section class="kat"><div class="kat-start"><div class="kat-head"><h2>Vorspeisen</h2><p>Frisch gerollt, gut zum Teilen.</p></div><div class="grid"><article class="dish"><img src="bilder/gerichte/sommerrollen.jpg" alt="Vietnamesische Sommerrollen mit Hoisin-Erdnussdip auf dunkler Platte"><div class="body"><h3>Vietnamesische Sommerrollen</h3><p>In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.</p><div class="tags"><span>vegan</span><span>enthält Erdnüsse</span></div></div></article></div></div></section>
+<section class="kat"><div class="kat-start"><div class="kat-head"><h2>Currys</h2><p>Alle Currys werden mit Jasminreis serviert.</p></div><div class="grid"><article class="dish"><img src="bilder/gerichte/gruenes-thai-curry.jpg" alt="Grünes Thai Curry mit grünen Bohnen und Hähnchen"><div class="body"><h3>Grünes Thai Curry</h3><p>Ein feuriges Thai Curry mit Zucchini, grünen Bohnen und Karotten. Entweder mit mariniertem Hähnchenfleisch oder als vegane Variante mit Süßkartoffeln.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Süßkartoffel <i>vegan</i></span></div><div class="tags"><span>vegan möglich</span><span>feurig</span></div></div></article><article class="dish"><img src="bilder/gerichte/gelbes-thai-curry.jpg" alt="Gelbes Thai Curry mit Kartoffeln in dunkler Schale"><div class="body"><h3>Gelbes Thai Curry</h3><p>Ein mildes südthailändisches Curry mit Kartoffeln, Zwiebeln und Karotten. Entweder mit zartem Hähnchenfleisch oder alternativ mit Süßkartoffeln.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Süßkartoffel <i>vegan</i></span></div><div class="tags"><span>vegan möglich</span><span>mild</span></div></div></article></div></div><div class="grid weiter"><article class="dish"><img src="bilder/gerichte/panang-thai-curry.jpg" alt="Panang Thai Curry mit Karotten und grünen Bohnen"><div class="body"><h3>Panang Thai Curry</h3><p>Pikantes Thai Curry mit grünen Bohnen, Karotten, Brokkoli und Kaffirlimettenblättern. Entweder mit mariniertem Hähnchenfleisch oder alternativ mit Süßkartoffeln.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Süßkartoffel <i>vegan</i></span></div><div class="tags"><span>vegan möglich</span><span>pikant</span></div></div></article><article class="dish"><img src="bilder/gerichte/massaman-thai-curry.jpg" alt="Massaman Curry mit Kartoffeln in dunkler Schale"><div class="body"><h3>Massaman Thai Curry</h3><p>Ein würziges, leicht pikantes Thai Curry mit Kokosmilch, Kartoffeln, Zwiebeln und Karotten. Entweder mit zartem Hähnchenfleisch oder alternativ mit Süßkartoffeln.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Süßkartoffel <i>vegan</i></span></div><div class="tags"><span>vegan möglich</span></div></div></article><article class="dish"><img src="bilder/gerichte/nepalesisches-pilzcurry.jpg" alt="Nepalesisches Pilzcurry mit Champignons und Erbsen"><div class="body"><h3>Nepalesisches Pilzcurry</h3><p>Ein mit verschiedenen Gewürzen aromatisiertes, mildes Curry mit Champignons, Erbsen und Tomatenstücken. Entweder mit zartem Hähnchenfleisch oder alternativ mit extra Gemüse.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>extra Gemüse <i>vegan</i></span></div><div class="tags"><span>vegan möglich</span><span>mild</span></div></div></article><article class="dish"><img src="bilder/gerichte/java-curry.jpg" alt="Java Curry mit Kichererbsen und Jasminreis"><div class="body"><h3>Java Curry</h3><p>Ein exotisches Kichererbsencurry mit Jasminreis, Limettenschnitz und frischem Koriander. Cremig durch die Kichererbsen, frisch durch Koriander und Limette – leicht, aber mit Charakter.</p><div class="tags"><span>vegan möglich</span><span>cremig</span></div></div></article></div></section>
+<section class="kat"><div class="kat-start"><div class="kat-head"><h2>Nudelgerichte</h2><p>Frisch in der Pfanne gebraten, direkt am Truck.</p></div><div class="grid"><article class="dish"><img src="bilder/gerichte/pad-thai.jpg" alt="Pad Thai mit Limette und gerösteten Erdnüssen auf dunklem Holz"><div class="body"><h3>Pad Thai</h3><p>In Pearls selbstgemachter Pad-Thai-Sauce angebratene Reisbandnudeln mit Karottenstreifen, Frühlingszwiebeln und Ei. Entweder mit mariniertem Hähnchenfleisch oder Crispy Tofu.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Crispy Tofu <i>vegetarisch</i></span></div><div class="tags"><span>vegetarisch möglich</span><span>enthält Ei</span></div></div></article><article class="dish"><img src="bilder/gerichte/yakisoba.jpg" alt="Yakisoba mit Spitzkohl, Karotten und Noristreifen"><div class="body"><h3>Yakisoba</h3><p>In Ingwer und Knoblauch angebratene Ramennudeln mit knackigem Spitzkohl, Frühlingszwiebeln und Karottenstreifen. Entweder mit gebratenem Hähnchenfleisch oder alternativ mit Crispy Tofu.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Crispy Tofu <i>vegan</i></span></div><div class="tags"><span>vegan möglich</span></div></div></article></div></div><div class="grid weiter"><article class="dish"><img src="bilder/gerichte/kimchi-bacon-udon.jpg" alt="Kimchi-Bacon Udonnudeln mit Spiegelei"><div class="body"><h3>Kimchi-Bacon Udonnudeln</h3><p>Gebratene Udonnudeln in einer feurigen Gochujang-Soße mit pikantem Kimchi, Frühlingszwiebeln, Noristreifen und koreanischem Spitzkohlsalat. Dazu knuspriger Bacon, Hähnchen oder Crispy Tofu, wahlweise mit Spiegelei.</p><div class="var"><b>Wählbar:</b> <span>Bacon</span><span>Hähnchen</span><span>Crispy Tofu <i>vegetarisch</i></span></div><div class="tags"><span>vegetarisch möglich</span><span>feurig scharf</span></div></div></article><article class="dish"><img src="bilder/gerichte/ma-yi-shang-shu.jpg" alt="Ma Yi Shang Shu: gebratene Glasnudeln mit Hackfleisch in dunkler Schale"><div class="body"><h3>Ma Yi Shang Shu</h3><p>In Doubanjiang und Sojasoße angebratene Glasnudeln mit Paprika und Frühlingszwiebeln – wahlweise mit gemischtem Hackfleisch oder veganem Hack. Serviert mit Gurke und Sichuan-Chiliöl.</p><div class="var"><b>Wählbar:</b> <span>Hackfleisch</span><span>veganes Hack <i>vegan</i></span></div><div class="tags"><span>vegan möglich</span><span>pikant</span></div></div></article></div></section>
+<section class="kat"><div class="kat-start"><div class="kat-head"><h2>Aus dem Wok</h2><p>Knackiges Gemüse, kräftige Saucen.</p></div><div class="grid"><article class="dish"><img src="bilder/gerichte/orange-chicken.jpg" alt="Orange Chicken mit Wokgemüse und Reis in dunkler Schale"><div class="body"><h3>Orange Chicken</h3><p>In einer fruchtigen süß-sauren Orangensoße gebratenes Wokgemüse aus Brokkoli, Paprika und Karotten. Dazu wahlweise knuspriges Hähnchen oder alternativ Crispy Tofu.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Crispy Tofu <i>vegetarisch</i></span></div><div class="tags"><span>vegetarisch möglich</span></div></div></article><article class="dish"><img src="bilder/gerichte/hoisin-chicken.jpg" alt="Hoisin Chicken mit Brokkoli, Paprika und Reis"><div class="body"><h3>Hoisin Chicken</h3><p>Knackiges Wokgemüse aus Brokkoli, Paprika und Zwiebeln mit gerösteten Cashewnüssen in einer aromatischen Hoisinsauce. Wahlweise mit knusprigem Hähnchen oder Crispy Tofu.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Crispy Tofu <i>vegan</i></span></div><div class="tags"><span>vegan möglich</span><span>enthält Cashewnüsse</span></div></div></article></div></div><div class="grid weiter"><article class="dish"><img src="bilder/gerichte/chicken-manchurian.jpg" alt="Chicken Manchurian mit Paprika und Reis"><div class="body"><h3>Chicken Manchurian</h3><p>Von einem chinesischen Koch in Mumbai entdeckt und von uns interpretiert: würziges Fried Chicken mit knackiger Paprika in einer süß-säuerlichen Soße. Für Vegetarier bereiten wir auf dieselbe Art frittierte Blumenkohlröschen zu.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Blumenkohl <i>vegetarisch</i></span></div><div class="tags"><span>vegetarisch möglich</span><span>mild würzig</span></div></div></article></div></section>
+<section class="kat"><div class="kat-start"><div class="kat-head"><h2>Reisgerichte</h2><p>Deftiger, mit Jasminreis als Beilage.</p></div><div class="grid"><article class="dish"><img src="bilder/gerichte/pork-adobo.jpg" alt="Pork Adobo mit Jasminreis auf dunklem Teller"><div class="body"><h3>Pork Adobo</h3><p>Das philippinische Nationalgericht: in dunkler Sojasoße und Essig marinierter und geschmorter Schweinenacken mit Kartoffelwürfeln und Zwiebeln. Dazu aromatischer Jasminreis.</p><div class="tags"><span>würzig aromatisch</span></div></div></article><article class="dish"><img src="bilder/gerichte/creamy-cajun-chicken.jpg" alt="Creamy Cajun Chicken mit Spinat, Cherrytomaten und Reis"><div class="body"><h3>Creamy Cajun Chicken</h3><p>Zartes, in Kokosöl angebratenes Hähnchenfleisch in einer Soße aus Kokosmilch, Cajun-Gewürzen, Kaffirlimettenblättern, Spinat und Cherrytomaten. Vegetarisch mit Fried Cauliflower. Dazu Jasminreis.</p><div class="var"><b>Wählbar:</b> <span>Hähnchen</span><span>Fried Cauliflower <i>vegetarisch</i></span></div><div class="tags"><span>vegetarisch möglich</span><span>feurig scharf</span></div></div></article></div></div></section>
+<section class="kat"><div class="kat-start"><div class="kat-head"><h2>Salate</h2><p>Vor allem im Sommer auf dem Plan.</p></div><div class="grid"><article class="dish"><img src="bilder/gerichte/thailaendischer-glasnudelsalat.jpg" alt="Thailändischer Glasnudelsalat mit Crispy Tofu und Erdnüssen"><div class="body"><h3>Thailändischer Glasnudelsalat</h3><p>Ein erfrischender Salat mit Glasnudeln, Rotkohl, Karottenstreifen, Paprika, Frühlingszwiebeln, frischer Minze und Koriander. Entweder mit gebratenem Hähnchenfleisch oder alternativ mit Crispy Tofu.</p><div class="tags"><span>vegan möglich</span></div></div></article><article class="dish"><img src="bilder/gerichte/soba-nudelsalat.jpg" alt="Soba Nudelsalat mit Tomaten, Gurke und Hähnchen"><div class="body"><h3>Soba Nudelsalat</h3><p>Ein sommerlicher Nudelsalat mit japanischen Buchweizennudeln, Karottenstreifen, Tomaten, Gurken und Edamame, angemacht in einem erfrischenden Ponzudressing. Entweder mit Hähnchen oder Crispy Tofu. Enthält eine gute Portion Knoblauch.</p><div class="tags"><span>vegan möglich</span><span>kräftig mit Knoblauch</span></div></div></article></div></div><div class="grid weiter"><article class="dish"><img src="bilder/gerichte/ramennudelsalat.jpg" alt="Ramennudelsalat mit Sesamdressing, Gurke und Tomaten"><div class="body"><h3>Ramennudelsalat mit Sesamdressing</h3><p>Japanische Ramennudeln in einem leckeren Sesamdressing, mit Rotkohl, Salat, Karottenstreifen, Tomaten und Gurken. Entweder mit gebratenem Hähnchenfleisch oder alternativ mit Crispy Tofu. Auf Wunsch mit einem Ei.</p><div class="tags"><span>vegetarisch möglich</span></div></div></article><article class="dish"><img src="bilder/gerichte/bun-bun-salat.jpg" alt="Bun Bun Salat mit Reisnudeln, Tomaten und frischen Kräutern"><div class="body"><h3>Bun Bun Salat</h3><p>Ein sommerlicher Salat mit Reisnudeln, Karottenstreifen, Babyspinat, Cocktailtomaten, Gurken, roten Zwiebeln, Minze und auf Wunsch mit Koriander. Zur Wahl stehen gezupfte Hähnchenbrust oder veganes Hack.</p><div class="tags"><span>vegan möglich</span><span>mild würzig</span></div></div></article></div></section>
+<section class="kat"><div class="kat-start"><div class="kat-head"><h2>Suppe</h2><p>Pikante Hühnersuppe mit gezupftem Hähnchenfleisch, Champignons, Paprika, Mu-Err-Pilzen und Glasnudeln.</p></div><div class="grid"><article class="dish"><img src="bilder/gerichte/indonesische-glasnudelsuppe.jpg" alt="Indonesische Glasnudelsuppe mit Paprika und Pilzen"><div class="body"><h3>Indonesische Glasnudelsuppe</h3><p>Pikante Hühnersuppe mit gezupftem Hähnchenfleisch, Champignons, Paprika, Mu-Err-Pilzen und Glasnudeln.</p><div class="tags"><span>pikant</span></div></div></article></div></div></section>
+<section class="kat"><div class="kat-start"><div class="kat-head"><h2>Dessert</h2><p>Das bekannteste thailändische Dessert. Selbstgemachter Sticky Rice mit süß-salziger Kokossoße und hochwertiger Flugmango. Ein Nachtisch, der nicht zu süß ist.</p></div><div class="grid"><article class="dish"><img src="bilder/gerichte/mango-sticky-rice.jpg" alt="Mango Sticky Rice mit Sesam und Kokossoße in der Mitnahmebox"><div class="body"><h3>Mango Sticky Rice</h3><p>Das bekannteste thailändische Dessert. Selbstgemachter Sticky Rice mit süß-salziger Kokossoße und hochwertiger Flugmango. Ein Nachtisch, der nicht zu süß ist.</p><div class="tags"><span>vegan</span></div></div></article></div></div></section>
+</body>
+</html>
