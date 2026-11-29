@@ -23,7 +23,7 @@
   "name": "Startseite – Red Lotus Asian Food",
   "url": "https://redlotus-asianfood.com/",
   "inLanguage": "de-DE",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-11-29",
   "isPartOf": { "@type": "WebSite", "name": "Red Lotus Asian Food", "url": "https://redlotus-asianfood.com/" },
   "publisher": { "@id": "https://redlotus-asianfood.com/#organization" }
 }
@@ -348,8 +348,13 @@
   @keyframes kenburns{to{transform:scale(1);}}
   .hero-bg::after{
     content:'';position:absolute;inset:0;
-    background:linear-gradient(180deg, rgba(19,17,16,0.42) 0%, rgba(19,17,16,0.08) 34%, rgba(19,17,16,0.28) 62%, rgba(19,17,16,0.94) 100%);
+    /* Desktop: zusätzlicher Verlauf von links, damit Überschrift und Lead-Text
+       über dem unruhigen Buffet-Foto lesbar bleiben (Audit 29.11.2026). */
+    background:
+      linear-gradient(90deg, rgba(19,17,16,0.78) 0%, rgba(19,17,16,0.55) 36%, rgba(19,17,16,0) 68%),
+      linear-gradient(180deg, rgba(19,17,16,0.42) 0%, rgba(19,17,16,0.08) 34%, rgba(19,17,16,0.28) 62%, rgba(19,17,16,0.94) 100%);
   }
+  .hero p.lead{text-shadow:0 1px 12px rgba(19,17,16,0.7);}
   .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:96px;}
   .hero-content{max-width:720px;}
   .hero-content .chip{margin-bottom:26px;}
@@ -834,11 +839,11 @@
       <p>Ein Ausschnitt aus vier Jahren Firmenevents, Hochzeiten und Festivals – von der Live-Cooking-Station bis zum stillen Buffet.</p>
     </div>
     <div class="gallery-grid">
-      <a href="galerie.html" class="reveal"><img src="img/jar-salad-spread.jpg" srcset="img/jar-salad-spread-800.webp 800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Glasnudelsalat-Büfett mit Kerzenlaternen" width="1200" height="676" loading="lazy"></a>
-      <a href="galerie.html" class="reveal" style="--d:.08s"><img src="img/skewer-fruit-spread.jpg" srcset="img/skewer-fruit-spread-800.webp 800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Fingerfood-Spieße und Obstplatte auf einem Catering-Büfett" width="1200" height="900" loading="lazy"></a>
+      <a href="catering-hochzeiten.html" class="reveal"><img src="img/jar-salad-spread.jpg" srcset="img/jar-salad-spread-800.webp 800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Glasnudelsalat-Büfett mit Kerzenlaternen" width="1200" height="676" loading="lazy"></a>
+      <a href="catering-private-feiern.html" class="reveal" style="--d:.08s"><img src="img/skewer-fruit-spread.jpg" srcset="img/skewer-fruit-spread-800.webp 800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Fingerfood-Spieße und Obstplatte auf einem Catering-Büfett" width="1200" height="900" loading="lazy"></a>
       <a href="galerie.html" class="reveal" style="--d:.16s"><img src="img/bao-fine-dining.jpg" srcset="img/bao-fine-dining-800.webp 800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Fein angerichtete Bao mit drei Saucen" width="1200" height="903" loading="lazy"></a>
-      <a href="galerie.html" class="reveal" style="--d:.06s"><img src="img/summer-rolls-lantern.jpg" srcset="img/summer-rolls-lantern-800.webp 800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Sommerrollen-Büfett mit Kerzenlaternen vor roter Wand" width="1200" height="1600" loading="lazy"></a>
-      <a href="galerie.html" class="reveal" style="--d:.14s"><img src="img/pad-thai-tray.jpg" srcset="img/pad-thai-tray-800.webp 800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Pad Thai mit Garnelen im Catering-Tablett" width="1200" height="676" loading="lazy"></a>
+      <a href="catering-firmenevents.html" class="reveal" style="--d:.06s"><img src="img/summer-rolls-lantern.jpg" srcset="img/summer-rolls-lantern-800.webp 800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Sommerrollen-Büfett mit Kerzenlaternen vor roter Wand" width="1200" height="1600" loading="lazy"></a>
+      <a href="foodtruck.html" class="reveal" style="--d:.14s"><img src="img/pad-thai-tray.jpg" srcset="img/pad-thai-tray-800.webp 800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Pad Thai mit Garnelen im Catering-Tablett" width="1200" height="676" loading="lazy"></a>
       <a href="galerie.html" class="reveal" style="--d:.22s"><img src="img/springroll-tray.jpg" srcset="img/springroll-tray-800.webp 800w, img/springroll-tray-1400.webp 1400w, img/springroll-tray-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 45vw" alt="Frische Frühlingsrollen mit Chili-Dip" width="1800" height="1013" loading="lazy"></a>
     </div>
   </div>
