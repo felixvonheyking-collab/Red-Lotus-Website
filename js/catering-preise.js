@@ -26,14 +26,29 @@ window.RL_PREISE = {
   schwelleService: 50,          // PLATZHALTER – darunter nur Abholung (Felix: "bei weniger Gästen")
   maxGaeste: 300,               // darüber: individuelle Anfrage
   mindestumsatzSpeisen: 1500,   // Felix, 08.11.2026 – gilt für Service-Formate
-  // Felix, 29.11.2026: Begehrte Termine (Sommer-Wochenenden) sind begrenzt – ein kleines Event
-  // blockiert den Tag für ein großes. Arbeitszeit, Logistik und Nebenkosten sind bei 50 Gästen
-  // etwa gleich wie bei 100. Deshalb an diesen Tagen ein höherer Mindestumsatz.
-  mindestumsatzTopTermin: {
-    betrag: 2000,               // PLATZHALTER – Höhe offen
-    monate: [5, 6, 7, 8, 9],    // Hauptsaison Mai–September
-    wochentage: [5, 6]          // 5 = Freitag, 6 = Samstag
-  },
+  // Höherer Mindestumsatz an bestimmten Tagen. Gilt der höchste passende Wert.
+  // wochentage: 0 = Sonntag … 3 = Mittwoch, 4 = Donnerstag, 5 = Freitag, 6 = Samstag
+  mindestumsatzTage: [
+    {
+      // Felix, 29.11.2026: Mi/Do stehen wir auf den Wochenmärkten Biberach und Laupheim –
+      // dort fast gleicher Umsatz, Stammkunden nicht im Stich lassen. Nur Großveranstaltungen,
+      // unter 2.000 € keine Annahme.
+      name: "Markttag",
+      wochentage: [3, 4], monate: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      betrag: 2000,
+      abholung: false,          // ANNAHME – an Markttagen keine Abholung (bitte bestätigen)
+      text: "Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur Großveranstaltungen ab {betrag} Speisenumsatz."
+    },
+    {
+      // Felix, 29.11.2026: Sommer-Wochenenden sind begrenzt – ein kleines Event blockiert den
+      // Tag für ein großes; Arbeitszeit, Logistik und Nebenkosten bei 50 etwa wie bei 100 Gästen.
+      name: "Sommer-Wochenende",
+      wochentage: [5, 6], monate: [5, 6, 7, 8, 9],
+      betrag: 2000,             // PLATZHALTER – Höhe offen (Vorschlag Claude: 2.400 €)
+      abholung: true,
+      text: "Freitags und samstags von Mai bis September gilt ein Mindestumsatz von {betrag} für Speisen."
+    }
+  ],
   anzahlungProzent: 25,         // Felix, 08.11.2026
 
   anfahrt: {

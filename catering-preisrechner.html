@@ -944,17 +944,18 @@
       speisen += b; zeilen.push([`Hauptsaison-Zuschlag ${P.hauptsaison.zuschlagProzent} %`, b]);
     }
     const hinweise = [];
-    // Mindestumsatz: an Top-Terminen (Fr/Sa in der Hauptsaison) höher
-    const T = P.mindestumsatzTopTermin;
+    // Mindestumsatz je nach Tag (Markttage Mi/Do, Sommer-Wochenenden) – höchster Wert gilt
     const tag = datum ? new Date(datum + 'T12:00:00') : null;
-    const topTermin = !!(T && tag && T.monate.includes(tag.getMonth() + 1) && T.wochentage.includes(tag.getDay()));
-    const mindest = topTermin ? T.betrag : P.mindestumsatzSpeisen;
+    const regeln = (P.mindestumsatzTage || []).filter((r) => tag && r.monate.includes(tag.getMonth() + 1) && r.wochentage.includes(tag.getDay()));
+    const regel = regeln.sort((x, y) => y.betrag - x.betrag)[0];
+    const mindest = Math.max(P.mindestumsatzSpeisen, regel ? regel.betrag : 0);
+    if (regel) hinweise.push(regel.text.replace('{betrag}', eur(regel.betrag)));
     if (f.service && speisen < mindest) {
-      zeilen.push([`Aufstockung auf Mindestumsatz${topTermin ? ' (Sommer-Wochenende)' : ''}`, mindest - speisen]);
-      hinweise.push(`Für Speisen gilt${topTermin ? ' an Freitagen und Samstagen von Mai bis September' : ''} ein Mindestumsatz von ${eur(mindest)} – ein weiteres Gericht, Vorspeise oder Dessert kostet hier nichts extra.`);
+      zeilen.push([`Aufstockung auf Mindestumsatz${regel ? ' (' + regel.name + ')' : ''}`, mindest - speisen]);
+      hinweise.push(`${regel ? '' : 'Für Speisen gilt ein Mindestumsatz von ' + eur(mindest) + '. '}Bis zu diesem Betrag kosten ein weiteres Gericht, Vorspeise oder Dessert nichts extra.`);
       speisen = mindest;
     }
-    if (f.service && !datum && T) hinweise.push(`An Freitagen und Samstagen von Mai bis September gilt ein Mindestumsatz von ${eur(T.betrag)} – tragt euer Datum ein für den genauen Preis.`);
+    if (f.service && !datum) hinweise.push('An Markttagen (Mi/Do) und Sommer-Wochenenden gilt ein höherer Mindestumsatz – tragt euer Datum ein für den genauen Preis.');
     let gesamt = speisen;
     if (f.service) {
       const pau = stufe(f.pauschale, gaeste);
@@ -972,13 +973,15 @@
       zeilen.push(['Pauschale und Anfahrt (Abholung)', 'entfällt']);
       beschreibung.push('Abholung in Warthausen');
     }
+    if (!f.service && regel && regel.abholung === false) hinweise.unshift('An diesem Tag ist keine Abholung möglich – bitte wählt einen anderen Tag oder fragt direkt an.');
     if (roh < P.mindestGaeste) hinweise.unshift(`Wir catern ab ${P.mindestGaeste} Gästen – gerechnet mit ${P.mindestGaeste}.`);
     if (roh > P.maxGaeste) hinweise.unshift(`Mehr als ${P.maxGaeste} Gäste? Fragt uns direkt an – gerechnet mit ${P.maxGaeste}.`);
 
+    const gesperrt = !f.service && regel && regel.abholung === false;
     const proKopf = Math.round(gesamt / gaeste * 10) / 10;
     $('calcLabel').textContent = f.service ? 'Euer Richtpreis pro Person – alles inklusive' : 'Euer Richtpreis pro Person';
-    $('calcPP').textContent = eur(proKopf);
-    $('calcTotal').textContent = `Gesamt ca. ${eur(Math.round(gesamt))} für ${gaeste} Gäste`;
+    $('calcPP').textContent = gesperrt ? 'nicht möglich' : eur(proKopf);
+    $('calcTotal').textContent = gesperrt ? 'An Markttagen keine Abholung' : `Gesamt ca. ${eur(Math.round(gesamt))} für ${gaeste} Gäste`;
     $('calcTable').innerHTML = zeilen.map(([t, b]) => `<tr><td>${t}</td><td>${typeof b === 'string' ? b : b === 0 ? 'inklusive' : eur(Math.round(b * 100) / 100)}</td></tr>`).join('');
     $('calcNote').textContent = hinweise.join(' ');
     zustand.ergebnis = { gaeste, km: f.service ? km : 0, datum, gesamt: Math.round(gesamt), proKopf, beschreibung: beschreibung.join(', ') };
