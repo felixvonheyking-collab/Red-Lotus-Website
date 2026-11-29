@@ -11,7 +11,9 @@ s = (root / 'speisekarte.html').read_text(encoding='utf-8')
 # art: 'schoepf' = Schöpfgericht (Currys und Reisgerichte wie Adobo und Cajun), 'gebraten' = frisch im Wok/in der Pfanne (Felix, 29.11.2026, bestätigt)
 kategorien = [('currys', 'Currys', 'schoepf'), ('nudeln', 'Nudelgerichte', 'gebraten'), ('wok', 'Aus dem Wok', 'gebraten'), ('reis', 'Reisgerichte', 'schoepf'), ('streetfood', 'Streetfood', None)]
 # Streetfood-Abschnitt gemischt: Art pro Gericht. Gerichte ohne Eintrag erscheinen (noch) nicht im Preisrechner.
-ART_PRO_GERICHT = {'Pineapple Fried Rice': 'gebraten'}
+ART_PRO_GERICHT = {'Pineapple Fried Rice': 'gebraten', 'Korean Loaded Fries': 'spezial', 'Veggie Bowl Hanoi': 'spezial'}
+# Eigenes Gericht, beim Foodtruck immer mit dem großen Truck (Felix, 29.11.2026)
+IMMER_GROSS = ('Korean Loaded Fries', 'Veggie Bowl Hanoi')
 # Veggie-Variante im selben Topf (nur anderes Topping, kein eigenes Gericht) – Felix, 29.11.2026.
 # Bei allen anderen ist die vegane Variante ein eigenes Gericht (eigener Topf/eigene Pfanne).
 VEGGIE_IM_TOPF = ('Java Curry', 'Creamy Cajun Chicken', 'Nepalesisches Pilzcurry', 'Japanisches Curry')
@@ -28,7 +30,10 @@ for sid, titel, art in kategorien:
         veggie = 'vegan' if any(t.startswith('vegan') for t in tags) else ('vegetarisch' if any(t.startswith('vegetarisch') for t in tags) else '')
         # data-varianten="Hähnchen;Crispy Tofu=vegetarisch" – Varianten laut Speisekarten-Text
         varianten = [dict(zip(('name', 'veggie'), (v.split('=') + [''])[:2])) for v in html.unescape(attr).split(';') if v] if attr else []
-        out.append({'name': name, 'varianten': varianten, 'kategorie': titel, 'art': art or ART_PRO_GERICHT[name], 'veggie': veggie, 'veggieImTopf': bool(veggie) and name in VEGGIE_IM_TOPF})
+        out.append({'name': name, 'varianten': varianten, 'kategorie': titel, 'art': art or ART_PRO_GERICHT[name], 'veggie': veggie, 'veggieImTopf': bool(veggie) and name in VEGGIE_IM_TOPF,
+                    'immerGross': name in IMMER_GROSS,
+                    # ganz vegan/vegetarisch (nicht nur „möglich“): zählt ohne Variante als Veggie-Option
+                    'ganzVeggie': next((t for t in tags if t in ('vegan', 'vegetarisch')), '')})
 js = ('/* Automatisch erzeugt aus speisekarte.html von tools/gerichte-export.py – nicht von Hand bearbeiten. */\n'
       'window.RL_GERICHTE = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
 (root / 'js' / 'catering-gerichte.js').write_text(js, encoding='utf-8')

@@ -15,7 +15,9 @@ window.RL_GERICHTE = [
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Gelbes Thai Curry",
@@ -32,7 +34,9 @@ window.RL_GERICHTE = [
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Panang Thai Curry",
@@ -49,7 +53,9 @@ window.RL_GERICHTE = [
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Massaman Thai Curry",
@@ -66,7 +72,9 @@ window.RL_GERICHTE = [
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Nepalesisches Pilzcurry",
@@ -83,7 +91,9 @@ window.RL_GERICHTE = [
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
-  "veggieImTopf": true
+  "veggieImTopf": true,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Java Curry",
@@ -91,7 +101,9 @@ window.RL_GERICHTE = [
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
-  "veggieImTopf": true
+  "veggieImTopf": true,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Pad Thai",
@@ -108,7 +120,9 @@ window.RL_GERICHTE = [
   "kategorie": "Nudelgerichte",
   "art": "gebraten",
   "veggie": "vegetarisch",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Yakisoba",
@@ -125,7 +139,9 @@ window.RL_GERICHTE = [
   "kategorie": "Nudelgerichte",
   "art": "gebraten",
   "veggie": "vegan",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Kimchi-Bacon Udonnudeln",
@@ -146,7 +162,9 @@ window.RL_GERICHTE = [
   "kategorie": "Nudelgerichte",
   "art": "gebraten",
   "veggie": "vegetarisch",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Ma Yi Shang Shu",
@@ -163,7 +181,9 @@ window.RL_GERICHTE = [
   "kategorie": "Nudelgerichte",
   "art": "gebraten",
   "veggie": "vegan",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Orange Chicken",
@@ -180,7 +200,9 @@ window.RL_GERICHTE = [
   "kategorie": "Aus dem Wok",
   "art": "gebraten",
   "veggie": "vegetarisch",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Hoisin Chicken",
@@ -197,7 +219,9 @@ window.RL_GERICHTE = [
   "kategorie": "Aus dem Wok",
   "art": "gebraten",
   "veggie": "vegan",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Chicken Manchurian",
@@ -214,7 +238,9 @@ window.RL_GERICHTE = [
   "kategorie": "Aus dem Wok",
   "art": "gebraten",
   "veggie": "vegetarisch",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Pork Adobo",
@@ -222,7 +248,9 @@ window.RL_GERICHTE = [
   "kategorie": "Reisgerichte",
   "art": "schoepf",
   "veggie": "",
-  "veggieImTopf": false
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  },
  {
   "name": "Creamy Cajun Chicken",
@@ -239,7 +267,19 @@ window.RL_GERICHTE = [
   "kategorie": "Reisgerichte",
   "art": "schoepf",
   "veggie": "vegetarisch",
-  "veggieImTopf": true
+  "veggieImTopf": true,
+  "immerGross": false,
+  "ganzVeggie": ""
+ },
+ {
+  "name": "Korean Loaded Fries",
+  "varianten": [],
+  "kategorie": "Streetfood",
+  "art": "spezial",
+  "veggie": "",
+  "veggieImTopf": false,
+  "immerGross": true,
+  "ganzVeggie": ""
  },
  {
   "name": "Pineapple Fried Rice",
@@ -250,12 +290,24 @@ window.RL_GERICHTE = [
    },
    {
     "name": "Crispy Tofu",
-    "veggie": ""
+    "veggie": "vegan"
    }
   ],
   "kategorie": "Streetfood",
   "art": "gebraten",
-  "veggie": "",
-  "veggieImTopf": false
+  "veggie": "vegan",
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
+ },
+ {
+  "name": "Veggie Bowl Hanoi",
+  "varianten": [],
+  "kategorie": "Streetfood",
+  "art": "spezial",
+  "veggie": "vegan",
+  "veggieImTopf": false,
+  "immerGross": true,
+  "ganzVeggie": "vegan"
  }
 ];

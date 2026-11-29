@@ -909,7 +909,7 @@
       if (g.veggieImTopf) {
         if (vv && vv.veggie) topfVeggie = topfVeggie || wahlLabel(k);
         if (!liste.some((x) => x.name === n)) liste.push({ name: n, art: g.art, veggie: false, label: n });
-      } else liste.push({ name: n, art: g.art, veggie: !!(vv && vv.veggie), label: wahlLabel(k) });
+      } else liste.push({ name: n, art: g.art, veggie: !!(vv ? vv.veggie : g.ganzVeggie), label: wahlLabel(k) });
     });
     let veggieEinheit = null;
     if (f && f.veggieInklusive) veggieEinheit = liste.find((e) => e.veggie && e.art !== 'schoepf') || liste.find((e) => e.veggie) || null;
@@ -921,13 +921,15 @@
     let schoepf = 0, gebraten = 0, gebratenAlle = 0;
     liste.forEach((e) => { if (e.art !== 'schoepf') gebratenAlle++; if (e === veggieEinheit) return; if (e.art === 'schoepf') schoepf++; else gebraten++; });
     // Für den Truck zählt jedes gebratene Gericht nur einmal: mehrere Toppings = eine Pfanne (Felix 29.11.2026)
-    const gebratenPfannen = new Set(liste.filter((e) => e.art !== 'schoepf').map((e) => e.name)).size;
+    const gebratenPfannen = new Set(liste.filter((e) => e.art === 'gebraten').map((e) => e.name)).size;
     return { schoepf, gebraten, gebratenAlle, gebratenPfannen, haupt: schoepf + gebraten, veggie: veggieEinheit, topfVeggie };
   }
   // Braucht es den großen Truck / die große Station wegen der Gerichte?
   // Mit Auswahl: ab dem 2. gebratenen Gericht (Felix 29.11.2026). Ohne Auswahl: wie bisher nach Anzahl.
   function grossWegenGerichten(f) {
     if (zustand.wahlQuelle === 'karte' && zustand.wahl.length && f.gebratenMaxKlein != null) {
+      const K = window.RL_GERICHTE || [];
+      if (zustand.wahl.some((k) => { const g = K.find((x) => x.name === teile(k)[0]); return g && g.immerGross; })) return true;   // z. B. Loaded Fries, Veggie Bowl
       const { gebratenPfannen, haupt } = wahlArten();
       const offen = Math.max(0, +gSel.value - haupt);   // gezählte, aber nicht gewählte Gerichte
       // Zwei verschiedene gebratene Gerichte = 2 Pfannen, 2 Herdplatten, 2 Bain-Maries → großer Truck.
@@ -1080,7 +1082,8 @@
         h += `<div class="calc-wahl-gruppe"><b>${esc(k)}</b>`;
         KATALOG.filter((g) => g.kategorie === k).forEach((g) => {
           const vs = g.varianten && g.varianten.length ? g.varianten.map((v) => vChip(g, v)) : [vChip(g, null)];
-          h += `<div class="calc-gericht"><span>${esc(g.name)}${g.veggieImTopf ? ' <small>Veggie- oder Fleisch-Topping</small>' : ''}</span><div class="calc-chips">${vs.join('')}</div></div>`;
+          const unter = g.veggieImTopf ? 'Veggie- oder Fleisch-Topping' : (g.immerGross && f.gebratenMaxKlein != null ? 'nur mit dem großen Truck' : '');
+          h += `<div class="calc-gericht"><span>${esc(g.name)}${unter ? ` <small>${unter}</small>` : ''}</span><div class="calc-chips">${vs.join('')}</div></div>`;
         });
         h += '</div>';
       });
