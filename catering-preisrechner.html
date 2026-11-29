@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f0e0d">
+<title>Catering-Preisrechner – Richtpreis in 2 Minuten | Red Lotus Asian Food</title>
+<meta name="description" content="Was kostet asiatisches Catering? Mit dem Preisrechner von Red Lotus Asian Food in zwei Minuten zum Richtpreis – Foodtruck, Live-Cooking, Buffet oder Fingerfood, ab 30 Gästen, Biberach, Ulm und Umgebung.">
+<link rel="canonical" href="https://redlotus-asianfood.com/catering-preisrechner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catering-Preisrechner – Richtpreis in 2 Minuten | Red Lotus Asian Food">
+<meta property="og:description" content="Was kostet asiatisches Catering? Mit dem Preisrechner von Red Lotus Asian Food in zwei Minuten zum Richtpreis – Foodtruck, Live-Cooking, Buffet oder Fingerfood, ab 30 Gästen, Biberach, Ulm und Umgebung.">
+<meta property="og:url" content="https://redlotus-asianfood.com/catering-preisrechner.html">
+<meta property="og:image" content="https://redlotus-asianfood.com/img/og/og-default.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/lotus-icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Catering-Preisrechner – Red Lotus Asian Food",
+  "url": "https://redlotus-asianfood.com/catering-preisrechner.html",
+  "inLanguage": "de-DE",
+  "dateModified": "2026-11-29",
+  "isPartOf": { "@type": "WebSite", "name": "Red Lotus Asian Food", "url": "https://redlotus-asianfood.com/" },
+  "publisher": { "@id": "https://redlotus-asianfood.com/#organization" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Start", "item": "https://redlotus-asianfood.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Catering", "item": "https://redlotus-asianfood.com/catering.html" },
+    { "@type": "ListItem", "position": 3, "name": "Preisrechner", "item": "https://redlotus-asianfood.com/catering-preisrechner.html" }
+  ]
+}
+</script>
+<style>
+  /* Schriften liegen auf dem eigenen Server, nicht bei Google.
+     Zwei Gründe: Beim Nachladen von fonts.googleapis.com ging die IP-Adresse
+     jedes Besuchers an Google, bevor er irgendetwas zustimmen konnte. Und es
+     kostete zwei zusätzliche Namensauflösungen samt Verbindungsaufbau, bevor
+     der erste Text in der richtigen Schrift erscheinen konnte.
+     Zeichensatz auf Latein begrenzt (wie zuvor bei Google), bei Bricolage
+     zusätzlich die Breitenachse fest auf 100 — schmale Schnitte nutzen wir nicht. */
+  @font-face{
+    font-family:'Bricolage Grotesque';
+    src:url('fonts/bricolage-grotesque-latin-var.woff2') format('woff2');
+    font-weight:400 700;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:'Cormorant Garamond';
+    src:url('fonts/cormorant-garamond-latin-var.woff2') format('woff2');
+    font-weight:400 600;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:'Cormorant Garamond';
+    src:url('fonts/cormorant-garamond-latin-italic-500.woff2') format('woff2');
+    font-weight:500;font-style:italic;font-display:swap;
+  }
+
+  :root{
+    --bg:#0f0e0d;
+    --bg-2:#1a1816;
+    --bg-3:#22201d;
+    --red:#d4392c;
+    --red-bright:#e24a3c;
+    /* Aufgehellte Variante des Markenrots, nur fuer KLEINEN Text auf dunklem
+       Grund. #d4392c erreicht dort nur 3,3–3,6:1 und bleibt damit unter dem
+       Lesbarkeitswert 4,5:1. #d65c51 hat denselben Farbton und schafft 4,9:1
+       auf --bg und 4,5:1 auf --bg-2. Flaechen und grosse Schrift behalten --red. */
+    --red-text:#d65c51;
+    --gold:#c9a86a;
+    --gold-soft:#b39459;
+    --cream:#f6f1e8;
+    --cream-dim:#c9c2b4;
+    --line:rgba(201,168,106,0.16);
+    --glass:rgba(246,241,232,0.07);
+    --glass-line:rgba(246,241,232,0.16);
+    --r-card:10px;
+    --r-img:10px;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Bricolage Grotesque', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px;}
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:0.72rem;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--cream);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 30px;
+    font-family:var(--sans);font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;
+    border-radius:2px;
+    transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .25s ease;
+    border:1px solid transparent;
+    white-space:nowrap;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--red);color:var(--cream);}
+  .btn-primary:hover{background:var(--red-bright);transform:translateY(-1px);}
+  .btn-outline{border-color:var(--gold-soft);color:var(--cream);}
+  .btn-outline:hover{border-color:var(--gold);background:rgba(201,168,106,0.08);}
+  .btn-ghost{color:var(--gold);font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .btn-ghost:hover{border-color:var(--gold);}
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:linear-gradient(to bottom, rgba(23,20,17,0.92), rgba(23,20,17,0));
+    padding:22px 0;
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .logo img{height:58px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,0.5));}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:50%;color:var(--cream);font-size:1.1rem;align-items:center;justify-content:center;}
+  nav{display:flex;align-items:baseline;gap:34px;}
+  nav a{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:var(--cream-dim);position:relative;padding:6px 0;white-space:nowrap;}
+  nav a:hover, nav a.active{color:var(--gold);}
+  .nav-dropdown{position:relative;}
+  .nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0);}
+  .dropdown-menu{
+    position:absolute;top:100%;left:50%;transform:translate(-50%,6px);
+    background:var(--bg-2);border:1px solid var(--line);
+    min-width:230px;padding:10px 0;margin-top:8px;
+    opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease,transform .2s ease;
+  }
+  .dropdown-menu a{display:block;padding:12px 22px;font-size:0.7rem;letter-spacing:0.08em;color:var(--cream-dim);}
+  .dropdown-menu a:hover{color:var(--gold);background:rgba(201,168,106,0.06);}
+  .header-icons{display:flex;gap:16px;align-items:center;}
+  .header-icons a{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:0.9rem;}
+  .header-icons a:hover{border-color:var(--gold);}
+
+  /* Page hero */
+  .page-hero-simple{padding:180px 0 70px;text-align:center;}
+  .breadcrumb{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:20px;display:block;}
+  .breadcrumb a{color:var(--gold);}
+  .page-hero-simple h1{font-size:clamp(2.2rem,4.6vw,3.2rem);margin-bottom:18px;}
+  .page-hero-simple .lead{color:var(--cream-dim);max-width:660px;margin:0 auto 30px;font-size:1.02rem;}
+  .hero-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;}
+
+  /* Jump nav */
+  .jump-nav{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:60px 0 0;}
+  .jump-nav a{
+    padding:12px 26px;border:1px solid var(--gold-soft);border-radius:2px;
+    font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--cream);
+  }
+  .jump-nav a:hover{border-color:var(--gold);background:rgba(201,168,106,0.08);}
+
+  /* Section generic */
+  section{padding:120px 0;}
+  .section-head{max-width:660px;margin:0 auto 60px;text-align:center;}
+  .section-head .eyebrow{display:block;margin-bottom:16px;}
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.6rem);}
+  .section-head p{color:var(--cream-dim);margin-top:18px;font-size:1rem;}
+
+  /* Anlass-Karten */
+  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  /* Breites Stimmungsbild direkt unter dem Hero — füllt die vorher leere
+     Zone zwischen Hero-Chips und erster Textsektion. */
+  .catering-hero-img{width:100%;height:clamp(260px,42vw,460px);object-fit:cover;object-position:50% 60%;border-radius:var(--r-img);border:1px solid var(--line);display:block;}
+  .path-card{background:var(--bg-2);padding:54px 40px;position:relative;transition:background .25s ease;overflow:hidden;}
+  /* Foto oben in jeder Anlass-Karte — läuft über die volle Kartenbreite
+     (gleicht das Karten-Padding per negativer Margin aus). */
+  .path-card .path-img{width:calc(100% + 80px);height:190px;object-fit:cover;display:block;margin:-54px -40px 28px;}
+  .path-card:hover{background:#22201d;}
+  .path-card .eyebrow{display:block;margin-bottom:14px;}
+  .path-card h3{font-size:1.5rem;margin-bottom:16px;}
+  .path-card p{color:var(--cream-dim);font-size:0.9rem;margin-bottom:28px;min-height:88px;}
+
+  /* Formatvergleich */
+  .compare{width:100%;border-collapse:collapse;border:1px solid var(--line);margin-top:8px;}
+  .compare caption{
+    caption-side:top;text-align:left;color:var(--cream-dim);font-size:0.88rem;
+    padding-bottom:18px;
+  }
+  .compare th,.compare td{
+    text-align:left;vertical-align:top;padding:20px 22px;
+    border-top:1px solid var(--line);border-left:1px solid var(--line);
+    font-size:0.88rem;color:var(--cream-dim);
+  }
+  .compare th:first-child,.compare td:first-child{border-left:none;}
+  .compare thead th{
+    background:var(--bg-2);border-top:none;
+    font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:var(--gold);
+  }
+  .compare tbody th{
+    font-family:var(--serif);font-size:1.15rem;font-weight:500;color:var(--cream);
+    letter-spacing:normal;text-transform:none;white-space:nowrap;
+  }
+
+  /* Ablauf */
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .process-step{background:var(--bg);padding:40px 30px;}
+  .process-step .num{font-family:var(--serif);font-size:2rem;color:var(--red);margin-bottom:14px;}
+  .process-step h3{font-size:1.05rem;margin-bottom:10px;}
+  .process-step p{font-size:0.85rem;color:var(--cream-dim);}
+
+  /* Split (Einsatzgebiet) */
+  .split{display:grid;grid-template-columns:0.9fr 1.3fr;min-height:520px;}
+  .split-img{position:relative;overflow:hidden;}
+  .split-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .split-text{background:var(--bg-2);display:flex;align-items:center;padding:64px 60px;}
+  .split-text .eyebrow{display:block;margin-bottom:16px;}
+  .split-text h2{font-size:clamp(1.7rem,2.6vw,2.3rem);margin-bottom:18px;}
+  .split-text p{color:var(--cream-dim);margin-bottom:12px;}
+  .split-text ul{list-style:none;margin-top:20px;}
+  .split-text li{padding-left:26px;position:relative;color:var(--cream-dim);font-size:0.92rem;margin-bottom:10px;}
+  .split-text li::before{content:'';position:absolute;left:0;top:5px;width:16px;height:16px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23d3b78c' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2c1.1 1.9 1.1 4.1 0 5.6C6.9 6.1 6.9 3.9 8 2Z'/><path d='M3.5 5.5c2 .6 3.4 2.2 4.1 3.9-2 -.1-3.6-1.7-4.1-3.9Z'/><path d='M12.5 5.5c-2 .6-3.4 2.2-4.1 3.9 2-.1 3.6-1.7 4.1-3.9Z'/><path d='M2 9.5c2.4 0 4.9 1.3 6 3.8-2.7.6-5.4-1.1-6-3.8Z'/><path d='M14 9.5c-2.4 0-4.9 1.3-6 3.8 2.7.6 5.4-1.1 6-3.8Z'/></svg>") center/contain no-repeat;}
+  .city-list{margin-top:22px;font-size:0.86rem;color:var(--gold-soft);letter-spacing:0.04em;}
+
+  /* CTA band */
+  .cta-band{background:var(--bg-2);text-align:center;}
+  .cta-band h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:20px;}
+  .cta-band p{color:var(--cream-dim);margin-bottom:32px;max-width:560px;margin-left:auto;margin-right:auto;}
+  .cta-ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;}
+
+  /* Footer */
+  footer{background:var(--bg-2);border-top:1px solid var(--line);padding:80px 0 40px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;margin-bottom:60px;}
+  .footer-logo img{height:70px;width:auto;margin-bottom:20px;}
+  .footer-grid p{color:var(--cream-dim);font-size:0.88rem;max-width:280px;}
+  .footer-col h3{font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+  .footer-col a{display:block;font-size:0.85rem;color:var(--cream-dim);margin-bottom:12px;}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-social{display:flex;gap:14px;margin-top:20px;}
+  .footer-social a{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);}
+  .footer-insta-teaser{font-size:0.8rem;color:var(--cream-dim);margin-top:16px;}
+  .footer-insta-teaser a{color:var(--gold);border-bottom:1px solid var(--line);}
+  .footer-bottom{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:0.75rem;color:var(--cream-dim);}
+  .footer-bottom a{margin-left:18px;}
+
+  .mobile-nav{display:none;}
+  @media(max-width:1080px){
+    nav{gap:18px;}
+  }
+  @media(max-width:960px){
+    nav{display:none;}
+    .nav-toggle{display:flex;width:38px;height:38px;font-size:0.95rem;}
+    header{background-color:#0f0e0d;background-image:none;padding:14px 0;}
+    .logo img{height:32px;}
+    .header-icons{gap:10px;}
+    .header-icons a{width:30px;height:30px;font-size:0.8rem;}
+    .mobile-nav{
+      display:block;
+      position:absolute;top:100%;left:0;right:0;
+      background-color:#0f0e0d;
+      opacity:0;visibility:hidden;transform:translateY(-6px);
+      transition:opacity .2s ease, transform .2s ease, visibility .2s;
+      max-height:80vh;overflow-y:auto;
+      box-shadow:0 12px 24px rgba(0,0,0,0.4);
+    }
+    .mobile-nav.open{opacity:1;visibility:visible;transform:translateY(0);}
+    .mobile-nav-inner{display:flex;flex-direction:column;background-color:#0f0e0d;}
+    .mobile-nav a{padding:12px 28px;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--cream-dim);border-top:1px solid var(--line);background-color:#0f0e0d;}
+    .mobile-nav a:hover{color:var(--gold);}
+    .page-hero-simple{padding:120px 0 50px;}
+    section{padding:80px 0;}
+    .paths{grid-template-columns:1fr;}
+    .path-card p{min-height:0;}
+    .process{grid-template-columns:1fr 1fr;}
+    .split{grid-template-columns:1fr;}
+    .split-img{height:320px;}
+    .split-text{padding:48px 32px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+
+    /* Vergleichstabelle stapelt zu Karten */
+    .compare,.compare tbody,.compare tr,.compare td,.compare th{display:block;}
+    .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+    .compare{border:none;}
+    .compare tr{border:1px solid var(--line);margin-bottom:20px;}
+    .compare tbody th{
+      background:var(--bg-2);border:none;border-bottom:1px solid var(--line);
+      white-space:normal;padding:18px 22px;
+    }
+    .compare td{border:none;border-top:1px solid var(--line);padding:16px 22px;}
+    .compare td::before{
+      content:attr(data-label);display:block;margin-bottom:6px;
+      font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:var(--gold);
+    }
+  }
+
+  /* Querschnitt nach den Web Interface Guidelines (21.08.2026) */
+  html{color-scheme:dark;-webkit-tap-highlight-color:rgba(201,168,106,0.18);}
+  a,button,summary,input,select,textarea{touch-action:manipulation;}
+  /* Sprungziele nicht unter der fixierten Kopfzeile verschwinden lassen */
+  [id]{scroll-margin-top:120px;}
+  h1,h2,h3{text-wrap:balance;}
+  table{font-variant-numeric:tabular-nums;}
+  #lightbox{overscroll-behavior:contain;}
+  .skip-link{position:absolute;top:-100px;left:16px;z-index:300;background:var(--bg-2);color:var(--gold);padding:12px 20px;border:1px solid var(--line);border-radius:2px;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;}
+  .skip-link:focus{top:16px;}
+  /* Rasterspalten duerfen schmaler werden als ihr laengster Inhalt, und
+     unteilbare Zeichenketten (@red_lotus_asianfood, E-Mail-Adressen)
+     brechen notfalls um, statt das Raster ueber den Rand zu druecken. */
+  .footer-grid > *{min-width:0;}
+  .footer-col a,.footer-grid p{overflow-wrap:anywhere;}
+  /* Unter 640px reicht die Breite fuer zwei Footer-Spalten nicht mehr. */
+  @media (max-width:640px){
+    .footer-grid{grid-template-columns:1fr;gap:40px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+  }
+
+  /* ============================================================
+     REDESIGN 22.08.2026 — "Der private Vorführraum" (Basis-Override)
+     Überschreibt das alte System (2px-Kanten, Hairline-Grid, nackte
+     Eyebrows) am Ende der Kaskade. Referenz: DESIGN.md.
+     ============================================================ */
+  h1,h2,h3{font-weight:400;}
+  h1 em,h2 em{font-style:italic;font-weight:500;color:var(--red-bright);}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px;}
+  ::selection{background:var(--gold);color:#0f0e0d;}
+  @supports (scrollbar-width: thin){
+    html{scrollbar-width:thin;scrollbar-color:#33302c var(--bg);}
+  }
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:#33302c;border-radius:5px;}
+  /* Eyebrow wird zum Glass-Chip (doppelte Klasse = gleiche Spezifität wie
+     .section-head .eyebrow, spätere Position gewinnt) */
+  .eyebrow.eyebrow,.section-head .eyebrow,.page-hero .eyebrow,.page-hero-simple .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--glass);
+    border:1px solid var(--glass-line);
+    box-shadow:inset 0 1px 0 rgba(246,241,232,0.08);
+    backdrop-filter:blur(14px) saturate(1.3);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3);
+    border-radius:999px;
+    padding:8px 18px;
+    font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;
+    font-weight:600;color:var(--gold);
+    margin-bottom:20px;
+  }
+  .btn{padding:16px 32px;font-size:0.76rem;letter-spacing:0.12em;border-radius:999px;}
+  .btn-primary{box-shadow:0 4px 20px rgba(0,0,0,0.35);}
+  .btn-outline{border-color:rgba(246,241,232,0.35);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);background:transparent;}
+  .btn-ghost{border-bottom:none;padding-bottom:0;display:inline-flex;align-items:center;gap:8px;}
+  .btn-ghost:hover{color:var(--cream);}
+  .skip-link{border-radius:999px;}
+  header{background:none;padding:20px 0;transition:background-color .35s ease,padding .35s ease,box-shadow .35s ease;}
+  header.scrolled{
+    background:rgba(15,14,13,0.82);
+    backdrop-filter:blur(18px) saturate(1.2);
+    -webkit-backdrop-filter:blur(18px) saturate(1.2);
+    box-shadow:0 1px 0 var(--line);
+    padding:12px 0;
+  }
+  .logo img{height:54px;transition:height .35s ease;}
+  header.scrolled .logo img{height:42px;}
+  .dropdown-menu{
+    background:rgba(30,26,22,0.92);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--glass-line);border-radius:14px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.45);
+    overflow:hidden;
+  }
+  .header-icons{gap:12px;}
+  .header-icons a,.nav-toggle{
+    width:36px;height:36px;border:1px solid var(--glass-line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--gold);
+    background:var(--glass);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    transition:border-color .2s ease,color .2s ease;
+  }
+  .header-icons svg{width:15px;height:15px;}
+  .footer-col a{transition:color .2s ease;}
+  .footer-social a{border:1px solid var(--glass-line);background:var(--glass);transition:border-color .2s ease;}
+  .footer-social svg{width:16px;height:16px;}
+  /* Scroll-Reveal (nur aktiv, wo .reveal im Markup steht) */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.16,.84,.28,1),transform .7s cubic-bezier(.16,.84,.28,1);transition-delay:var(--d,0s);}
+  .js .reveal.in-view{opacity:1;transform:none;}
+  @media(max-width:960px){
+    header,header.scrolled{background:rgba(15,14,13,0.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--line);padding:12px 0;}
+    .logo img,header.scrolled .logo img{height:34px;}
+    .header-icons{gap:8px;}
+    .header-icons a,.nav-toggle{width:32px;height:32px;}
+    .header-icons svg{width:13px;height:13px;}
+    .mobile-nav,.mobile-nav-inner,.mobile-nav a{background:none;}
+    .mobile-nav{background:rgba(15,14,13,0.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .js .reveal{opacity:1;transform:none;}
+  }
+
+  /* Redesign-Feinheiten catering */
+  .path-card{border-radius:var(--r-card);transition:background-color .3s ease,transform .3s ease;}
+  .path-card:hover{transform:translateY(-3px);}
+  .split{border-radius:var(--r-card);overflow:hidden;}
+
+  /* Ablauf als Timeline (21st-Muster C): Schritte untereinander, die Linie
+     wächst mit dem Scrollen (per .in-view), Nummern werden Glas-Knoten. */
+  .process{display:flex;flex-direction:column;max-width:720px;margin:0 auto;gap:0;}
+  .process-step{background:none;padding:0 0 48px 72px;position:relative;}
+  .process-step:last-child{padding-bottom:0;}
+  .process-step .num{
+    position:absolute;left:0;top:-4px;width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.05rem;margin-bottom:0;
+    background:var(--glass);border:1px solid var(--glass-line);
+    box-shadow:inset 0 1px 0 rgba(246,241,232,0.08);
+    color:var(--red-bright);
+  }
+  .process-step::before{
+    content:'';position:absolute;left:23px;top:46px;bottom:6px;width:1px;
+    background:var(--line);
+    transform:scaleY(0);transform-origin:top;
+    transition:transform .8s cubic-bezier(.16,.84,.28,1) .25s;
+  }
+  .process-step:last-child::before{display:none;}
+  html:not(.js) .process-step::before,.process-step.in-view::before{transform:scaleY(1);}
+  .process-step h3{font-size:1.2rem;margin-bottom:8px;}
+  .process-step p{font-size:0.9rem;max-width:56ch;}
+  @media (prefers-reduced-motion: reduce){
+    .process-step::before{transform:scaleY(1);}
+  }
+
+
+  /* ---- Formular (aus catering-hochzeiten.html übernommen) ---- */
+  .form-section{background:var(--bg-2);}
+  .form-wrap{max-width:760px;margin:0 auto;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;}
+  .field{margin-bottom:22px;}
+  .field.full{grid-column:1/-1;}
+  .field label{display:block;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:600;}
+  .field input,.field select,.field textarea{width:100%;background:transparent;border:1px solid var(--line);color:var(--cream);padding:13px 15px;font-family:var(--sans);font-size:0.95rem;border-radius:8px;}
+  .field select option{color:#1c1714;}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);}
+  .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .field textarea{resize:vertical;min-height:110px;}
+  .form-note{font-size:0.8rem;color:var(--cream-dim);margin-top:18px;}
+  .form-success{display:none;background:rgba(201,168,106,0.08);border:1px solid var(--line);padding:20px 24px;margin-top:24px;font-size:0.9rem;color:var(--cream-dim);border-radius:var(--r-card);}
+  .form-success.show{display:block;}
+
+  /* ---- Preisrechner (29.11.2026) ---- */
+  .calc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start;}
+  .calc-step{border:0;border-top:1px solid var(--line);padding:26px 0 8px;margin:0;}
+  .calc-step:first-child{border-top:0;padding-top:0;}
+  .calc-step legend{font-family:var(--serif);font-size:1.45rem;display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:0;}
+  .calc-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--sans);font-size:0.8rem;font-weight:600;}
+  .calc-formats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .calc-format{position:relative;cursor:pointer;}
+  .calc-format input{position:absolute;opacity:0;}
+  .calc-format-body{display:block;height:100%;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px;transition:border-color .2s ease,box-shadow .2s ease;}
+  .calc-format-body b{display:block;font-family:var(--serif);font-size:1.2rem;font-weight:500;margin-bottom:4px;}
+  .calc-format-body span{display:block;font-size:0.84rem;color:var(--cream-dim);line-height:1.45;}
+  .calc-format-body em{display:block;font-style:normal;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:var(--red-text);margin-top:10px;}
+  .calc-format input:checked + .calc-format-body{border-color:var(--red);box-shadow:0 0 0 1px var(--red);}
+  .calc-format input:focus-visible + .calc-format-body{outline:2px solid var(--gold);outline-offset:2px;}
+  .calc-row{display:flex;gap:16px;align-items:center;}
+  .calc-row input[type=range]{flex:1;accent-color:var(--red);}
+  .calc-row input[type=number]{width:96px;background:var(--bg-2);border:1px solid var(--line);color:var(--cream);padding:11px 12px;border-radius:8px;font-family:var(--sans);font-size:1rem;}
+  .calc-hint{font-size:0.8rem;color:var(--cream-dim);margin:10px 0 14px;}
+  .calc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;}
+  .calc-grid2[hidden],#calcFingerfoodRow[hidden]{display:none;}
+  .calc-checks{display:grid;gap:10px;margin-bottom:18px;}
+  .calc-check{display:flex;gap:12px;align-items:flex-start;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:13px 15px;cursor:pointer;font-size:0.92rem;}
+  .calc-check input{accent-color:var(--red);margin-top:3px;}
+  .calc-check small{color:var(--cream-dim);margin-left:6px;}
+  .calc-summary{position:sticky;top:110px;background:#0f0e0d;color:#f6f1e8;border-radius:14px;padding:28px 26px;--cream:#f6f1e8;--cream-dim:#c9c2b4;--line:rgba(201,168,106,0.18);}
+  .calc-label{font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:600;color:#c9a86a;}
+  .calc-total{font-family:var(--serif);font-size:3rem;line-height:1.05;margin:8px 0 2px;}
+  .calc-pp{color:#c9c2b4;font-size:0.9rem;margin-bottom:18px;}
+  .calc-table{width:100%;border-collapse:collapse;font-size:0.82rem;font-variant-numeric:tabular-nums;}
+  .calc-table td{padding:8px 0;border-top:1px solid rgba(201,168,106,0.18);color:#c9c2b4;vertical-align:top;}
+  .calc-table td:last-child{text-align:right;white-space:nowrap;color:#f6f1e8;padding-left:12px;}
+  .calc-note{font-size:0.8rem;color:#e8c9a0;margin:12px 0 0;}
+  .calc-note:empty{display:none;}
+  .calc-cta{width:100%;justify-content:center;margin-top:20px;}
+  .calc-fine{font-size:0.74rem;color:#8a8178;margin-top:14px;line-height:1.5;}
+  .calc-recap{background:rgba(201,168,106,0.08);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 18px;font-size:0.88rem;color:var(--cream-dim);margin-bottom:22px;}
+  .calc-recap b{color:var(--gold);font-weight:600;}
+  .calc-draft{background:#fff4d6;color:#5c4300;border:1px solid #e9c46a;border-radius:8px;padding:12px 16px;font-size:0.86rem;margin-bottom:28px;}
+  @media(max-width:900px){
+    .calc{grid-template-columns:1fr;}
+    .calc-summary{position:static;}
+    .calc-formats,.calc-grid2,.form-grid{grid-template-columns:1fr;}
+  }
+
+  /* ============================================================
+     Helle Sektionen (Farbschema-Modernisierung 29.11.2026)
+     Hell-Dunkel-Rhythmus: Abschnitte mit class="light" stehen auf
+     Reispapier statt Dunkelbraun. Die Variablen werden nur innerhalb
+     der Sektion umgedreht, alle Komponenten erben das automatisch.
+     Kontrast geprüft: Text 13,9:1, gedimmter Text 6,4:1, Gold 5,2:1,
+     Rot-Text 5,3:1 auf #f6f1e8.
+     ============================================================ */
+  .light{
+    --bg:#f6f1e8;--bg-2:#ffffff;--bg-3:#efe8dc;
+    --cream:#1c1714;--cream-dim:#5e554d;
+    --gold:#7d5f27;--gold-soft:#7d5f27;--red-text:#b8302a;
+    --line:rgba(28,23,20,0.12);
+    --glass:rgba(28,23,20,0.04);--glass-line:rgba(28,23,20,0.14);
+    background:var(--bg);color:var(--cream);color-scheme:light;
+  }
+  .light .chip{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;}
+  .light .btn-outline{border-color:rgba(28,23,20,0.3);color:var(--cream);}
+  .light .btn-outline:hover{border-color:var(--red);color:var(--red-text);}
+  .light .btn-ghost:hover{color:var(--red-text);}
+  .light ::selection{background:var(--gold);color:#fff;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<header>
+  <div class="wrap">
+    <a href="/" class="logo"><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food" width="742" height="379"></a>
+    <nav>
+      <div class="nav-dropdown">
+        <a href="catering.html" class="active">Catering ▾</a>
+        <div class="dropdown-menu">
+          <a href="catering.html">Catering im Überblick</a>
+          <a href="catering-preisrechner.html">Preisrechner</a>
+          <a href="catering-firmenevents.html">Firmenevents</a>
+          <a href="catering-hochzeiten.html">Hochzeiten</a>
+          <a href="catering-private-feiern.html">Private Feiern</a>
+          <a href="veganes-catering.html">Veganes Catering</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="foodtruck.html">Foodtruck ▾</a>
+        <div class="dropdown-menu">
+          <a href="foodtruck.html">Foodtruck &amp; Wochenmarkt</a>
+          <a href="speisekarte.html">Speisekarte</a>
+          <a href="aktuelles.html">Speiseplan &amp; Termine</a>
+        </div>
+      </div>
+      <a href="kochkurse.html">Kochkurse</a>
+      <a href="ueber-uns.html">Über uns</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+    <div class="header-icons">
+      <a href="https://wa.me/4915155460254" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2.1-5.6a8.3 8.3 0 0 1-1-4A8.4 8.4 0 0 1 12.6 3 8.4 8.4 0 0 1 21 11.5Z"/><path d="M9.2 8.6c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6a7 7 0 0 0 3 2.6c.3.1.4.1.6-.1l.7-.8c.2-.2.3-.3.6-.2l1.8.9c.3.1.4.2.4.4 0 .3 0 1-.5 1.4-.4.4-1.6 1-3.6.2a10 10 0 0 1-4.8-4.3c-.8-1.4-.7-2.7-.2-3.7Z" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.instagram.com/red_lotus_asianfood/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+      <a href="mailto:info@redlotus-asianfood.com" aria-label="E-Mail" title="E-Mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <a href="catering.html">Catering im Überblick</a>
+      <a href="catering-preisrechner.html">Preisrechner</a>
+      <a href="catering-firmenevents.html">Catering — Firmenevents</a>
+      <a href="catering-hochzeiten.html">Catering — Hochzeiten</a>
+      <a href="catering-private-feiern.html">Catering — Private Feiern</a>
+      <a href="veganes-catering.html">Catering — Vegan</a>
+      <a href="kochkurse.html">Kochkurse</a>
+      <a href="foodtruck.html">Foodtruck</a>
+      <a href="speisekarte.html">Speisekarte</a>
+      <a href="aktuelles.html">Aktuelles</a>
+      <a href="ueber-uns.html">Über uns</a>
+      <a href="kontakt.html">Kontakt</a>
+      <a href="faq.html">Häufige Fragen</a>
+    </div>
+  </nav>
+</header>
+
+<section id="inhalt" class="page-hero-simple">
+  <div class="wrap">
+    <span class="breadcrumb"><a href="/">Start</a> · <a href="catering.html">Catering</a> · Preisrechner</span>
+    <h1>Catering-Preisrechner</h1>
+    <p class="lead">In zwei Minuten zum unverbindlichen Richtpreis für euer asiatisches Catering: Format wählen, Gästezahl und Entfernung eintragen, fertig. Ab 30 Gästen, im Umkreis von rund 150&nbsp;km um Biberach.</p>
+  </div>
+</section>
+
+<section id="rechner" class="light">
+  <div class="wrap">
+    <!--PREIS-ENTWURF-HINWEIS-->
+    <div class="calc">
+      <form class="calc-steps" id="calcForm" novalidate>
+        <fieldset class="calc-step">
+          <legend><span class="calc-n">1</span> Format</legend>
+          <div class="calc-formats" id="calcFormats"></div>
+        </fieldset>
+
+        <fieldset class="calc-step">
+          <legend><span class="calc-n">2</span> Gäste</legend>
+          <div class="calc-row">
+            <input type="range" id="calcGaesteRange" min="30" max="300" step="5" value="80" aria-label="Anzahl Gäste (Schieberegler)">
+            <input type="number" id="calcGaeste" min="30" max="300" step="1" value="80" inputmode="numeric" aria-label="Anzahl Gäste">
+          </div>
+          <p class="calc-hint" id="calcGaesteHint">Mindestens 30 Gäste. Mehr als 300? Fragt uns direkt an.</p>
+        </fieldset>
+
+        <fieldset class="calc-step" id="calcStepGerichte">
+          <legend><span class="calc-n">3</span> Gerichte</legend>
+          <div class="calc-grid2">
+            <div class="field">
+              <label for="calcGerichte">Anzahl Hauptgerichte</label>
+              <select id="calcGerichte"></select>
+            </div>
+            <div class="field">
+              <label for="calcPremium">Davon mit Rind oder Seafood</label>
+              <select id="calcPremium"></select>
+            </div>
+          </div>
+          <div class="calc-checks">
+            <label class="calc-check"><input type="checkbox" id="calcVorspeise"> <span>Vorspeise für alle Gäste <small id="calcVorspeisePreis"></small></span></label>
+            <label class="calc-check"><input type="checkbox" id="calcDessert"> <span>Dessert für alle Gäste <small id="calcDessertPreis"></small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="calc-step">
+          <legend><span class="calc-n">4</span> Geschirr</legend>
+          <div class="calc-checks">
+            <label class="calc-check"><input type="radio" name="geschirr" value="einweg" checked> <span>Einweggeschirr <small>inklusive</small></span></label>
+            <label class="calc-check"><input type="radio" name="geschirr" value="porzellan"> <span>Porzellan &amp; Besteck <small id="calcPorzellanPreis"></small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="calc-step">
+          <legend><span class="calc-n">5</span> Ort &amp; Termin</legend>
+          <div class="calc-grid2">
+            <div class="field">
+              <label for="calcKm">Entfernung ab Warthausen (km, einfach)</label>
+              <input type="number" id="calcKm" min="0" max="400" step="1" value="20" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="calcDatum">Datum (optional)</label>
+              <input type="date" id="calcDatum">
+            </div>
+          </div>
+          <p class="calc-hint">Biberach ca. 5&nbsp;km, Laupheim ca. 15&nbsp;km, Ulm ca. 45&nbsp;km, Ravensburg ca. 55&nbsp;km. Bis <span id="calcFreiKm"></span>&nbsp;km ist die Anfahrt inklusive.</p>
+        </fieldset>
+      </form>
+
+      <aside class="calc-summary" aria-live="polite">
+        <span class="calc-label">Euer Richtpreis</span>
+        <div class="calc-total" id="calcTotal">–</div>
+        <div class="calc-pp" id="calcPP"></div>
+        <table class="calc-table" id="calcTable"></table>
+        <p class="calc-note" id="calcNote"></p>
+        <a href="#anfrage" class="btn btn-primary calc-cta">Mit diesem Richtpreis anfragen</a>
+        <p class="calc-fine">Unverbindlicher Richtpreis inkl. MwSt., ohne Getränke. Verbindlich ist unser schriftliches Angebot. Bei Buchung <span id="calcAnzahlung"></span>&nbsp;% Anzahlung.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="anfrage" class="form-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Anfrage</span>
+      <h2>Mit diesem Richtpreis anfragen</h2>
+      <p>Eure Auswahl aus dem Rechner schicken wir automatisch mit. Wir melden uns in der Regel innerhalb von 48&nbsp;Stunden mit einem verbindlichen Angebot.</p>
+    </div>
+    <div class="form-wrap">
+      <form id="rechner-form">
+        <!-- Spam-Schutz (Honeypot): für Menschen unsichtbar, Bots füllen es aus. Bitte nicht entfernen. -->
+        <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+          <label for="website">Website (bitte leer lassen)</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" value="">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name / Firma</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">E-Mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" required>
+          </div>
+          <div class="field">
+            <label for="telefon">Telefon</label>
+            <input type="tel" id="telefon" name="telefon" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="anlass">Anlass</label>
+            <select id="anlass" name="anlass">
+              <option value="">Bitte wählen</option>
+              <option>Firmenevent</option>
+              <option>Hochzeit</option>
+              <option>Private Feier</option>
+              <option>Festival / Stadtfest</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="location">Location / Ort</label>
+            <input type="text" id="location" name="location">
+          </div>
+          <div class="field full">
+            <label for="nachricht">Nachricht</label>
+            <textarea id="nachricht" name="nachricht" placeholder="Wunschgerichte, Uhrzeit, Besonderheiten…"></textarea>
+          </div>
+        </div>
+        <div class="calc-recap" id="calcRecap"></div>
+        <button type="submit" class="btn btn-primary">Anfrage senden</button>
+        <p class="form-note">Eure Anfrage landet direkt in unserem Kalender. Nur falls das ausnahmsweise nicht klappt, öffnet sich stattdessen euer E-Mail-Programm.</p>
+        <p class="form-note">Mit dem Absenden werden eure Angaben zur Bearbeitung der Anfrage verarbeitet — Einzelheiten in der <a href="datenschutz.html" style="color:var(--gold);border-bottom:1px solid var(--line);">Datenschutzerklärung</a>.</p>
+        <div class="form-success" id="formSuccess" role="status">Danke! Euer E-Mail-Programm sollte sich mit der ausgefüllten Anfrage geöffnet haben. Hat sich nichts geöffnet? Dann schickt uns die Anfrage stattdessen direkt per <a href="https://wa.me/4915155460254" style="color:var(--gold);border-bottom:1px solid var(--line);">WhatsApp</a> oder schreibt an <a href="mailto:info@redlotus-asianfood.com" style="color:var(--gold);border-bottom:1px solid var(--line);">info@redlotus-asianfood.com</a>.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="/" class="footer-logo"><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food" width="742" height="379"></a>
+        <p>Asiatisches Catering, Foodtruck und Kochkurse in Biberach, Ulm und im Umkreis von 150&nbsp;km.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/4915155460254" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2.1-5.6a8.3 8.3 0 0 1-1-4A8.4 8.4 0 0 1 12.6 3 8.4 8.4 0 0 1 21 11.5Z"/><path d="M9.2 8.6c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6a7 7 0 0 0 3 2.6c.3.1.4.1.6-.1l.7-.8c.2-.2.3-.3.6-.2l1.8.9c.3.1.4.2.4.4 0 .3 0 1-.5 1.4-.4.4-1.6 1-3.6.2a10 10 0 0 1-4.8-4.3c-.8-1.4-.7-2.7-.2-3.7Z" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.instagram.com/red_lotus_asianfood/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=100082880545078" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 8.5V7c0-.8.7-1.5 1.5-1.5h1.5V2.8h-2.3A3.7 3.7 0 0 0 11.5 6.5v2h-2v2.8h2v9h3v-9h2.3l.5-2.8h-2.8Z"/></svg></a>
+          <a href="mailto:info@redlotus-asianfood.com" aria-label="E-Mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+        </div>
+        <p class="footer-insta-teaser">Folgt uns auf <a href="https://www.instagram.com/red_lotus_asianfood/">Instagram</a> für exklusive Einblicke hinter die Kulissen.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Catering</h3>
+        <a href="catering.html">Catering im Überblick</a>
+        <a href="catering-preisrechner.html">Preisrechner</a>
+        <a href="catering-firmenevents.html">Firmenevents</a>
+        <a href="catering-hochzeiten.html">Hochzeiten</a>
+        <a href="catering-private-feiern.html">Private Feiern</a>
+        <a href="veganes-catering.html">Veganes Catering</a>
+      </div>
+      <div class="footer-col">
+        <h3>Mehr</h3>
+        <a href="kochkurse.html">Kochkurse</a>
+        <a href="foodtruck.html">Foodtruck &amp; Wochenmarkt</a>
+        <a href="speisekarte.html">Speisekarte</a>
+        <a href="galerie.html">Galerie</a>
+        <a href="aktuelles.html">Aktuelles</a>
+        <a href="ueber-uns.html">Über uns</a>
+        <a href="https://redlotusstreetfood.com" rel="noopener">Red Lotus Streetfood</a>
+      </div>
+      <div class="footer-col">
+        <h3>Kontakt</h3>
+        <a href="kontakt.html">Kontakt &amp; Anfahrt</a>
+        <a href="https://wa.me/4915155460254">WhatsApp: +49 151 55460254</a>
+        <a href="mailto:info@redlotus-asianfood.com">info@redlotus-asianfood.com</a>
+        <a href="faq.html">Häufige Fragen</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Red Lotus Asian Food</span>
+      <span>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="impressum.html">Impressum</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/catering-preise.js"></script>
+<script>
+  document.documentElement.classList.add('js');
+
+  const navToggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+    navToggle.textContent = isOpen ? '✕' : '☰';
+  });
+
+  // Kopfzeile: transparent oben, Milchglas sobald gescrollt wird.
+  const headerEl = document.querySelector('header');
+  const onScroll = () => headerEl.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Scroll-Reveal: blendet .reveal-Elemente einmalig ein (falls vorhanden).
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = document.querySelectorAll('.reveal');
+  if (revealTargets.length) {
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      revealTargets.forEach((t) => io.observe(t));
+    } else {
+      revealTargets.forEach((t) => t.classList.add('in-view'));
+    }
+  }
+
+  // =====================================================================
+  // Catering-Preisrechner. Preise kommen ausschließlich aus
+  // js/catering-preise.js (window.RL_PREISE) – hier keine Zahlen eintragen.
+  // =====================================================================
+  const P = window.RL_PREISE;
+  const eur = (n) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+  const $ = (id) => document.getElementById(id);
+  const zustand = { format: 'anhaenger', fingerfoodStueck: (P.formate.fingerfood.stueckOptionen || [8])[1] || 8 };
+
+  if (P.entwurf) {
+    const box = document.createElement('div');
+    box.className = 'calc-draft';
+    box.textContent = 'Vorschau: Die Preise in diesem Rechner sind noch Platzhalter und nicht freigegeben.';
+    document.querySelector('#rechner .wrap').prepend(box);
+  }
+
+  // Formate als Auswahlkarten
+  const fWrap = $('calcFormats');
+  Object.entries(P.formate).forEach(([key, f]) => {
+    const ab = f.staffel ? f.staffel[f.staffel.length - 1][1] : null;
+    const label = document.createElement('label');
+    label.className = 'calc-format';
+    label.innerHTML = `<input type="radio" name="format" value="${key}" ${key === zustand.format ? 'checked' : ''}>
+      <span class="calc-format-body"><b>${f.name}</b><span>${f.kurz}</span>
+      <em>${ab !== null ? 'ab ' + eur(ab) + ' pro Person' : 'ab ' + eur(f.preisProStueck) + ' pro Stück'}</em></span>`;
+    fWrap.appendChild(label);
+  });
+
+  // Auswahllisten füllen
+  const gSel = $('calcGerichte');
+  for (let i = P.extras.inklusiveHauptgerichte; i <= P.extras.maxHauptgerichte; i++) {
+    const extra = i - P.extras.inklusiveHauptgerichte;
+    gSel.add(new Option(i + ' Gerichte' + (extra ? ` (+${eur(extra * P.extras.zusatzGerichtProPerson)} p. P.)` : ' (inklusive)'), i));
+  }
+  const fillPremium = () => {
+    const pSel = $('calcPremium'), alt = +pSel.value || 0;
+    pSel.innerHTML = '';
+    for (let i = 0; i <= +gSel.value; i++) pSel.add(new Option(i === 0 ? 'keins' : `${i} (+${eur(i * P.extras.rindSeafoodProPerson)} p. P.)`, i));
+    pSel.value = Math.min(alt, +gSel.value);
+  };
+  fillPremium();
+  $('calcVorspeisePreis').textContent = '+' + eur(P.extras.vorspeiseProPerson) + ' p. P.';
+  $('calcDessertPreis').textContent = '+' + eur(P.extras.dessertProPerson) + ' p. P.';
+  $('calcPorzellanPreis').textContent = '+' + eur(P.extras.porzellanProPerson) + ' p. P.';
+  $('calcFreiKm').textContent = P.anfahrt.inklusiveKm;
+  $('calcAnzahlung').textContent = P.anzahlungProzent;
+  ['calcGaesteRange', 'calcGaeste'].forEach((id) => { $(id).min = P.mindestGaeste; $(id).max = P.maxGaeste; });
+
+  // Fingerfood: Stückzahl statt Hauptgerichte
+  const ffRow = document.createElement('div');
+  ffRow.className = 'field';
+  ffRow.id = 'calcFingerfoodRow';
+  ffRow.innerHTML = '<label for="calcStueck">Stück pro Gast</label><select id="calcStueck"></select>';
+  $('calcStepGerichte').insertBefore(ffRow, $('calcStepGerichte').querySelector('.calc-grid2'));
+  (P.formate.fingerfood.stueckOptionen || []).forEach((n) => $('calcStueck').add(new Option(n + ' Stück', n)));
+  $('calcStueck').value = zustand.fingerfoodStueck;
+
+  function preisProPerson(f, gaeste) {
+    let p = f.staffel[0][1];
+    f.staffel.forEach(([ab, preis]) => { if (gaeste >= ab) p = preis; });
+    return p;
+  }
+
+  function rechne() {
+    const f = P.formate[zustand.format];
+    let gaeste = Math.round(+$('calcGaeste').value || 0);
+    const zuWenig = gaeste < P.mindestGaeste, zuViel = gaeste > P.maxGaeste;
+    gaeste = Math.min(Math.max(gaeste, P.mindestGaeste), P.maxGaeste);
+    const km = Math.max(0, Math.round(+$('calcKm').value || 0));
+    const datum = $('calcDatum').value;
+    const porzellan = document.querySelector('input[name="geschirr"]:checked').value === 'porzellan';
+    const zeilen = [];
+    let speisen = 0, beschreibung = [];
+
+    if (f.hauptgerichte) {
+      const pp = preisProPerson(f, gaeste);
+      const anz = +gSel.value, extra = anz - P.extras.inklusiveHauptgerichte, prem = +$('calcPremium').value;
+      speisen += gaeste * pp;
+      zeilen.push([`${f.name}, ${gaeste} Gäste × ${eur(pp)}`, gaeste * pp]);
+      beschreibung.push(`${f.name}, ${anz} Hauptgerichte mit Jasminreis`);
+      if (extra > 0) { const b = gaeste * extra * P.extras.zusatzGerichtProPerson; speisen += b; zeilen.push([`${extra} weitere${extra > 1 ? '' : 's'} Gericht${extra > 1 ? 'e' : ''}`, b]); }
+      if (prem > 0) { const b = gaeste * prem * P.extras.rindSeafoodProPerson; speisen += b; zeilen.push([`Rind/Seafood (${prem}×)`, b]); beschreibung.push(`${prem}× Rind/Seafood`); }
+    } else {
+      const st = +$('calcStueck').value, b = gaeste * st * f.preisProStueck;
+      speisen += b;
+      zeilen.push([`${f.name}, ${gaeste} Gäste × ${st} Stück`, b]);
+      beschreibung.push(`${f.name}, ${st} Stück pro Gast`);
+    }
+    if ($('calcVorspeise').checked) { const b = gaeste * P.extras.vorspeiseProPerson; speisen += b; zeilen.push(['Vorspeise', b]); beschreibung.push('Vorspeise'); }
+    if ($('calcDessert').checked) { const b = gaeste * P.extras.dessertProPerson; speisen += b; zeilen.push(['Dessert', b]); beschreibung.push('Dessert'); }
+
+    if (datum && P.hauptsaison.zuschlagProzent > 0) {
+      const monat = +datum.slice(5, 7);
+      if (P.hauptsaison.monate.includes(monat)) {
+        const b = speisen * P.hauptsaison.zuschlagProzent / 100;
+        speisen += b; zeilen.push([`Hauptsaison-Zuschlag ${P.hauptsaison.zuschlagProzent} %`, b]);
+      }
+    }
+    let notiz = '';
+    if (speisen < P.mindestumsatzSpeisen) {
+      zeilen.push([`Aufstockung auf Mindestumsatz Speisen (${eur(P.mindestumsatzSpeisen)})`, P.mindestumsatzSpeisen - speisen]);
+      notiz = `Für Speisen gilt ein Mindestumsatz von ${eur(P.mindestumsatzSpeisen)}. Bei dieser Gästezahl lohnen sich ein weiteres Gericht, Vorspeise oder Dessert, ohne dass der Preis steigt.`;
+      speisen = P.mindestumsatzSpeisen;
+    }
+    let gesamt = speisen;
+    if (porzellan) { const b = gaeste * P.extras.porzellanProPerson; gesamt += b; zeilen.push(['Porzellan & Besteck', b]); beschreibung.push('Porzellan'); }
+    else beschreibung.push('Einweggeschirr');
+    if (P.pauschale > 0) { gesamt += P.pauschale; zeilen.push(['Pauschale (Auf-/Abbau, Personal)', P.pauschale]); }
+    if (km > P.anfahrt.inklusiveKm) {
+      const kmBerechnet = P.anfahrt.modus === 'ueber' ? km - P.anfahrt.inklusiveKm : km;
+      const b = kmBerechnet * P.anfahrt.euroProKm;
+      gesamt += b; zeilen.push([`Anfahrt (${kmBerechnet} km × ${eur(P.anfahrt.euroProKm)})`, b]);
+    } else zeilen.push(['Anfahrt bis ' + P.anfahrt.inklusiveKm + ' km', 0]);
+
+    $('calcTotal').textContent = eur(Math.round(gesamt));
+    $('calcPP').textContent = `≈ ${eur(Math.round(gesamt / gaeste * 10) / 10)} pro Gast`;
+    $('calcTable').innerHTML = zeilen.map(([t, b]) => `<tr><td>${t}</td><td>${b === 0 ? 'inklusive' : eur(Math.round(b * 100) / 100)}</td></tr>`).join('');
+    const hinweise = [];
+    if (zuWenig) hinweise.push(`Wir catern ab ${P.mindestGaeste} Gästen – gerechnet mit ${P.mindestGaeste}.`);
+    if (zuViel) hinweise.push(`Mehr als ${P.maxGaeste} Gäste? Fragt uns direkt an – gerechnet mit ${P.maxGaeste}.`);
+    if (notiz) hinweise.push(notiz);
+    $('calcNote').textContent = hinweise.join(' ');
+    zustand.ergebnis = { gaeste, km, datum, gesamt: Math.round(gesamt), beschreibung: beschreibung.join(', ') };
+    $('calcRecap').innerHTML = `<b>Eure Auswahl:</b> ${zustand.ergebnis.beschreibung}, ${gaeste} Gäste, ${km} km${datum ? ', ' + new Date(datum).toLocaleDateString('de-DE') : ''} – Richtpreis ${eur(zustand.ergebnis.gesamt)}`;
+  }
+
+  function formatWechsel() {
+    zustand.format = document.querySelector('input[name="format"]:checked').value;
+    const ff = !P.formate[zustand.format].hauptgerichte;
+    document.querySelector('#calcStepGerichte .calc-grid2').hidden = ff;
+    $('calcFingerfoodRow').hidden = !ff;
+    rechne();
+  }
+
+  $('calcForm').addEventListener('input', (e) => {
+    if (e.target.id === 'calcGaesteRange') $('calcGaeste').value = e.target.value;
+    if (e.target.id === 'calcGaeste') $('calcGaesteRange').value = e.target.value;
+    if (e.target.id === 'calcGerichte') fillPremium();
+    if (e.target.name === 'format') return formatWechsel();
+    rechne();
+  });
+  $('calcForm').addEventListener('change', (e) => { if (e.target.name === 'format') formatWechsel(); });
+  formatWechsel();
+
+  // ---- Anfrage mit Rechner-Auswahl (gleicher Kalender-Webhook wie die übrigen Formulare)
+  const form = document.getElementById('rechner-form');
+  const formSuccess = document.getElementById('formSuccess');
+  const formSuccessFallbackHTML = formSuccess.innerHTML;
+  const WIX_WEBHOOK_URL = 'https://wixformwebhook-e6seurotja-ew.a.run.app?key=rl_wix_h7k2m9p4';
+  const formGeladenUm = Date.now();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Wird gesendet…';
+    const d = new FormData(form);
+    const dauerMs = Date.now() - formGeladenUm;
+    if ((d.get('website') || '').trim() !== '' || dauerMs < 3000) {
+      formSuccess.textContent = 'Danke! Eure Anfrage ist direkt bei uns im Kalender angekommen — wir melden uns in der Regel innerhalb von 48 Stunden.';
+      formSuccess.classList.add('show');
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitText;
+      return;
+    }
+    const r = zustand.ergebnis;
+    const rechnerText = `Preisrechner: ${r.beschreibung}; ${r.gaeste} Gäste; ${r.km} km; Richtpreis ${eur(r.gesamt)}`;
+    const subject = encodeURIComponent('Catering-Anfrage (Preisrechner): ' + d.get('name'));
+    const body = encodeURIComponent(
+      `Name: ${d.get('name')}\nE-Mail: ${d.get('email')}\nTelefon: ${d.get('telefon')}\nAnlass: ${d.get('anlass')}\nDatum: ${r.datum}\nLocation: ${d.get('location')}\n${rechnerText}\n\nNachricht:\n${d.get('nachricht')}`
+    );
+    const mailtoLink = `mailto:info@redlotus-asianfood.com?subject=${subject}&body=${body}`;
+    const notizen = [
+      rechnerText,
+      d.get('anlass') ? `Anlass: ${d.get('anlass')}` : '',
+      d.get('location') ? `Location: ${d.get('location')}` : '',
+      d.get('nachricht') ? `Nachricht: ${d.get('nachricht')}` : ''
+    ].filter(Boolean).join('\n');
+    const payload = {
+      data: {
+        formName: 'Catering-Preisrechner (Red-Lotus-Website)',
+        submissions: [
+          { label: 'Ansprechpartner', value: d.get('name') || '' },
+          { label: 'Email', value: d.get('email') || '' },
+          { label: 'Telefonnummer', value: d.get('telefon') || '' },
+          { label: 'Anzahl Gäste', value: String(r.gaeste) },
+          { label: 'Mehr Informationen und/oder Fragen zum Catering', value: notizen }
+        ]
+      }
+    };
+    // Datumsfeld wie in den Anlass-Formularen benennen, damit der Kalender es erkennt.
+    const datumFeld = { 'Hochzeit': 'datum_hochzeit', 'Firmenevent': 'datum_firmenevent' }[d.get('anlass')] || 'datum_privatfeier';
+    if (r.datum) payload.data['field:' + datumFeld] = r.datum;
+    payload.data._hp = d.get('website') || '';
+    payload.data._t = dauerMs;
+    let webhookOk = false;
+    try {
+      const res = await fetch(WIX_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      webhookOk = res.ok;
+    } catch (err) { webhookOk = false; }
+    if (webhookOk) {
+      formSuccess.textContent = 'Danke! Eure Anfrage ist direkt bei uns im Kalender angekommen — wir melden uns in der Regel innerhalb von 48 Stunden.';
+      formSuccess.classList.add('show');
+      form.reset();
+    } else {
+      window.location.href = mailtoLink;
+      formSuccess.innerHTML = formSuccessFallbackHTML;
+      formSuccess.classList.add('show');
+    }
+    submitBtn.disabled = false;
+    submitBtn.textContent = submitText;
+  });
+</script>
+</body>
+</html>
