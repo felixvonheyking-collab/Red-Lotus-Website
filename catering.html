@@ -274,7 +274,7 @@
   .path-card{background:var(--bg-2);padding:54px 40px;position:relative;transition:background .25s ease;overflow:hidden;}
   /* Foto oben in jeder Anlass-Karte — läuft über die volle Kartenbreite
      (gleicht das Karten-Padding per negativer Margin aus). */
-  .path-card .path-img{width:calc(100% + 80px);height:190px;object-fit:cover;display:block;margin:-54px -40px 28px;}
+  .path-card .path-img{width:calc(100% + 80px);max-width:none;height:190px;object-fit:cover;display:block;margin:-54px -40px 28px;}
   .path-card:hover{background:#272727;}
   .path-card .eyebrow{display:block;margin-bottom:14px;}
   .path-card h3{font-size:1.5rem;margin-bottom:16px;}
@@ -377,7 +377,7 @@
     .footer-grid{grid-template-columns:1fr 1fr;}
 
     /* Vergleichstabelle stapelt zu Karten */
-    .compare,.compare tbody,.compare tr,.compare td,.compare th{display:block;}
+    .compare,.compare caption,.compare tbody,.compare tr,.compare td,.compare th{display:block;}
     .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
     .compare{border:none;}
     .compare tr{border:1px solid var(--line);margin-bottom:20px;}
