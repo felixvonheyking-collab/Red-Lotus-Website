@@ -531,6 +531,7 @@
   .calc-anlass input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px;}
   .calc-anlass-step legend{font-size:1.25rem;}
   .calc-hochzeit{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-card);padding:24px 26px;margin:6px 0 24px;}
+  .calc-gross .calc-n{display:none;}
   .calc-hochzeit h3{font-size:1.5rem;margin-bottom:10px;}
   .calc-hochzeit p{color:var(--cream-dim);margin-bottom:18px;}
   .calc-draft{background:#fff4d6;color:#5c4300;border:1px solid #e9c46a;border-radius:8px;padding:12px 16px;font-size:0.86rem;margin-bottom:28px;}
@@ -633,12 +634,17 @@
             <label><input type="radio" name="calcAnlass" value="Firmenevent" checked><span>Firmenfeier</span></label>
             <label><input type="radio" name="calcAnlass" value="Private Feier"><span>Private Feier</span></label>
             <label><input type="radio" name="calcAnlass" value="Hochzeit"><span>Hochzeit</span></label>
+            <label><input type="radio" name="calcAnlass" value="Fest / Großveranstaltung"><span>Sommerfest &amp; Großveranstaltung</span></label>
           </div>
         </fieldset>
         <div class="calc-hochzeit" id="calcHochzeit" hidden>
           <h3>Hochzeiten planen wir persönlich mit euch</h3>
           <p>Menü, Ablauf, Sektempfang oder Mitternachtssnack – jede Hochzeit ist anders. Deshalb gibt es bei uns keinen Pauschalpreis aus dem Rechner, sondern ein persönliches Beratungsgespräch und ein Angebot, das genau zu eurem Tag passt.</p>
           <a href="catering-hochzeiten.html#anfrage" class="btn btn-primary">Beratung anfragen</a>
+        </div>
+        <div class="calc-hochzeit" id="calcGross" hidden>
+          <h3>Firmen-, Vereins- und Sommerfeste &amp; ähnliche Großveranstaltungen</h3>
+          <p style="margin-bottom:0;">Für große Feste bieten wir eine <strong>Speiseflatrate auf Anfrage</strong>. Nennt uns Gästezahl, Ort und Termin – wir melden uns mit einem Angebot.</p>
         </div>
         <fieldset class="calc-step" id="calcStepFormat">
           <legend><span class="calc-n">1</span> Format</legend>
@@ -693,7 +699,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="calc-step">
+        <fieldset class="calc-step" id="calcStepOrt">
           <legend><span class="calc-n">5</span> Ort &amp; Termin</legend>
           <p class="calc-hint" id="calcOrtAbholung">Abholung und Rückgabe bei uns in Warthausen – keine Anfahrtskosten.</p>
           <div class="calc-grid2" id="calcOrtFelder">
@@ -717,8 +723,8 @@
         <div class="calc-incl" id="calcIncl"></div>
         <table class="calc-table" id="calcTable" hidden></table>
         <p class="calc-note" id="calcNote"></p>
-        <a href="#anfrage" class="btn btn-primary calc-cta">Mit diesem Richtpreis anfragen</a>
-        <p class="calc-fine">Unverbindlicher Richtpreis inkl. MwSt., ohne Getränke. Verbindlich ist unser schriftliches Angebot. Bei Buchung <span id="calcAnzahlung"></span>&nbsp;% Anzahlung.</p>
+        <a href="#anfrage" class="btn btn-primary calc-cta" id="calcCta">Mit diesem Richtpreis anfragen</a>
+        <p class="calc-fine" id="calcFine">Unverbindlicher Richtpreis inkl. MwSt., ohne Getränke. Verbindlich ist unser schriftliches Angebot. Bei Buchung <span id="calcAnzahlung"></span>&nbsp;% Anzahlung.</p>
       </aside>
     </div>
   </div>
@@ -728,7 +734,7 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Anfrage</span>
-      <h2>Mit diesem Richtpreis anfragen</h2>
+      <h2 id="anfrageTitel">Mit diesem Richtpreis anfragen</h2>
       <p>Eure Auswahl aus dem Rechner schicken wir automatisch mit. Wir melden uns in der Regel innerhalb von 48&nbsp;Stunden mit einem verbindlichen Angebot.</p>
     </div>
     <div class="form-wrap">
@@ -759,6 +765,7 @@
               <option>Hochzeit</option>
               <option>Private Feier</option>
               <option>Mittagstisch</option>
+              <option>Fest / Großveranstaltung</option>
               <option>Festival / Stadtfest</option>
               <option>Sonstiges</option>
             </select>
@@ -1343,11 +1350,31 @@
     const anlass = (document.querySelector('input[name="calcAnlass"]:checked') || {}).value;
     const hochzeit = anlass === 'Hochzeit';
     $('calcHochzeit').hidden = !hochzeit;
+    const gross = anlass === 'Fest / Großveranstaltung';
+    $('calcGross').hidden = !gross;
+    $('calcForm').classList.toggle('calc-gross', gross);
+    $('calcCta').textContent = $('anfrageTitel').textContent = gross ? 'Speiseflatrate anfragen' : 'Mit diesem Richtpreis anfragen';
+    $('calcFine').hidden = gross;
     document.querySelectorAll('.calc-step:not(.calc-anlass-step)').forEach((fs) => fs.hidden = hochzeit);
     document.querySelector('.calc-summary').hidden = hochzeit;
     $('anfrage').hidden = hochzeit;
     if (anlass && $('anlass').value !== anlass && !(zustand.format === 'mittagstisch')) $('anlass').value = anlass;
     if (hochzeit) return;
+    // Firmen-, Vereins-, Sommerfeste & Großveranstaltungen: Speiseflatrate auf Anfrage, kein Rechner (Felix 30.11.2026)
+    if (gross) {
+      document.querySelectorAll('.calc-step:not(.calc-anlass-step)').forEach((fs) => { fs.hidden = !(fs.id === 'calcStepGaeste' || fs.id === 'calcStepOrt'); });
+      $('calcOrtAbholung').hidden = true; $('calcKmFeld').hidden = false; $('calcKmHint').hidden = true;
+      $('calcGaesteHint').textContent = '';
+      const { gaeste } = gaesteLesen();
+      const km = Math.max(0, Math.round(+$('calcKm').value || 0));
+      zustand.ergebnis = { gaeste, km, datum: $('calcDatum').value, gesamt: null, beschreibung: `Speiseflatrate auf Anfrage (Firmen-/Vereins-/Sommerfest, Großveranstaltung), ca. ${gaeste} Gäste, ${km} km ab Warthausen` };
+      $('calcLabel').textContent = 'Speiseflatrate';
+      $('calcPP').textContent = 'auf Anfrage';
+      $('calcTotal').textContent = `Für ca. ${gaeste} Gäste. Schickt uns eure Anfrage mit Ort und Termin – wir melden uns mit einem Angebot.`;
+      $('calcTable').innerHTML = ''; $('calcIncl').innerHTML = ''; $('calcNote').textContent = '';
+      $('calcRecap').innerHTML = '<b>Eure Auswahl:</b> ' + esc(zustand.ergebnis.beschreibung);
+      return;
+    }
     const key = zustand.format, f = P.formate[key];
     const mittag = key === 'mittagstisch';
     document.querySelectorAll('.calc-step:not(.calc-anlass-step)').forEach((fs, i) => { fs.hidden = mittag && i >= 3; });
@@ -1380,7 +1407,7 @@
     if (e.target.id === 'calcGerichte') fillPremium();
     if (e.target.id === 'calcGerichte') { const anz = () => zustand.wahlQuelle === 'karte' ? wahlArten().haupt : zustand.wahl.length; while (zustand.wahl.length && anz() > +gSel.value) zustand.wahl.pop(); }
     if (e.target.name === 'format') { zustand.format = e.target.value; gSel.value = ''; fillGerichte(); }
-    if (e.target.id === 'calcGaeste' || e.target.id === 'calcGaesteRange') formateFreigeben();
+    if (e.target.id === 'calcGaeste' || e.target.id === 'calcGaesteRange' || e.target.name === 'calcAnlass') formateFreigeben();
     ansicht();
   });
   fillGerichte();
