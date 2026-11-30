@@ -109,6 +109,8 @@ def hole(dokument: str, schluessel: str):
         f = eintrag.get("mapValue", {}).get("fields", {})
         name = f.get("name", {}).get("stringValue", "").strip()
         variante = f.get("variante", {}).get("stringValue", "").strip()
+        if variante.lower() == "standard":  # nur eine Ausführung: nichts anzeigen (Felix, 30.11.2026)
+            variante = ""
         beschreibung = f.get("beschreibung", {}).get("stringValue", "").strip()
         if name:
             gerichte.append((name, variante, beschreibung))

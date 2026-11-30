@@ -624,7 +624,6 @@
           </div>
           <div class="plan-dish">
             <div class="dish">Mango Sticky Rice</div>
-            <div class="dish-desc">Standard</div>
           </div>
           <!--/speiseplan:speiseplan_biberach-->
         </div>
@@ -651,7 +650,6 @@
           </div>
           <div class="plan-dish">
             <div class="dish">Mango Sticky Rice</div>
-            <div class="dish-desc">Standard</div>
           </div>
           <!--/speiseplan:speiseplan_laupheim-->
         </div>
@@ -908,7 +906,8 @@
       if (!name) return;
       if (!gruppen.has(name)) gruppen.set(name, { varianten: [], beschreibung: '' });
       const eintrag = gruppen.get(name);
-      const variante = g.variante ? String(g.variante).trim() : '';
+      let variante = g.variante ? String(g.variante).trim() : '';
+      if (variante.toLowerCase() === 'standard') variante = '';   // nur eine Ausführung: nichts anzeigen
       // Doppelte Varianten (z. B. versehentlich zweimal "Vegan") nur einmal zeigen
       if (variante && !eintrag.varianten.includes(variante)) eintrag.varianten.push(variante);
       // Die Beschreibung hängt am Gericht, nicht an der Variante. Die erste

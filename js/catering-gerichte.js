@@ -144,7 +144,7 @@ window.RL_GERICHTE = [
   "ganzVeggie": ""
  },
  {
-  "name": "Kimchi-Bacon Udonnudeln",
+  "name": "Kimchi Udonnudeln",
   "varianten": [
    {
     "name": "Bacon",
