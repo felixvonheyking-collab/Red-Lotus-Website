@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0e0807">
-<title>Foodtruck &amp; asiatisches Catering Biberach &amp; Ulm – Red Lotus Asian Food</title>
-<meta name="description" content="Asiatische Küche aus dem Foodtruck: Foodtruck mieten und Catering für Firmenfeste, Hochzeiten und private Feiern in Biberach, Ulm und 150 km Umkreis. Jede Woche auf den Märkten in Biberach und Laupheim.">
+<title>Foodtruck &amp; Catering Biberach &amp; Ulm – Red Lotus Asian Food</title>
+<meta name="description" content="Asiatische Küche aus dem Foodtruck: Truck mieten und Catering für Firmenfeste, Hochzeiten und Feiern rund um Biberach und Ulm. Jede Woche am Markt.">
 <link rel="canonical" href="https://redlotus-asianfood.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Foodtruck &amp; asiatisches Catering Biberach &amp; Ulm – Red Lotus Asian Food">
-<meta property="og:description" content="Asiatische Küche aus dem Foodtruck: Foodtruck mieten und Catering für Firmenfeste, Hochzeiten und private Feiern in Biberach, Ulm und 150 km Umkreis. Jede Woche auf den Märkten in Biberach und Laupheim.">
+<meta property="og:title" content="Foodtruck &amp; Catering Biberach &amp; Ulm – Red Lotus Asian Food">
+<meta property="og:description" content="Asiatische Küche aus dem Foodtruck: Truck mieten und Catering für Firmenfeste, Hochzeiten und Feiern rund um Biberach und Ulm. Jede Woche am Markt.">
 <meta property="og:url" content="https://redlotus-asianfood.com/">
 <meta property="og:image" content="https://redlotus-asianfood.com/img/og/og-default.jpg">
 <meta property="og:locale" content="de_DE">
@@ -203,7 +203,8 @@ h1,h2,h3{font-family:"Bricolage",sans-serif;font-variation-settings:"opsz" 96;le
 .awning ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px;font-weight:500}
 .awning ul a{text-decoration:none;color:var(--muted);padding:10px 0}
 .awning ul a:hover{color:var(--cream)}
-.awning ul a[aria-current]{color:var(--amber)}
+.awning ul a[aria-current],.awning ul a.nav-key{color:var(--amber)}
+.awning ul a.nav-key:hover{color:var(--cream)}
 .awning .btn{min-height:46px;padding:0 20px;font-size:15px}
 .awning__menu{display:none;width:48px;height:48px;border-radius:999px;border:1px solid rgba(246,236,220,.25);background:transparent;color:var(--cream);cursor:pointer;align-items:center;justify-content:center}
 .lights{position:absolute;z-index:2;left:0;right:0;top:82px;height:70px;pointer-events:none}
@@ -217,6 +218,7 @@ h1,h2,h3{font-family:"Bricolage",sans-serif;font-variation-settings:"opsz" 96;le
 .hero h1{font-weight:700;font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:.98}
 .hero h1 span{display:block;color:var(--amber)}
 .lead{font-size:clamp(1.05rem,1.3vw,1.2rem);color:var(--muted);max-width:52ch;margin:22px 0 0}
+.hero-cta-m{display:none;gap:12px;flex-wrap:wrap;margin-top:22px}
 .board{margin-top:28px;max-width:520px;border-radius:12px;padding:18px 22px 16px;border:6px solid #2e211c;background:repeating-linear-gradient(0deg,#0b0908 0 13px,#141110 13px 14px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
 .board h2{font-family:"Anton",sans-serif;letter-spacing:.06em;font-weight:400;font-size:17px;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
 .board table{border-collapse:collapse;width:100%;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:#f4efe8;font-variant-numeric:tabular-nums}
@@ -313,6 +315,7 @@ h1,h2,h3{font-family:"Bricolage",sans-serif;font-variation-settings:"opsz" 96;le
 .plan-head .place{font-weight:700;font-size:16px}
 .plan-head .time{font-size:14px;color:#6e4146;font-variant-numeric:tabular-nums}
 .today-tag{grid-column:1/-1;justify-self:start;background:#3b1116;color:var(--blush);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.plan-card--sister .today-tag{background:var(--amber);color:var(--paper-ink)}
 .plan-card.is-today{box-shadow:0 18px 30px -18px rgba(59,17,22,.55)}
 .plan-dish{padding:12px 0}
 .plan-dish + .plan-dish{border-top:2px dotted rgba(59,17,22,.3)}
@@ -330,6 +333,8 @@ h1,h2,h3{font-family:"Bricolage",sans-serif;font-variation-settings:"opsz" 96;le
 .plan-card--sister .plan-stand{border-top-color:rgba(246,236,220,.25)}
 .plans-more{margin-top:28px;text-align:center}
 .plans-more a{color:#3b1116;font-weight:700;text-underline-offset:4px}
+/* Tippziele: Textlinks auf mind. 24px Höhe bringen */
+footer li a,.legal a,.slip__foot a,.plan-dish a,.plans-more a,.board a{display:inline-block;padding-block:4px}
 
 /* formats */
 .formats{display:grid;gap:22px}
@@ -400,6 +405,7 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
   .awning ul{display:none}
   .awning .btn{margin-left:auto}
   .awning__menu{display:inline-flex}
+  .hero-cta-m{display:flex}
   .hero__grid,.intro,.trucks,.plans,.story,.kurs,.format,.format:nth-child(even){grid-template-columns:1fr}
   .format:nth-child(even) .format__img{order:0}
   .format__img{height:260px}
@@ -407,6 +413,8 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
   .format,.kurs{height:auto}
   .kurs img{height:280px}
   .truck:nth-child(2){margin-top:0}
+  .truck .polaroid{margin-inline:0}
+  .truck:nth-child(2) .polaroid{width:70%;justify-self:end}
   .hero__media{min-height:0;display:grid;gap:0}
   .hero__photo{position:relative;width:88%;height:380px;margin-left:auto;top:0}
   .slip{position:relative;margin-top:-22px}
@@ -417,6 +425,7 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
 }
 @media (max-width:560px){
   body{font-size:16px}
+  .hero-cta-m .btn{flex:1 1 100%}
   .awning{padding:12px 20px;gap:10px}
   .awning__logo img{height:42px}
   .lights{top:68px;height:54px}
@@ -438,6 +447,7 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
 .mobile-nav.open{display:block}
 .mobile-nav a{display:block;padding:12px 0;text-decoration:none;color:var(--cream);font-weight:500;border-bottom:1px solid var(--line)}
 .mobile-nav a:last-child{border-bottom:0}
+.mobile-nav a.nav-key{color:var(--amber);font-weight:700}
 .board tr.is-today td{color:var(--amber)}
 .board tr.is-today td:nth-child(2)::after{content:"heute";margin-left:8px;font-size:10.5px;letter-spacing:.08em;background:var(--amber);color:var(--paper-ink);padding:2px 7px;border-radius:999px;vertical-align:2px}
 @media (min-width:1101px){.mobile-nav,.mobile-nav.open{display:none}}
@@ -448,7 +458,7 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
 <nav class="awning" aria-label="Hauptnavigation">
   <a class="awning__logo" href="#top"><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food" width="742" height="379"></a>
   <ul>
-    <li><a href="#mieten">Foodtruck mieten</a></li>
+    <li><a class="nav-key" href="#mieten">Foodtruck mieten</a></li>
     <li><a href="catering.html">Catering</a></li>
     <li><a href="foodtruck.html">Wochenmarkt</a></li>
     <li><a href="kochkurse.html">Kochkurse</a></li>
@@ -459,7 +469,7 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
 </nav>
 
 <nav id="mobileNav" class="mobile-nav" aria-label="Menü">
-  <a href="#mieten">Foodtruck mieten</a>
+  <a class="nav-key" href="#mieten">Foodtruck mieten</a>
   <a href="catering-preisrechner.html">Preisrechner</a>
   <a href="catering.html">Catering im Überblick</a>
   <a href="catering-firmenevents.html">Catering für Firmenevents</a>
@@ -487,6 +497,7 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
     <div>
       <h1>Asiatische Küche aus dem Foodtruck&nbsp;– <span>auf Märkten, Events und auf eurem Fest.</span></h1>
       <p class="lead">Pearl und Felix kochen frisch vor Ort, von Hand und elektrisch. Seit 2022 unterwegs, im Umkreis von 150&nbsp;km um Biberach und Ulm.</p>
+      <div class="hero-cta-m"><a class="btn btn--red" href="catering-preisrechner.html">Preis berechnen</a><a class="btn btn--ghost" href="#markt">Diese Woche am Markt</a></div>
       <div class="board" role="region" aria-labelledby="wk">
         <h2 id="wk">Diese Woche am Truck</h2>
         <table><tbody>
@@ -509,10 +520,10 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
         <div class="full"><label for="b-anlass">Anlass</label><select id="b-anlass" name="anlass"><option value="Firmenevent">Firmenfeier</option><option value="Private Feier">Private Feier</option><option value="Hochzeit">Hochzeit</option><option value="Fest / Großveranstaltung">Sommerfest &amp; Großveranstaltung</option></select></div>
         <div class="slip__row">
           <div><label for="b-gaeste">Gäste</label><input id="b-gaeste" name="gaeste" type="number" inputmode="numeric" min="50" step="5" value="100"></div>
-          <div><label for="b-datum">Datum</label><input id="b-datum" name="datum" type="date" value="2027-06-19"></div>
+          <div><label for="b-datum">Datum</label><input id="b-datum" name="datum" type="date"></div>
         </div>
         <button class="btn btn--red" type="submit">Preis berechnen <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-        <div class="slip__foot"><span>Ab 50 Gästen, immer mit Crew</span><a href="#kontakt">WhatsApp</a></div>
+        <div class="slip__foot"><span>Ab 50 Gästen, immer mit Crew</span><a href="https://wa.me/4915155460254" rel="noopener">WhatsApp</a></div>
       </form>
     </div>
   </div>
@@ -751,6 +762,8 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
     navToggle.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
   });
   mobileNav.addEventListener('click', (e) => { if (e.target.closest('a')) { mobileNav.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); } });
+  // Bestellzettel: nur Daten ab heute wählbar
+  { const d = new Date(), iso = new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); document.getElementById('b-datum').min = iso; }
   // Tourplan im Hero: heutigen Markttag hervorheben
   const heute = String(new Date().getDay());
   document.querySelectorAll('.board tr[data-weekday]').forEach((tr) => tr.classList.toggle('is-today', tr.dataset.weekday === heute));

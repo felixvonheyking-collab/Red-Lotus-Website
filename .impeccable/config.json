@@ -92,6 +92,24 @@
         ],
         "createdAt": "2026-11-29T11:03:44.483Z",
         "reason": "Print infosheets intentionally keep the previous light print layout and fonts (documented in DESIGN.md overview, 29.11.2026); website pages use the new Graphit system"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T15:40:29.482Z",
+        "reason": "Claude decided: Laufband greift das Band von Red Lotus Streetfood auf (Nutzerwunsch Mischung beider Seiten), zeigt die Wochenkarte, pausiert bei Hover, aus bei reduced-motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T15:40:29.491Z",
+        "reason": "Claude decided: Laufband ist bewusst randlos; FAQ-Liste hat Innenabstand in summary/p"
       }
     ]
   }
