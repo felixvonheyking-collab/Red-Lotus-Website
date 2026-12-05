@@ -1483,6 +1483,16 @@
     if (e.target.id === 'calcGaeste' || e.target.id === 'calcGaesteRange' || e.target.name === 'calcAnlass') formateFreigeben();
     ansicht();
   });
+  // Vorbelegung aus der Startseite (Bestellzettel): ?anlass=…&gaeste=…&datum=JJJJ-MM-TT – Felix 05.12.2026
+  (() => {
+    const q = new URLSearchParams(location.search);
+    const g = parseInt(q.get('gaeste'), 10);
+    if (g > 0) { $('calcGaeste').value = Math.min(Math.max(g, P.mindestGaeste), P.maxGaeste); $('calcGaesteRange').value = $('calcGaeste').value; }
+    const d = q.get('datum');
+    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) $('calcDatum').value = d;
+    const radio = document.querySelector(`input[name="calcAnlass"][value="${CSS.escape(q.get('anlass') || '')}"]`);
+    if (radio) radio.checked = true;
+  })();
   fillGerichte();
   formateFreigeben();
   ansicht();
