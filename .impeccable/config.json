@@ -119,6 +119,33 @@
         ],
         "createdAt": "2026-12-05T15:50:43.827Z",
         "reason": "Claude decided: Rillen der Kreidetafel (Tourplan, Preistafel) sind bewusste Materialtextur der Nachtmarkt-Welt"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "foodtruck-mieten.html"
+        ],
+        "createdAt": "2026-12-05T16:02:43.831Z",
+        "reason": "Claude decided: gleiche bewusste Nachtmarkt-Elemente wie auf der Startseite (Laufband, Kreidetafel)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "foodtruck-mieten.html"
+        ],
+        "createdAt": "2026-12-05T16:02:43.840Z",
+        "reason": "Claude decided: gleiche bewusste Nachtmarkt-Elemente wie auf der Startseite (Laufband, Kreidetafel)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "foodtruck-mieten.html"
+        ],
+        "createdAt": "2026-12-05T16:02:43.848Z",
+        "reason": "Claude decided: gleiche bewusste Nachtmarkt-Elemente wie auf der Startseite (Laufband, Kreidetafel)"
       }
     ]
   }
