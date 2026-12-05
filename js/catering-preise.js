@@ -14,7 +14,7 @@
    - Abholung & Rückgabe und Mittagstisch ab 10 Personen, ohne Pauschale;
      Truck/Buffet unter 50 auf Anfrage.
    - Zielwerte Felix (29.11.2026): Foodtruck 65 Gäste 25 €/P. + Pauschale, 100 Gäste ca. 2.300 € gesamt
-     (Normalsaison); Hauptsaison (Juni–September, Dezember) +10 %, Nebensaison −10 % auf die Speisen.
+     (Grundpreis); seit 05.12.2026: Oktober–April −10 %, Mai +5 %, Juni–September +10 %, Dezember nach Buchungsdatum.
    - Pauschale steigt ab grossAbGaeste gleitend bis gleitBisGaeste (kein Preissprung).
    - Mittagstisch nach Absprache.
 
@@ -24,7 +24,7 @@
    ===================================================================== */
 window.RL_PREISE = {
   entwurf: false,                // Felix, 29.11.2026: Vorschläge freigegeben („gehe mit allem mit“, „ja mach das“)
-  stand: "November 2026",
+  stand: "Dezember 2026",
 
   mindestGaeste: 10,            // Felix, 29.11.2026 13:00: Abholung und Mittagstisch ab 10 Personen
   schwelleService: 50,          // Felix, 29.11.2026 13:00: Buffet und Foodtruck ab 50 (gilt für alle Service-Formate)
@@ -33,6 +33,7 @@ window.RL_PREISE = {
   preisRundung: 0.5,            // Felix, 29.11.2026: Kopfpreis in 0,50-€-Schritten
   mindestumsatzSpeisen: 1150,   // Felix, 29.11.2026 13:05: 50 Gäste Foodtruck mit Pauschale = 1.500 € (vorher 1.500 € nur Speisen)
   anzahlungProzent: 25,         // Felix, 08.11.2026
+  speisenFaktor: 0.95,          // Felix, 05.12.2026: alle Catering-Speisenpreise 5 % günstiger (Pauschale, Anfahrt, Mindestumsatz, Abholung unverändert)
 
   // Höherer Mindestumsatz an bestimmten Tagen. Es gilt der höchste passende Wert.
   // wochentage: 0 = Sonntag … 3 = Mittwoch, 4 = Donnerstag, 5 = Freitag, 6 = Samstag
@@ -62,11 +63,39 @@ window.RL_PREISE = {
     modus: "ueber"              // VORSCHLAG: berechnet werden nur die km über 10 (kein Sprung bei 11 km)
   },
 
-  // Felix, 29.11.2026 13:23 („mach mal so“): Saison-Zu-/Abschlag auf die Speisen, Pauschale bleibt gleich
+  // Saison-Zu-/Abschlag auf die Speisen, Pauschale bleibt gleich.
+  // Felix, 05.12.2026: Nebensaison Oktober–April −10 %, Mai +5 %, Juni–September +10 %.
+  // Dezember: Frühbucher sollen sich lohnen, kurzfristig wird es teurer – Stufen nach Buchungsdatum
+  // (Felix bestätigt 05.12.2026).
+  // Im Dezember gelten weder der allgemeine Frühbucher- noch der Last-Minute-Rabatt.
   saisons: [
-    { name: "Hauptsaison", monate: [6, 7, 8, 9, 12], prozent: 10, text: "Juni bis September und Dezember" },   // Felix 29.11.2026 13:42: Juni statt Mai
-    { name: "Nebensaison", monate: [1, 2, 3], prozent: -10, text: "Januar bis März" }
+    { name: "Nebensaison", monate: [1, 2, 3, 4, 10, 11], prozent: -10, text: "Oktober bis April" },
+    { name: "Saisonstart", monate: [5], prozent: 5, text: "Mai" },
+    { name: "Hauptsaison", monate: [6, 7, 8, 9], prozent: 10, text: "Juni bis September" },
+    {
+      name: "Weihnachtszeit", monate: [12], text: "Dezember", eigeneBuchungsstufen: true,
+      // Stufen nach Buchungsdatum: bisMonat/bisTag = gebucht bis zu diesem Tag im Jahr des Termins
+      stufen: [
+        { bisMonat: 8, bisTag: 31, prozent: 0, name: "Weihnachts-Frühbucher", text: "bei Buchung bis 31. August" },   // Felix 05.12.2026
+        { bisMonat: 10, bisTag: 31, prozent: 5, name: "Weihnachtszeit", text: "bei Buchung bis 31. Oktober" },        // Felix 05.12.2026: Dezember 5 % günstiger als Juli
+        { prozent: 15, name: "Weihnachtszeit kurzfristig", text: "bei Buchung ab 1. November" }                        // Felix 05.12.2026
+      ]
+    }
   ],
+
+  // Felix, 05.12.2026: Nachfrage beachten, aber vorsichtig – mehr Caterings sind das Ziel.
+  // Stärkster Monat bisher: 6 Caterings (Juli). Zuschlag nur, wenn der Monat laut Eventkalender
+  // fast voll ist; Kunden sehen ihn nicht als eigene Zeile, nur im Gesamtpreis.
+  nachfrage: { monate: [6, 7, 8, 9, 12], abGebuchtImMonat: 5, prozent: 5, name: "Nachfrage-Zuschlag" },
+
+  // Felix, 05.12.2026: Große Feste am Wochenende sollen sich lohnen – ein Wochenendtag
+  // ist mit einem großen Event am besten genutzt. Rabatt auf die Speisen, nie unter den Mindestumsatz.
+  grossevent: {
+    name: "Großevent-Rabatt", wochentage: [5, 6, 0],   // Freitag, Samstag, Sonntag
+    stufen: [ { abGaeste: 200, prozent: 5 }, { abGaeste: 300, prozent: 10 } ],   // Felix 05.12.2026
+    gleitGaeste: 50,                                                               // Rabatt wächst gleitend über 50 Gäste bis zur Stufe (kein Preissprung)
+    hinweisAbGaeste: 130                                                           // ab hier auf den Rabatt hinweisen
+  },
 
   // Rabatte auf die Speisen, automatisch mit Datum (Felix, 29.11.2026 13:34).
   // Gilt nicht an Markttagen (Mi/Do) und Feiertagen (BW), nicht für Mittagstisch und Abholung,
@@ -94,7 +123,16 @@ window.RL_PREISE = {
       // ein zweites gebratenes Gericht braucht den großen Truck. Schöpfgerichte sind als Zusatz günstiger.
       gebratenMaxKlein: 1,
       zusatzSchoepfProPerson: 2,                              // Felix 29.11.2026 bestätigt (gebratenes Zusatzgericht: extras.zusatzGerichtProPerson)
-      kleinName: "Knutschkugel", grossName: "großer Truck"
+      kleinName: "Knutschkugel", grossName: "großer Truck",
+      // Felix, 05.12.2026: Einstiegsangebot 1 Schöpfgericht + vegane Alternative, nur Knutschkugel,
+      // 70–100 Gäste, nur Nebensaison, rund 15 € pro Person. Anker sind Grundpreise (vor dem
+      // Nebensaison-Rabatt): 100 Gäste 16,50 € → 14,85 € in der Nebensaison.
+      einstieg: {
+        name: "Einstiegsangebot",
+        text: "1 Schöpfgericht (z. B. ein Curry) + vegane Alternative",
+        abGaeste: 70, bisGaeste: 100, nurSaison: "Nebensaison",
+        anker: [[70, 18.5], [100, 16.5]]
+      }
     },
     livecooking: {
       name: "Live-Cooking-Station",
@@ -147,7 +185,7 @@ window.RL_PREISE = {
   extras: {
     mehrwegProPerson: 2.5,        // Felix, 29.11.2026 13:39: Mehrweggeschirr zubuchbar (Messer, Gabel, 1 Teller, 1 Schälchen); Einweg inklusive
     maxHauptgerichte: 4,
-    zusatzGerichtProPerson: 4,   // VORSCHLAG – weiteres Hauptgericht bei Service-Formaten
+    zusatzGerichtProPerson: 3,   // Felix, 05.12.2026: +3 € (vorher Vorschlag +4 €) – 200 Gäste großer Truck bleiben günstiger als 100 Knutschkugel
     rindSeafoodProPerson: 3,     // Felix, 08.11.2026: +3 € pro Person je Gericht
     vorspeiseProPerson: 4,       // VORSCHLAG
     dessertProPerson: 4          // VORSCHLAG
@@ -158,6 +196,7 @@ window.RL_PREISE = {
 window.RL_KOPFPREIS = function (format, gaeste) {
   const P = window.RL_PREISE, a = format.anker;
   if (!a) return null;
+  const faktor = format.service ? (P.speisenFaktor || 1) : 1;   // Felix 05.12.2026: Catering-Speisen −5 %
   let roh = a[a.length - 1][1];
   if (gaeste <= a[0][0]) roh = a[0][1];
   else for (let i = 0; i < a.length - 1; i++) {
@@ -165,5 +204,5 @@ window.RL_KOPFPREIS = function (format, gaeste) {
     if (gaeste >= g1 && gaeste <= g2) { roh = p1 + (p2 - p1) * (gaeste - g1) / (g2 - g1); break; }
   }
   const r = P.preisRundung || 0.5;
-  return Math.round(roh / r) * r;
+  return Math.round(roh * faktor / r) * r;
 };
