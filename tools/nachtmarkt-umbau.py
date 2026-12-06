@@ -21,7 +21,7 @@ LICHT = teil(VORLAGE, '<div class="lights"', '</svg>\n</div>')
 FUSS = teil(VORLAGE, '<footer>', '</footer>')
 KOPF_CSS = ('<link rel="preload" href="fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>\n'
             '<link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>\n'
-            '<link rel="stylesheet" href="css/nachtmarkt.css?v=2">\n<link rel="stylesheet" href="css/unterseiten.css?v=1">')
+            '<link rel="stylesheet" href="css/nachtmarkt.css?v=2">\n<link rel="stylesheet" href="css/unterseiten.css?v=2">\n<link rel="stylesheet" href="css/unterseiten-alt.css?v=1">')
 
 def umbauen(pfad):
     p = pathlib.Path(pfad); s = p.read_text(encoding="utf-8")
@@ -53,6 +53,13 @@ def umbauen(pfad):
                s, flags=re.S)
     if "querySelector('header')" in s:
         raise SystemExit(f"{pfad}: altes Kopfzeilen-Skript nicht gefunden – bitte von Hand prüfen")
+    # Seitenkennung für die gekapselten Alt-Bausteine (css/unterseiten-alt.css)
+    s = re.sub(r'<body([^>]*)>', lambda m: m.group(0) if 'data-seite' in m.group(0) else f'<body{m.group(1)} data-seite="{p.stem}">', s, count=1)
+    if p.name == '404.html':
+        # Die Fehlerseite wird unter beliebigen Pfaden ausgeliefert: alle eigenen Verweise absolut
+        s = re.sub(r'(href|src|action)="(?!https?:|/|#|mailto:|tel:|data:)([^"]+)"', r'\1="/\2"', s)
+        s = re.sub(r'(srcset="[^"]*)', lambda m: re.sub(r'(^|, )(?!/)(img/)', r'\1/\2', m.group(1).replace('srcset="', 'srcset="', 1)), s)
+        s = s.replace('srcset="img/', 'srcset="/img/')
     p.write_text(s, encoding="utf-8"); print("umgebaut:", pfad)
 
 if __name__ == "__main__":

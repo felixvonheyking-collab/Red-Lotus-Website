@@ -4,7 +4,7 @@
    ohne Inhalte oder Formular-Logik zu ändern. */
 
 /* Alte Variablen, die noch in Inline-Styles stehen, auf die neue Palette legen */
-:root{--bg:var(--night);--bg-2:var(--glut);--bg-3:var(--glut-2);--gold:var(--amber);--gold-soft:var(--amber);--cream-dim:var(--muted);--red-text:#ff9aa0;--r-card:16px;--r-img:16px}
+:root{--serif:"Bricolage",sans-serif;--sans:"Inter Tight",system-ui,sans-serif;--glass:rgba(246,236,220,.06);--glass-line:var(--line);--red-bright:var(--red);--bg:var(--night);--bg-2:var(--glut);--bg-3:var(--glut-2);--gold:var(--amber);--gold-soft:var(--amber);--cream-dim:var(--muted);--red-text:#ff9aa0;--r-card:16px;--r-img:16px}
 
 main,section{position:relative}
 section{padding:104px 0}
@@ -179,3 +179,9 @@ section:not(.light) .format-card{background:var(--glut)}
 
 /* Textlinks im Fließtext: Tippfläche mind. 24px */
 section p a,.compare th a,.form-note a{display:inline-block;padding-block:3px}
+address{font-style:normal}
+/* Kleine Etiketten (Speisekarte) lesbar halten */
+[data-seite] .tag{font-size:12.5px}
+/* FAQ im Kasten: Fragen mit Innenabstand */
+.faq .faq-item{padding:0 22px}
+.faq .faq-item:last-child{border-bottom:0}
