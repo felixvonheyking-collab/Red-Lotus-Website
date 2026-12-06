@@ -106,7 +106,7 @@
 <link rel="preload" href="fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/nachtmarkt.css?v=2">
-<link rel="stylesheet" href="css/preisrechner.css?v=2">
+<link rel="stylesheet" href="css/preisrechner.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -252,6 +252,7 @@
               <input type="date" id="calcDatum">
             </div>
           </div>
+          <p class="calc-hint calc-hint--tag" id="calcDatumHint" role="status" hidden></p>
           <p class="calc-hint" id="calcKmHint">Biberach ca. 5&nbsp;km, Laupheim ca. 15&nbsp;km, Ulm ca. 45&nbsp;km, Ravensburg ca. 55&nbsp;km. Bis <span id="calcFreiKm"></span>&nbsp;km ist die Anfahrt inklusive.</p>
         </fieldset>
       </form>
@@ -701,6 +702,7 @@
   }
 
   function rechne() {
+    $('calcDatumHint').hidden = true;
     if (zustand.format === 'mittagstisch') {
       zustand.ergebnis = { gaeste: '', km: 0, datum: $('calcDatum').value, gesamt: null, beschreibung: 'Mittagstisch nach Absprache' + (zustand.wahl.length ? ', Wunschgerichte: ' + wahlText() : '') };
       $('calcLabel').textContent = 'Mittagstisch';
@@ -757,6 +759,11 @@
     // Mindestumsatz je nach Tag (Markttage Mi/Do, Sommer-Wochenenden) – höchster Wert gilt
     const tag = datum ? new Date(datum + 'T12:00:00') : null;
     const regel = (P.mindestumsatzTage || []).filter((r) => tag && r.monate.includes(tag.getMonth() + 1) && r.wochentage.includes(tag.getDay())).sort((x, y) => y.betrag - x.betrag)[0];
+    // Hinweis direkt am Datumsfeld: höherer Mindestumsatz an diesem Wochentag (Felix 06.12.2026)
+    if (regel && f.service) {
+      $('calcDatumHint').textContent = regel.text.replace('{betrag}', eur(regel.betrag)) + (regel.name === 'Markttag' ? ' Für kleinere Feste ist ein anderer Wochentag meist günstiger.' : ' Für kleinere Feste ist Montag, Dienstag oder Sonntag meist günstiger.');
+      $('calcDatumHint').hidden = false;
+    }
     // Saison-Zu-/Abschlag auf die Speisen (vor dem Mindestumsatz); Pauschale bleibt gleich
     const saison = f.service ? saisonFuer(tag) : null;
     if (saison && saison.prozent) {

@@ -165,3 +165,4 @@
   #anfrage,#rechner{padding-bottom:80px}
   #anfrage{padding-top:80px}
 }
+.calc-hint--tag{color:var(--amber);border-left:3px solid var(--amber);padding:4px 0 4px 12px;margin-top:4px}
