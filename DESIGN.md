@@ -360,6 +360,8 @@ Nummerierte Schritte mit 2px Bernstein-Oberlinie und Anton-Ziffer 64px; Story-Ze
 
 ## Legacy: Graphit-System (Unterseiten)
 
+> Stand 06.12.2026: Alle Seiten sind auf das Nachtmarkt-System umgestellt (css/nachtmarkt.css, css/unterseiten.css, css/unterseiten-alt.css, css/preisrechner.css). Dieser Abschnitt ist nur noch Referenz; neue Arbeit folgt ausschließlich dem Nachtmarkt-System. Weitere Seiten mit tools/nachtmarkt-umbau.py umstellen.
+
 > **Status: Legacy.** Gilt ausschließlich für Unterseiten, die noch nicht auf „Nachtmarkt mit Spaß" migriert sind (siehe Hinweis oben). Nicht für neue Flächen verwenden; bei einer Migration wird die Seite vollständig auf das Primärsystem umgestellt, nicht gemischt. Die normativen Farbwerte stehen im Frontmatter unter `legacy-*`. Wo der Text unten ältere Werte nennt (Cormorant, Champagner-Gold, Warmschwarz `#0f0e0d`, Lotus Red `#d4392c`), sind das Stände vor dem 29.11.2026 und gelten nur noch sinngemäß – maßgeblich sind die `legacy-*`-Tokens.
 
 ### Stand 29.11.2026 (Abend): „Graphit & Lotusrot"
