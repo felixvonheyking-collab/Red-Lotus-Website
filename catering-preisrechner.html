@@ -548,7 +548,9 @@
     if (f && !f.fingerfood) {
       const anz = zustand.wahlQuelle === 'karte' ? wahlArten().haupt : zustand.wahl.length;
       const n = Math.min(Math.max(inkl(f), anz), maxGer(f));
-      if (n > +gSel.value) { gSel.value = n; fillPremium(); }
+      // Felix, 06.12.2026: beim Abwählen sinkt die Anzahl wieder, aber nie unter die selbst eingestellte Anzahl
+      const ziel = Math.min(Math.max(n, zustand.gerichteManuell || 0), maxGer(f));
+      if (ziel !== +gSel.value) { gSel.value = ziel; fillPremium(); }
     }
     ansicht();
   });
@@ -906,9 +908,9 @@
   $('calcForm').addEventListener('input', (e) => {
     if (e.target.id === 'calcGaesteRange') $('calcGaeste').value = e.target.value;
     if (e.target.id === 'calcGaeste') $('calcGaesteRange').value = e.target.value;
-    if (e.target.id === 'calcGerichte') fillPremium();
+    if (e.target.id === 'calcGerichte') { zustand.gerichteManuell = +gSel.value; fillPremium(); }
     if (e.target.id === 'calcGerichte') { const anz = () => zustand.wahlQuelle === 'karte' ? wahlArten().haupt : zustand.wahl.length; while (zustand.wahl.length && anz() > +gSel.value) zustand.wahl.pop(); }
-    if (e.target.name === 'format') { zustand.format = e.target.value; gSel.value = ''; fillGerichte(); }
+    if (e.target.name === 'format') { zustand.format = e.target.value; gSel.value = ''; zustand.gerichteManuell = 0; fillGerichte(); }
     if (e.target.id === 'calcGaeste' || e.target.id === 'calcGaesteRange' || e.target.name === 'calcAnlass') formateFreigeben();
     ansicht();
   });
