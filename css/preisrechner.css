@@ -1,0 +1,157 @@
+/* Red Lotus – Preisrechner im Nachtmarkt-System (setzt css/nachtmarkt.css voraus).
+   Modus: Bedienen. Ruhig und präzise; die Preistafel ist die einzige Tafel, die Anfrage der einzige Zettel. */
+
+.calc-hero{padding:56px 0 36px}
+.calc-hero .crumb{font-size:14px;color:var(--muted);margin:0 0 18px}
+.calc-hero .crumb a{text-underline-offset:3px;display:inline-block;padding-block:4px}
+.calc-hero h1{font-weight:700;font-size:clamp(2.4rem,4.4vw,4rem);line-height:1}
+.calc-hero h1 span{display:block;color:var(--amber)}
+.calc-hero .lead{max-width:62ch}
+
+#rechner{padding:24px 0 112px}
+.calc{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:56px;align-items:start}
+.calc [hidden]{display:none !important}
+.calc-grid2[hidden]{display:none}
+
+/* Schritte */
+.calc-step{border:0;border-top:1px solid var(--line);padding:32px 0 12px;margin:0;min-width:0}
+.calc-step:first-child{border-top:0;padding-top:0}
+.calc-step legend{font-family:"Bricolage",sans-serif;font-variation-settings:"opsz" 96;font-weight:700;font-size:1.6rem;letter-spacing:-.02em;line-height:1.1;display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding:0}
+.calc-anlass-step legend{font-size:1.35rem}
+.calc-step>legend{float:left;width:100%}
+.calc-step>legend~*{clear:both}
+.calc-n{font-family:"Anton",sans-serif;font-weight:400;font-size:28px;line-height:1;color:var(--amber);min-width:18px}
+
+/* Anlass */
+.calc-anlass{display:flex;flex-wrap:wrap;gap:10px}
+.calc-anlass label{cursor:pointer;position:relative}
+.calc-anlass input{position:absolute;opacity:0;inset:0}
+.calc-anlass span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1.5px solid rgba(246,236,220,.3);border-radius:999px;font-size:16px;font-weight:600;transition:border-color .2s,background .2s}
+.calc-anlass label:hover span{border-color:var(--amber)}
+.calc-anlass input:checked + span{background:var(--amber);border-color:var(--amber);color:var(--paper-ink)}
+.calc-anlass input:focus-visible + span{outline:2px solid var(--amber);outline-offset:3px}
+
+.calc-hochzeit{background:var(--glut);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin:8px 0 28px}
+.calc-hochzeit h2{font-size:1.5rem;font-weight:700;line-height:1.15;margin:0 0 10px}
+.calc-hochzeit p{color:var(--muted);margin:0 0 18px}
+.calc-hochzeit p:last-child{margin-bottom:0}
+
+/* Format-Karten */
+.calc-formats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc-format{position:relative;cursor:pointer}
+.calc-format input{position:absolute;opacity:0}
+.calc-format-body{display:block;height:100%;background:var(--glut);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .2s,background .2s}
+.calc-format:hover .calc-format-body{border-color:rgba(255,198,109,.5)}
+.calc-format-body b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:-.01em;margin-bottom:4px}
+.calc-format-body span{display:block;font-size:15px;color:var(--muted);line-height:1.45}
+.calc-format-body em{display:block;font-style:normal;font-size:13.5px;font-weight:700;color:var(--amber);margin-top:10px}
+.calc-format input:checked + .calc-format-body{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);background:var(--glut-2)}
+.calc-format input:focus-visible + .calc-format-body{outline:2px solid var(--amber);outline-offset:3px}
+.calc-format.is-off{opacity:.45;cursor:not-allowed}
+.calc-format.is-off em::after{content:' – bei dieser Gästezahl nicht verfügbar'}
+
+/* Felder */
+.calc-row{display:flex;gap:16px;align-items:center}
+.calc-row input[type=range]{flex:1;accent-color:var(--amber);height:28px;min-width:0}
+.calc-row input[type=number],.calc .field input,.calc .field select,.calc .field textarea{width:100%;height:48px;background:var(--glut);border:1.5px solid rgba(246,236,220,.22);border-radius:10px;color:var(--cream);padding:0 14px;font:inherit;font-size:16px;color-scheme:dark}
+.calc-row input[type=number]{width:104px;flex:none;font-variant-numeric:tabular-nums}
+.calc .field textarea{height:auto;min-height:96px;padding:12px 14px;resize:vertical}
+.calc .field select option{color:var(--paper-ink);background:#fff}
+.calc-row input:focus,.calc .field input:focus,.calc .field select:focus,.calc .field textarea:focus{border-color:var(--amber)}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.calc-hint{font-size:15px;color:var(--muted);margin:10px 0 16px;max-width:68ch}
+.calc-hint a{color:var(--amber);text-underline-offset:3px;display:inline-block;padding-block:3px}
+.calc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.calc-checks{display:grid;gap:10px;margin-bottom:18px}
+.calc-check{display:flex;gap:12px;align-items:flex-start;background:var(--glut);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;transition:border-color .2s}
+.calc-check:hover{border-color:rgba(255,198,109,.5)}
+.calc-check:has(input:checked){border-color:var(--amber)}
+.calc-check input{accent-color:var(--amber);margin-top:4px;width:18px;height:18px;flex:none}
+.calc-check small{color:var(--muted);margin-left:6px}
+
+/* Gerichte-Auswahl */
+.calc-wahl{margin:2px 0 24px}
+.calc-wahl-gruppe{margin-top:18px}
+.calc-wahl-gruppe>b{display:block;font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:var(--amber);margin-bottom:8px}
+.calc-gericht{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.calc-gericht>span{flex:1 1 190px;font-size:16px}
+.calc-gericht>span small{display:block;font-size:13.5px;color:var(--muted)}
+.calc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.calc-chip{font:inherit;font-size:15px;font-weight:600;line-height:1.3;min-height:40px;padding:6px 15px;border-radius:999px;border:1.5px solid rgba(246,236,220,.3);background:transparent;color:var(--cream);cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.calc-chip:hover{border-color:var(--amber)}
+.calc-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--paper-ink)}
+.calc-chip:disabled{opacity:.4;cursor:not-allowed}
+.calc-chip small{font-weight:400;font-size:13.5px;margin-left:4px;opacity:.85}
+.calc-wahl .field{margin-top:16px;max-width:440px}
+
+/* Preistafel (Holzrahmen, Kreidegrund) */
+.calc-summary{position:sticky;top:96px;border:6px solid #2e211c;border-radius:16px;background:repeating-linear-gradient(0deg,#0b0908 0 13px,#141110 13px 14px);padding:26px 26px 22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.calc-label{display:block;font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:17px;color:var(--amber)}
+.calc-total{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(3rem,5vw,4.2rem);line-height:1;color:#f4efe8;margin:12px 0 6px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.calc-pp{color:var(--muted);font-size:15px;margin-bottom:16px}
+.calc-table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.calc-table td{padding:8px 0;border-top:1px dashed rgba(246,236,220,.2);color:var(--muted);vertical-align:top}
+.calc-table td:last-child{text-align:right;white-space:nowrap;color:#f4efe8;padding-left:12px}
+.calc-incl{font-size:14.5px;color:var(--muted);border-top:1px dashed rgba(246,236,220,.2);padding-top:12px;margin-top:4px}
+.calc-incl:empty{display:none}
+.calc-incl b{display:block;font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--amber);margin:8px 0 6px}
+.calc-incl ul{list-style:none;margin:0;padding:0}
+.calc-incl li{padding-left:22px;position:relative;margin-bottom:4px}
+.calc-incl li::before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:5px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg)}
+.calc-incl .calc-incl-no li::before{width:9px;height:0;border-left:0;border-bottom:2px solid var(--muted);transform:none;top:.72em}
+.calc-note{font-size:14.5px;color:var(--amber);margin:12px 0 0}
+.calc-note:empty{display:none}
+.calc-cta{width:100%;margin-top:20px}
+.calc-fine{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+.calc-draft{background:#fff4d6;color:#5c4300;border:1px solid #e9c46a;border-radius:10px;padding:12px 16px;font-size:15px;margin-bottom:28px}
+
+/* Alte Button-Klassen aus der Rechner-Logik auf das Nachtmarkt-System abbilden */
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-hi)}
+
+/* Anfrage als Bestellzettel */
+#anfrage{background:var(--glut);padding:112px 0}
+#anfrage .section-head{max-width:760px;margin:0 auto}
+#anfrage h2{font-size:clamp(2rem,3.6vw,3.2rem);font-weight:700;line-height:1.02}
+#anfrage .section-head p{color:var(--muted);margin:16px 0 0;max-width:60ch}
+.form-wrap{position:relative;max-width:760px;margin:40px auto 0;background:var(--paper);color:var(--paper-ink);border-radius:4px 4px 14px 14px;padding:40px 40px 30px;box-shadow:0 24px 40px -18px rgba(0,0,0,.8);
+  -webkit-mask:radial-gradient(circle 6px at 9px 0,transparent 98%,#000) -9px 0/18px 100% repeat-x;mask:radial-gradient(circle 6px at 9px 0,transparent 98%,#000) -9px 0/18px 100% repeat-x}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.field.full{grid-column:1/-1}
+.form-wrap .field label{color:var(--paper-mute)}
+.form-wrap .field input,.form-wrap .field select,.form-wrap .field textarea{width:100%;height:48px;border:1.5px solid #d8ccba;border-bottom-color:#b9a88f;border-radius:8px;background:#fffaf1;color:var(--paper-ink);font:inherit;font-size:16px;padding:0 12px;accent-color:var(--red);caret-color:var(--red)}
+.form-wrap .field textarea{height:auto;min-height:110px;padding:12px;resize:vertical}
+.form-wrap .field input:focus,.form-wrap .field select:focus,.form-wrap .field textarea:focus{border-color:var(--paper-ink)}
+.form-wrap :focus-visible{outline-color:var(--red)}
+.calc-recap{background:#efe4d2;border-radius:10px;padding:14px 18px;font-size:15px;color:var(--paper-mute);margin:4px 0 22px}
+.calc-recap:empty{display:none}
+.calc-recap b{color:var(--paper-ink);font-weight:700}
+.form-wrap .btn{width:100%;border-radius:10px}
+.form-note{font-size:14px;color:var(--paper-mute);margin:14px 0 0}
+.form-note:first-of-type{padding-top:12px;margin-top:18px;border-top:1.5px dashed #d2c4b0}
+.form-note a,.form-success a{color:var(--paper-ink);font-weight:600;text-underline-offset:3px;display:inline-block;padding-block:2px}
+.form-success{display:none;background:#efe4d2;border-radius:10px;padding:16px 18px;margin-top:18px;font-size:15px;color:var(--paper-ink)}
+.form-success.show{display:block}
+
+/* Preisleiste am Handy: zeigt den Richtpreis, solange die Tafel nicht im Bild ist */
+.calc-bar{display:none}
+@media (max-width:1000px){
+  .calc{grid-template-columns:minmax(0,1fr);gap:40px}
+  .calc-summary{position:static;scroll-margin-top:80px}
+  .calc-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:14px;background:#0b0908;border:1.5px solid #2e211c;color:#f4efe8;transition:transform .25s,opacity .25s}
+  .calc-bar[data-hidden="true"]{transform:translateY(130%);opacity:0;pointer-events:none}
+  .calc-bar__txt{min-width:0}
+  .calc-bar__txt small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .calc-bar__txt b{font-family:"Anton",sans-serif;font-weight:400;font-size:24px;line-height:1.1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .calc-bar .btn{min-height:44px;padding:0 16px;font-size:15px;border-radius:10px;flex:none}
+  body{padding-bottom:84px}
+}
+@media (max-width:1000px) and (prefers-reduced-motion:reduce){.calc-bar{transition:none}}
+@media (max-width:640px){
+  .calc-formats,.calc-grid2,.form-grid{grid-template-columns:1fr}
+  .form-wrap{padding:32px 20px 24px}
+  .calc-summary{padding:22px 18px 18px}
+  #anfrage,#rechner{padding-bottom:80px}
+  #anfrage{padding-top:80px}
+}

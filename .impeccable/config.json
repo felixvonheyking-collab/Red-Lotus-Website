@@ -146,6 +146,24 @@
         ],
         "createdAt": "2026-12-05T16:02:43.848Z",
         "reason": "Claude decided: gleiche bewusste Nachtmarkt-Elemente wie auf der Startseite (Laufband, Kreidetafel)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "catering-preisrechner.html"
+        ],
+        "createdAt": "2026-12-06T12:02:55.279Z",
+        "reason": "Claude decided: Schritt-Trennlinie mit 32px Abstand, Legende sitzt bewusst an der Linie"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "catering-preisrechner.html"
+        ],
+        "createdAt": "2026-12-06T12:02:55.288Z",
+        "reason": "Claude decided: Laufband-Regel stammt aus dem gemeinsamen nachtmarkt.css, auf dieser Seite gibt es kein Laufband"
       }
     ]
   }
