@@ -189,10 +189,10 @@
         <span class="calc-label" id="calcLabel">Euer Richtpreis pro Person</span>
         <div class="calc-total" id="calcPP">–</div>
         <div class="calc-pp" id="calcTotal"></div>
+        <a href="#anfrage" class="btn btn-primary calc-cta" id="calcCta">Mit diesem Richtpreis anfragen</a>
         <div class="calc-incl" id="calcIncl"></div>
         <table class="calc-table" id="calcTable" hidden></table>
         <p class="calc-note" id="calcNote"></p>
-        <a href="#anfrage" class="btn btn-primary calc-cta" id="calcCta">Mit diesem Richtpreis anfragen</a>
         <p class="calc-fine" id="calcFine">Unverbindlicher Richtpreis inkl. MwSt., ohne Getränke. Verbindlich ist unser schriftliches Angebot. Bei Buchung <span id="calcAnzahlung"></span>&nbsp;% Anzahlung.</p>
       </aside>
     </div>
@@ -200,7 +200,7 @@
 </section>
 
 
-<div class="calc-bar" id="calcBar" data-hidden="true">
+<div class="calc-bar" id="calcBar" data-hidden="true" inert>
   <div class="calc-bar__txt"><small id="calcBarLabel">Euer Richtpreis</small><b id="calcBarPreis">–</b></div>
   <a class="btn btn--amber" href="#calcSummary">Details</a>
 </div>
@@ -1008,7 +1008,9 @@
     new MutationObserver(sync).observe(quelleL, { childList: true, characterData: true, subtree: true });
     if (!('IntersectionObserver' in window)) return;
     const sichtbar = new Map();
-    const pruefen = () => { const rechner = sichtbar.get('rechner'), versteckt = !rechner || sichtbar.get('calcSummary') || sichtbar.get('anfrage'); bar.dataset.hidden = versteckt ? 'true' : 'false'; };
+    const tafel = document.getElementById('calcSummary');
+    const pruefen = () => { const versteckt = !sichtbar.get('rechner') || sichtbar.get('calcSummary') || sichtbar.get('anfrage') || tafel.hidden; bar.dataset.hidden = versteckt ? 'true' : 'false'; bar.inert = versteckt; };
+    new MutationObserver(pruefen).observe(tafel, { attributes: true, attributeFilter: ['hidden'] });
     const io = new IntersectionObserver((es) => { es.forEach((e) => sichtbar.set(e.target.id, e.isIntersecting)); pruefen(); });
     ['rechner','calcSummary','anfrage'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
   })();

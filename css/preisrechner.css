@@ -47,7 +47,9 @@
 .calc-format-body em{display:block;font-style:normal;font-size:13.5px;font-weight:700;color:var(--amber);margin-top:10px}
 .calc-format input:checked + .calc-format-body{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);background:var(--glut-2)}
 .calc-format input:focus-visible + .calc-format-body{outline:2px solid var(--amber);outline-offset:3px}
-.calc-format.is-off{opacity:.45;cursor:not-allowed}
+.calc-format.is-off{cursor:not-allowed}
+.calc-format.is-off .calc-format-body>b,.calc-format.is-off .calc-format-body>span{opacity:.45}
+.calc-gross .calc-n{display:none}
 .calc-format.is-off em::after{content:' – bei dieser Gästezahl nicht verfügbar'}
 
 /* Felder */
@@ -73,7 +75,7 @@
 /* Gerichte-Auswahl */
 .calc-wahl{margin:2px 0 24px}
 .calc-wahl-gruppe{margin-top:18px}
-.calc-wahl-gruppe>b{display:block;font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:var(--amber);margin-bottom:8px}
+.calc-wahl-gruppe>b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--cream);margin-bottom:8px}
 .calc-gericht{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line)}
 .calc-gericht>span{flex:1 1 190px;font-size:16px}
 .calc-gericht>span small{display:block;font-size:13.5px;color:var(--muted)}
@@ -102,7 +104,7 @@
 .calc-incl .calc-incl-no li::before{width:9px;height:0;border-left:0;border-bottom:2px solid var(--muted);transform:none;top:.72em}
 .calc-note{font-size:14.5px;color:var(--amber);margin:12px 0 0}
 .calc-note:empty{display:none}
-.calc-cta{width:100%;margin-top:20px}
+.calc-cta{width:100%;margin:4px 0 18px}
 .calc-fine{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.5}
 .calc-draft{background:#fff4d6;color:#5c4300;border:1px solid #e9c46a;border-radius:10px;padding:12px 16px;font-size:15px;margin-bottom:28px}
 
@@ -140,12 +142,13 @@
   .calc{grid-template-columns:minmax(0,1fr);gap:40px}
   .calc-summary{position:static;scroll-margin-top:80px}
   .calc-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:14px;background:#0b0908;border:1.5px solid #2e211c;color:#f4efe8;transition:transform .25s,opacity .25s}
-  .calc-bar[data-hidden="true"]{transform:translateY(130%);opacity:0;pointer-events:none}
+  .calc-bar[data-hidden="true"]{transform:translateY(130%);opacity:0;pointer-events:none;visibility:hidden;transition:transform .25s,opacity .25s,visibility 0s .25s}
   .calc-bar__txt{min-width:0}
   .calc-bar__txt small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .calc-bar__txt b{font-family:"Anton",sans-serif;font-weight:400;font-size:24px;line-height:1.1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
   .calc-bar .btn{min-height:44px;padding:0 16px;font-size:15px;border-radius:10px;flex:none}
   body{padding-bottom:84px}
+  html{scroll-padding-bottom:100px}
 }
 @media (max-width:1000px) and (prefers-reduced-motion:reduce){.calc-bar{transition:none}}
 @media (max-width:640px){
