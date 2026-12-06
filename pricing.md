@@ -3,7 +3,7 @@
 Asiatisches Catering, Foodtruck und Kochkurse in Biberach, Ulm und Umgebung.
 Diese Datei fasst zusammen, wie bei Red Lotus Preise entstehen.
 
-Stand: 2026-12-05. Alle Preise in Euro, inklusive Mehrwertsteuer.
+Stand: 2026-12-06. Alle Preise in Euro, inklusive Mehrwertsteuer.
 
 ## Wochenmarkt und Foodtruck
 
@@ -21,6 +21,19 @@ Saisons beim Catering: Oktober bis April günstiger, Mai und Juni bis September 
 im Dezember lohnt sich frühes Buchen. Große Feste ab 200 Gästen am Wochenende werden günstiger.
 Einstiegsangebot in der Nebensaison: ein Schöpfgericht plus vegane Alternative mit unserem kleinen
 Anhänger für 70 bis 100 Gäste.
+
+Preisbeispiele für Foodtruck-Catering (Richtpreise inkl. MwSt., ohne Getränke, Stand 6.12.2026),
+jeweils inklusive Crew, 3 Stunden Ausgabe, Auf- und Abbau, Einweggeschirr und Anfahrt bis 10 km:
+- 80 Gäste, ein Curry und eine vegane Alternative, kleiner Anhänger (Knutschkugel), Dienstag im März:
+  ca. 1.574 € (rund 19,70 € pro Person). Einstiegsangebot, gilt Oktober bis April für 70 bis 100 Gäste.
+- 100 Gäste, zwei Gerichte und eine Veggie-Option, Dienstag im Juli: ca. 2.398 € (24 € pro Person).
+- 200 Gäste, zwei Gerichte und eine Veggie-Option, großer Truck, Samstag im Juli: ca. 3.790 €
+  (18,90 € pro Person, inklusive 5 % Großevent-Rabatt am Wochenende).
+Mittwochs und donnerstags (Markttage) gilt ein Mindestumsatz von 2.500 € für Speisen;
+freitags und samstags von Mai bis September 2.000 €. Unter 50 Gästen kommen wir nicht mit dem Truck,
+dafür gibt es Abholung ab 10 Personen.
+
+Foodtruck mieten (immer mit Crew): https://redlotus-asianfood.com/foodtruck-mieten.html
 
 Formate: Foodtruck-Catering mit unseren Anhängern (3 Stunden Ausgabe), Live-Cooking-Station,
 Buffet, Fingerfood. Sitzendes Menü auf Anfrage. Getränke sind nicht enthalten.
