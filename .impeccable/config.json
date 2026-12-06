@@ -164,6 +164,24 @@
         ],
         "createdAt": "2026-12-06T12:02:55.288Z",
         "reason": "Claude decided: Laufband-Regel stammt aus dem gemeinsamen nachtmarkt.css, auf dieser Seite gibt es kein Laufband"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "red-lotus-streetfood.html"
+        ],
+        "createdAt": "2026-12-06T13:03:52.732Z",
+        "reason": "Claude decided: gleiche bewusste Nachtmarkt-Elemente wie auf Startseite und foodtruck-mieten (Laufband, FAQ-Liste)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "red-lotus-streetfood.html"
+        ],
+        "createdAt": "2026-12-06T13:03:52.741Z",
+        "reason": "Claude decided: gleiche bewusste Nachtmarkt-Elemente wie auf Startseite und foodtruck-mieten (Laufband, FAQ-Liste)"
       }
     ]
   }

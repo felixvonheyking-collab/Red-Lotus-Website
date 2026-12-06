@@ -33,6 +33,9 @@ jobs:
       - name: Speiseplan holen und eintragen
         run: python3 tools/speiseplan-statisch.py
 
+      - name: Streetfood-Wochenkarte holen und eintragen
+        run: python3 tools/streetfood-karte-statisch.py
+
       - name: Bei Änderung committen
         run: |
           if [ -z "$(git status --porcelain)" ]; then
@@ -41,6 +44,6 @@ jobs:
           fi
           git config user.name  "Speiseplan-Bot"
           git config user.email "actions@github.com"
-          git add index.html aktuelles.html catering-firmenevents.html
+          git add index.html aktuelles.html catering-firmenevents.html red-lotus-streetfood.html
           git commit -m "Speiseplan und Referenzen aktualisiert ($(date -u +%d.%m.%Y))"
           git push
