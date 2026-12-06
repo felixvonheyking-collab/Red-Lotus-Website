@@ -1,0 +1,30 @@
+name: Geänderte Seiten an IndexNow melden
+
+# Nach jedem Push auf main (also jedem Hostinger-Deployment) bekommt Bing die
+# Liste der geänderten HTML-Seiten. Bing teilt sie mit Yandex, Seznam und
+# Naver. ChatGPT und Copilot suchen über den Bing-Index.
+# Commits des Speiseplan-Bots lösen diesen Workflow nicht aus; die meldet
+# speiseplan.yml selbst.
+
+on:
+  push:
+    branches: [main]
+    paths: ["*.html"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Auf das Hostinger-Deployment warten
+        run: sleep 150
+
+      - name: Melden
+        run: python3 tools/indexnow.py --git "${{ github.event.before }}" "${{ github.sha }}"

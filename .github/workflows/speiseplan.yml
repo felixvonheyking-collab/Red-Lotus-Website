@@ -37,13 +37,24 @@ jobs:
         run: python3 tools/streetfood-karte-statisch.py
 
       - name: Bei Änderung committen
+        id: commit
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "Keine Änderung — nichts zu committen."
             exit 0
           fi
+          echo "geaendert=$(git status --porcelain | awk '{print $2}' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           git config user.name  "Speiseplan-Bot"
           git config user.email "actions@github.com"
           git add index.html aktuelles.html catering-firmenevents.html red-lotus-streetfood.html
           git commit -m "Speiseplan und Referenzen aktualisiert ($(date -u +%d.%m.%Y))"
           git push
+
+      # Bot-Commits lösen keine anderen Workflows aus, deshalb meldet dieser
+      # Lauf die geänderten Seiten selbst an IndexNow (Bing). Die Pause gibt
+      # Hostinger Zeit für das Deployment, damit Bing schon den neuen Stand sieht.
+      - name: Geänderte Seiten an IndexNow melden
+        if: steps.commit.outputs.geaendert != ''
+        run: |
+          sleep 150
+          python3 tools/indexnow.py ${{ steps.commit.outputs.geaendert }}
