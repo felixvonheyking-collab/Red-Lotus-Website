@@ -209,7 +209,7 @@
           <legend><span class="calc-n">3</span> Gerichte</legend>
           <div class="calc-wahl" id="calcWahl" aria-live="polite"></div>
           <div class="calc-katalog" id="calcKatalog" hidden>
-            <div class="fk fk--rechner" id="calcKarussell" data-fk data-img-base="img/gerichte/freigestellt/" data-start="curry" data-only="Grünes Thai Curry|Gelbes Thai Curry|Panang Thai Curry|Massaman Thai Curry|Nepalesisches Pilzcurry|Java Curry|Pad Thai|Yakisoba|Kimchi Udonnudeln|Ma Yi Shang Shu|Orange Chicken|Hoisin Chicken|Chicken Manchurian|Pork Adobo|Creamy Cajun Chicken|Korean Loaded Fries|Pineapple Fried Rice|Veggie Bowl Hanoi|Vietnamesische Sommerrollen|Mango Sticky Rice"></div>
+            <div class="fk fk--rechner" id="calcKarussell" data-fk data-img-base="img/gerichte/freigestellt/" data-start="curry" data-only="Grünes Thai Curry|Gelbes Thai Curry|Panang Thai Curry|Massaman Thai Curry|Nepalesisches Pilzcurry|Java Curry|Pad Thai|Yakisoba|Kimchi Udonnudeln|Ma Yi Shang Shu|Orange Chicken|Hoisin Chicken|Chicken Manchurian|Pork Adobo|Creamy Cajun Chicken|Korean Loaded Fries|Pineapple Fried Rice|Veggie Bowl Hanoi|Thailändischer Glasnudelsalat|Soba Nudelsalat|Ramennudelsalat mit Sesamdressing|Bun Bun Salat|Indonesische Glasnudelsuppe|Vietnamesische Sommerrollen|Mango Sticky Rice"></div>
             <div class="calc-auswahl" id="calcAuswahl" aria-live="polite"></div>
             <button type="button" class="calc-katalog-btn" id="calcKatalogBtn" aria-expanded="false" aria-controls="calcWahl">Alle Gerichte als Liste anzeigen</button>
           </div>
@@ -375,7 +375,7 @@
   <div class="legal"><span>© 2026 Red Lotus Asian Food</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
 </footer>
 
-<script src="js/catering-gerichte.js"></script>
+<script src="js/catering-gerichte.js?v=2"></script>
 <script src="js/catering-preise.js"></script>
 <script>
   document.documentElement.classList.add('js');
@@ -1151,6 +1151,8 @@
   if (!wahl || !box || !fk) return;
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const EXTRA = { 'Vietnamesische Sommerrollen': ['calcVorspeise', 'Als Vorspeise für alle Gäste'], 'Mango Sticky Rice': ['calcDessert', 'Als Dessert für alle Gäste'] };
+  // Salate und Suppe: als Hauptgericht oder als Vorspeise für alle Gäste (Felix, 19.12.2026)
+  const AUCH_VORSPEISE = ['Thailändischer Glasnudelsalat', 'Soba Nudelsalat', 'Ramennudelsalat mit Sesamdressing', 'Bun Bun Salat', 'Indonesische Glasnudelsuppe'];
   let aktuell = null, slot = null;
   // Standard: Karussell zum Auswählen, die lange Liste ist eingeklappt (Felix, 19.12.2026)
   wahl.classList.add('calc-wahl--kompakt');
@@ -1185,10 +1187,13 @@
     }
     const chips = chipsFuer(aktuell);
     if (!chips.length) { slot.innerHTML = ''; return; }
-    slot.innerHTML = '<p class="fk-pick-hint">Fürs Catering wählen:</p><div class="fk-picks">' + chips.map((c) => {
+    const auchVor = AUCH_VORSPEISE.includes(aktuell);
+    slot.innerHTML = `<p class="fk-pick-hint">${auchVor ? 'Als Hauptgericht wählen:' : 'Fürs Catering wählen:'}</p><div class="fk-picks">` + chips.map((c) => {
       const v = (c.dataset.gericht.split('|')[1] || 'auswählen'), an = c.getAttribute('aria-pressed') === 'true', tag = c.querySelector('small');
       return `<button type="button" class="fk-pick" data-key="${esc(c.dataset.gericht)}" aria-pressed="${an}"${c.disabled ? ' disabled' : ''}>${an ? '✓ ' : ''}${esc(v)}${tag ? ` <small>${esc(tag.textContent)}</small>` : ''}</button>`;
     }).join('') + '</div>';
+    const vcb = $('calcVorspeise'), extras = $('calcExtras');
+    if (auchVor && vcb && extras && !extras.hidden) slot.innerHTML += `<p class="fk-pick-hint">Oder als Vorspeise:</p><div class="fk-picks"><button type="button" class="fk-pick" data-extra="calcVorspeise" aria-pressed="${vcb.checked}">${vcb.checked ? '✓ ' : ''}Als Vorspeise für alle Gäste</button></div>`;
   }
   fk.addEventListener('fk:dish', (e) => { aktuell = e.detail.name; slot = e.detail.actions; aktionen(); });
   fk.addEventListener('click', (e) => {

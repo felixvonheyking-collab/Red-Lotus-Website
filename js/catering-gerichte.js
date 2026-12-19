@@ -309,5 +309,91 @@ window.RL_GERICHTE = [
   "veggieImTopf": false,
   "immerGross": true,
   "ganzVeggie": "vegan"
+ },
+ {
+  "name": "Thailändischer Glasnudelsalat",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Crispy Tofu",
+    "veggie": "vegan"
+   }
+  ],
+  "kategorie": "Suppen & Salate",
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
+ },
+ {
+  "name": "Soba Nudelsalat",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Crispy Tofu",
+    "veggie": "vegan"
+   }
+  ],
+  "kategorie": "Suppen & Salate",
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
+ },
+ {
+  "name": "Ramennudelsalat mit Sesamdressing",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "Crispy Tofu",
+    "veggie": "vegetarisch"
+   }
+  ],
+  "kategorie": "Suppen & Salate",
+  "art": "schoepf",
+  "veggie": "vegetarisch",
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
+ },
+ {
+  "name": "Bun Bun Salat",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "veganes Hack",
+    "veggie": "vegan"
+   }
+  ],
+  "kategorie": "Suppen & Salate",
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
+ },
+ {
+  "name": "Indonesische Glasnudelsuppe",
+  "varianten": [],
+  "kategorie": "Suppen & Salate",
+  "art": "schoepf",
+  "veggie": "",
+  "veggieImTopf": false,
+  "immerGross": false,
+  "ganzVeggie": ""
  }
 ];
