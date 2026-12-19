@@ -129,7 +129,7 @@ window.RL_PREISE = {
       // Nebensaison-Rabatt): 100 Gäste 16,50 € → 14,85 € in der Nebensaison.
       einstieg: {
         name: "Einstiegsangebot",
-        text: "1 Schöpfgericht (z. B. ein Curry) + vegane Alternative",
+        text: "1–2 Schöpfgerichte (z. B. Currys) + vegane Alternative", maxGerichte: 2,   // Felix, 19.12.2026: auch 2 Schöpfgerichte zum Einstiegspreis
         abGaeste: 70, bisGaeste: 100, nurSaison: "Nebensaison",
         anker: [[70, 18.5], [100, 16.5]]
       }
