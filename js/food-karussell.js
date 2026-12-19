@@ -106,7 +106,9 @@
     function spawn(d, phase){
       const list = auswahl(d), n = list.length, off = Math.random()*Math.PI*2;
       return list.map((k,i)=>{
-        const far = Math.random() < 0.35;
+        // Größen gemischt: wenige große Stücke, viele mittlere, ein paar kleine Krümel (Felix 19.12.2026: heterogener)
+        const r = Math.random(), tier = r < 0.22 ? "gross" : r < 0.62 ? "mittel" : "klein";
+        const far = tier === "klein" ? Math.random() < 0.6 : tier === "mittel" ? Math.random() < 0.25 : false;
         const el = document.createElement("img");
         el.className = "fk-ing" + (far ? " is-far" : ""); el.alt = ""; el.decoding = "async"; el.draggable = false;
         el.src = ingBase + (ING_FILES.includes(k) ? k : "koriander") + ".webp";
@@ -114,8 +116,10 @@
         const p = {
           el, far, ar: 1,
           a: off + (i + rnd(0.15, 0.85)) / n * Math.PI*2,           // je Sektor ein zufälliger Platz → nie Klumpen, nie Raster
-          ring: far ? rnd(0.86, 1.0) : rnd(0.78, 0.95),
-          size: far ? rnd(0.08, 0.11) : rnd(0.12, 0.19),
+          ring: far ? rnd(0.84, 1.02) : tier === "gross" ? rnd(0.86, 0.98) : rnd(0.76, 0.98),
+          size: tier === "gross" ? rnd(0.18, 0.24) : tier === "mittel" ? rnd(0.11, 0.15) : rnd(0.055, 0.08),
+          flip: Math.random() < 0.5 ? -1 : 1,
+          fx: `brightness(${rnd(far ? 0.72 : 0.9, far ? 0.85 : 1.08).toFixed(2)}) saturate(${rnd(0.88, 1.15).toFixed(2)})${far ? ` blur(${rnd(0.8, 2).toFixed(1)}px)` : ""} drop-shadow(0 ${far ? 5 : 10}px ${far ? 7 : 12}px rgba(0,0,0,.5))`,
           drift: rnd(0.02, 0.07) * (Math.random() < 0.5 ? -1 : 1),  // eigenes Tempo und eigene Richtung
           spin: rnd(4, 18) * (Math.random() < 0.5 ? -1 : 1), rot: rnd(0, 360),
           fb: rnd(0.6, 1.3), fr: rnd(0.25, 0.6), ph: rnd(0, 6.28), ph2: rnd(0, 6.28), tt: 0,
@@ -151,7 +155,7 @@
         const y = cy + Math.sin(ang)*rr*0.9 + Math.sin(p.tt*p.fb*1.3 + p.ph)*R*0.018;
         const s = R*p.size*2*(0.45 + 0.55*e), w = s*Math.sqrt(p.ar), h = s/Math.sqrt(p.ar);
         const tilt = Math.sin(p.tt*0.7 + p.ph)*6;
-        p.el.style.cssText = `width:${w}px;height:${h}px;transform:translate(${x-w/2}px,${y-h/2}px) rotate(${p.rot + tilt}deg);opacity:${p.far ? e*0.7 : e}`;
+        p.el.style.cssText = `width:${w}px;height:${h}px;transform:translate(${x-w/2}px,${y-h/2}px) rotate(${p.rot + tilt}deg) scaleX(${p.flip});filter:${p.fx};opacity:${p.far ? e*0.75 : e}`;
         return true;
       });
       if(!reduce && visible) requestAnimationFrame(frame); else running = false;
