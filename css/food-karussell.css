@@ -1,7 +1,7 @@
 /* Red Lotus – Food-Karussell. Nachtmarkt-Farben, eigenständig nutzbar. */
 .fk{--fk-ink:#f6ecdc;--fk-mute:#cdbfae;--fk-amber:#ffc66d;--fk-red:#c84148;--fk-line:rgba(246,236,220,.14);
   position:relative;max-width:760px;margin:0 auto;color:var(--fk-ink);font-family:"Inter Tight",system-ui,sans-serif;text-align:center}
-.fk-tabs{display:inline-flex;gap:6px;padding:6px;border:1px solid var(--fk-line);border-radius:999px;background:rgba(0,0,0,.25);margin-bottom:18px}
+.fk-tabs{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;border:1px solid var(--fk-line);border-radius:28px;background:rgba(0,0,0,.25);margin-bottom:18px}
 .fk-tab{appearance:none;border:0;background:transparent;color:var(--fk-mute);font:600 15px/1 "Inter Tight",system-ui,sans-serif;padding:12px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
 .fk-tab[aria-selected="true"]{background:var(--fk-amber);color:#1d1512}
 .fk-tab:focus-visible,.fk-nav:focus-visible,.fk-dot:focus-visible,.fk-stage:focus-visible{outline:2px solid var(--fk-amber);outline-offset:3px}
@@ -10,8 +10,8 @@
 .fk-stage:active{cursor:grabbing}
 .fk-stage::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(255,198,109,.22),rgba(200,65,72,.10) 55%,transparent 72%);filter:blur(8px);pointer-events:none}
 .fk-orbit{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:visible}
-.fk-ing{position:absolute;left:0;top:0;will-change:transform,opacity;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
-.fk-ing svg{display:block;width:100%;height:100%}
+.fk-ing{position:absolute;left:0;top:0;display:block;object-fit:contain;will-change:transform,opacity;filter:drop-shadow(0 10px 12px rgba(0,0,0,.55));pointer-events:none}
+.fk-ing.is-far{filter:blur(1.2px) brightness(.85) drop-shadow(0 6px 8px rgba(0,0,0,.5))}
 
 .fk-track{position:absolute;inset:0;z-index:2;transition:transform .25s ease-out}
 .fk-plate{position:absolute;top:50%;left:50%;margin:0;width:66%;aspect-ratio:1/1;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55));
@@ -41,7 +41,7 @@
 .fk-dot{appearance:none;border:0;padding:0;width:9px;height:9px;border-radius:50%;background:rgba(246,236,220,.28);cursor:pointer;transition:width .25s,background .25s}
 .fk-dot[aria-current="true"]{width:26px;border-radius:999px;background:var(--fk-amber)}
 
-@media (max-width:520px){.fk-nav{width:40px;height:40px;font-size:26px}.fk-tab{padding:11px 13px;font-size:14px}}
+@media (max-width:520px){.fk-nav{width:40px;height:40px;font-size:26px}.fk-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:360px}.fk-tab{padding:12px 10px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.fk-plate,.fk-track{transition:none}}
 .fk-more{margin-top:28px;text-align:center}
 .fk-more a{display:inline-block;padding-block:4px;color:#ffc66d;font-weight:700;text-underline-offset:4px}
