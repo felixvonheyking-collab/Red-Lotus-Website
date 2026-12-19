@@ -16,7 +16,8 @@
     "padding:10px clamp(20px,5.5vw,80px);text-align:center;position:relative;z-index:4}" +
     ".rl-hinweis strong{font-weight:700}" +
     ".rl-hinweis a{color:#f6ecdc;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;margin-left:6px;display:inline-block;padding:4px 0}" +
-    ".rl-hinweis a:hover{color:#ffc66d}";
+    ".rl-hinweis a:hover{color:#ffc66d}" +
+    ".plan-card--sister .plan-empty{color:#f6ecdc;opacity:.85}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var bar = document.createElement("div");
@@ -25,4 +26,36 @@
   var skip = document.querySelector(".skip-link");
   if (skip && skip.parentNode === document.body) skip.insertAdjacentElement("afterend", bar);
   else document.body.insertBefore(bar, document.body.firstChild);
+
+  /* Wochenmarkt-Anzeigen (Startseite und Aktuelles) während der Pause überschreiben:
+     Marktkarten, Tafel „Diese Woche am Truck“ und Laufband. Die Seiten rufen
+     window.rlWinterpause() nach dem Laden des Speiseplans erneut auf, damit der
+     Speiseplan aus der App die Pause nicht wieder überschreibt. */
+  var PAUSE = {
+    karte: "Winterpause bis Ende Februar. Ab März sind wir wieder hier.",
+    tafel: "Winterpause bis Ende Februar",
+    laufband: ["Winterpause", "Bis Ende Februar geschlossen", "Ab März wieder auf dem Markt", "Catering für 2027 jetzt anfragen"]
+  };
+  function pause() {
+    document.querySelectorAll(".plan-card[data-weekday]").forEach(function (card) {
+      var body = card.querySelector(".plan-body"); if (!body) return;
+      body.innerHTML = "";
+      var n = document.createElement("div"); n.className = "plan-empty"; n.textContent = PAUSE.karte; body.appendChild(n);
+      card.querySelectorAll(".plan-stand, .today-tag").forEach(function (x) { x.remove(); });
+      card.classList.remove("is-today");
+    });
+    var tb = document.querySelector(".board tbody");
+    if (tb) tb.innerHTML = '<tr><td colspan="3">' + PAUSE.tafel + "</td></tr>";
+    var spur = document.getElementById("tickerTrack");
+    if (spur) {
+      spur.innerHTML = "";
+      [false, true].forEach(function (kopie) { PAUSE.laufband.forEach(function (t) {
+        var el = document.createElement("span"); el.textContent = t;
+        if (kopie) el.setAttribute("aria-hidden", "true");
+        spur.appendChild(el);
+      }); });
+    }
+  }
+  window.rlWinterpause = pause;
+  pause();
 })();

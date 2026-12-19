@@ -379,6 +379,6 @@
   // Bestellzettel: nur Daten ab heute wählbar
   { const d = new Date(), iso = new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); document.getElementById('b-datum').min = iso; }
 </script>
-<script src="js/hinweis.js" defer></script>
+<script src="js/hinweis.js?v=2" defer></script>
 </body>
 </html>
