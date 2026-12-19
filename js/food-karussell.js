@@ -5,6 +5,9 @@
   "use strict";
 
   /* ---------- Zutaten: echte Foto-Ausschnitte aus unseren Gerichtfotos (img/gerichte/zutaten/) ---------- */
+  /* Zweite Schnittform je Zutat: das Karussell mischt Ganzes, Streifen, Scheiben und Blätter */
+  const FORMEN = {brokkoli:["brokkoli-roeschen"],cashew:["cashew-bruch"],chili:["chili-ringe"],edamame:["edamame-schote"],erdnuss:["erdnuss-gehackt"],fruehlingszwiebel:["fruehlingszwiebel-ganz"],gurke:["gurke-stifte"],ingwer:["ingwer-stifte"],karotte:["karotte-streifen"],kartoffel:["kartoffel-wuerfel"],knoblauch:["knoblauch-zehen"],kokos:["kokos-raspeln"],koriander:["koriander-blaetter"],limette:["limette-scheibe"],"limette-spalte":["limette-scheibe"],mango:["mango-wuerfel"],minze:["minze-blaetter"],paprika:["paprika-streifen"],rotkohl:["rotkohl-streifen"],spitzkohl:["spitzkohl-streifen"],tomate:["tomate-halb"],zwiebel:["zwiebel-ringe"]};
+  const form = k => { const v = [k, ...(FORMEN[k] || [])]; return v[Math.floor(Math.random()*v.length)]; };
   const ING_FILES = ["ananas","blumenkohl","bohnen","brokkoli","cashew","champignon","chili","edamame","ei","erbsen","erdnuss","fruehlingszwiebel","gurke","ingwer","kaffir","karotte","kartoffel","kichererbsen","knoblauch","kokos","koriander","limette","limette-spalte","mango","minze","nori","orange","paprika","radieschen","rotkohl","spinat","spitzkohl","suesskartoffel","tomate","zucchini","zwiebel"];
 
   /* ---------- Gerichte (Texte von der Speisekarte) ---------- */
@@ -111,7 +114,7 @@
         const far = tier === "klein" ? Math.random() < 0.6 : tier === "mittel" ? Math.random() < 0.25 : false;
         const el = document.createElement("img");
         el.className = "fk-ing" + (far ? " is-far" : ""); el.alt = ""; el.decoding = "async"; el.draggable = false;
-        el.src = ingBase + (ING_FILES.includes(k) ? k : "koriander") + ".webp";
+        el.src = ingBase + (ING_FILES.includes(k) ? form(k) : "koriander") + ".webp";
         (far ? orbitBack : orbit).appendChild(el);
         const p = {
           el, far, ar: 1,
