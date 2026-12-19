@@ -27,10 +27,11 @@
       {name:"Panang Thai Curry", img:"panang-thai-curry.webp", tags:["vegan möglich","pikant"], desc:"Pikantes Curry mit grünen Bohnen, Karotten, Brokkoli und Kaffirlimettenblättern.", ing:["bohnen","karotte","brokkoli","kaffir","bohnen","karotte"]},
       {name:"Massaman Thai Curry", img:"massaman-thai-curry.webp", tags:["vegan möglich"], desc:"Würziges, leicht pikantes Curry mit Kokosmilch, Kartoffeln, Zwiebeln und Karotten.", ing:["kokos","kartoffel","zwiebel","karotte","kokos","kartoffel"]},
       {name:"Nepalesisches Pilzcurry", img:"nepalesisches-pilzcurry.webp", tags:["vegan möglich","mild"], desc:"Mildes, fein gewürztes Curry mit Champignons, Erbsen und Tomatenstücken.", ing:["champignon","erbsen","tomate","champignon","erbsen","tomate"]},
-      {name:"Java Curry", img:"java-curry.webp", tags:["vegan möglich","cremig"], desc:"Kichererbsencurry mit Jasminreis, Limettenschnitz und frischem Koriander. Leicht, aber mit Charakter.", ing:["kichererbsen","limette-spalte","koriander","kichererbsen","limette-spalte","koriander"]}
+      {name:"Java Curry", img:"java-curry.webp", tags:["vegan möglich","cremig"], desc:"Kichererbsencurry mit Jasminreis, Limettenschnitz und frischem Koriander. Leicht, aber mit Charakter.", ing:["kichererbsen","limette-spalte","koriander","kichererbsen","limette-spalte","koriander"]},
+      {name:"Japanisches Curry", img:"japanisches-curry.webp", tags:["vegan möglich"], desc:"Curry auf japanische Art mit Kartoffeln, Zwiebeln und Karotte in cremiger Currysauce. Mit panierter Hähnchenbrust oder veganem Hack, dazu Jasminreis.", ing:["kartoffel","zwiebel","karotte","kartoffel","zwiebel","karotte"]}
     ],
     nudeln: [
-      {name:"Pad Thai", img:"pad-thai.webp", tags:["vegetarisch möglich","enthält Ei"], desc:"Reisbandnudeln in Pearls Pad-Thai-Sauce mit Karotte, Frühlingszwiebeln und Ei. Mit Hähnchen oder Crispy Tofu.", ing:["karotte","fruehlingszwiebel","ei","karotte","fruehlingszwiebel","ei"]},
+      {name:"Pad Thai", img:"pad-thai.webp?v=2", tags:["vegetarisch möglich","enthält Ei"], desc:"Reisbandnudeln in Pearls Pad-Thai-Sauce mit Karotte, Frühlingszwiebeln und Ei. Mit Hähnchen oder Crispy Tofu.", ing:["karotte","fruehlingszwiebel","ei","karotte","fruehlingszwiebel","ei"]},
       {name:"Yakisoba", img:"yakisoba.webp", tags:["vegan möglich"], desc:"In Ingwer und Knoblauch gebratene Ramennudeln mit Spitzkohl, Frühlingszwiebeln und Karotte.", ing:["ingwer","knoblauch","spitzkohl","fruehlingszwiebel","karotte","ingwer"]},
       {name:"Kimchi Udonnudeln", img:"kimchi-bacon-udon.webp", tags:["vegetarisch möglich","feurig scharf"], desc:"Udonnudeln in Gochujang-Soße mit Kimchi, Frühlingszwiebeln, Nori und Spitzkohlsalat.", ing:["fruehlingszwiebel","nori","spitzkohl","fruehlingszwiebel","nori","spitzkohl"]},
       {name:"Ma Yi Shang Shu", img:"ma-yi-shang-shu.webp", tags:["vegan möglich","pikant"], desc:"Glasnudeln mit Doubanjiang, Paprika und Frühlingszwiebeln, dazu Gurke und Sichuan-Chiliöl.", ing:["paprika","fruehlingszwiebel","gurke","chili","paprika","fruehlingszwiebel"]}
@@ -45,7 +46,7 @@
     snacks: [
       {name:"Mango Sticky Rice", img:"mango-sticky-rice.webp", tags:["Dessert","vegan"], desc:"Das bekannteste thailändische Dessert: selbstgemachter Sticky Rice mit süß-salziger Kokossoße und Flugmango. Nicht zu süß.", ing:["mango","kokos","mango","kokos"]},
       {name:"Vietnamesische Sommerrollen", img:"sommerrollen.webp", tags:["vegan","enthält Erdnüsse"], desc:"In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.", ing:["karotte","gurke","rotkohl","minze","koriander","erdnuss"]},
-      {name:"Korean Loaded Fries", img:"korean-loaded-fries.webp", tags:["mit Rinderhack"], desc:"Fries mit koreanisch gewürztem Rinderhack, selbstgemachter Cheddarsoße, Gochujang-Mayo und Pickles. Koriander und Chili optional.", ing:["koriander","chili","koriander","chili"]}
+      {name:"Korean Loaded Fries", img:"korean-loaded-fries.webp?v=2", tags:["mit Rinderhack"], desc:"Fries mit koreanisch gewürztem Rinderhack, selbstgemachter Cheddarsoße, Gochujang-Mayo und Pickles. Koriander und Chili optional.", ing:["koriander","chili","koriander","chili"]}
     ]
   };
   const CAT_LABEL = {reis:"Reisgerichte", curry:"Currys", nudeln:"Nudelgerichte", salate:"Suppen & Salate", snacks:"Süßes & Snacks"};

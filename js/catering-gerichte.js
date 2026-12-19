@@ -115,6 +115,25 @@ window.RL_GERICHTE = [
   "ganzVeggie": ""
  },
  {
+  "name": "Japanisches Curry",
+  "varianten": [
+   {
+    "name": "Hähnchen",
+    "veggie": ""
+   },
+   {
+    "name": "veganes Hack",
+    "veggie": "vegan"
+   }
+  ],
+  "kategorie": "Currys",
+  "art": "schoepf",
+  "veggie": "vegan",
+  "veggieImTopf": true,
+  "immerGross": false,
+  "ganzVeggie": ""
+ },
+ {
   "name": "Pad Thai",
   "varianten": [
    {
