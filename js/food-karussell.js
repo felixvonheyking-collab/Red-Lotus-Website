@@ -54,7 +54,7 @@
       {name:"Tom Kha Gai", img:"tom-kha-gai.webp", tags:["mit Huhn"], desc:"Brühe aus Kokosmilch und Hühnerbrühe mit Hähnchenbrustfilet, Champignons, roten Zwiebeln, Korianderwurzel, Zitronengras, Galgant, Kaffirlimettenblättern und Limettensaft. Dazu Reisbandnudeln.", ing:["galgant","zitronengras","korianderwurzel","kokos","champignon","zwiebel","kaffir","limette-spalte"]}
     ],
     snacks: [
-      {name:"Mango Sticky Rice", img:"mango-sticky-rice.webp", tags:["Dessert","vegan"], desc:"Das bekannteste thailändische Dessert: selbstgemachter Sticky Rice mit süß-salziger Kokossoße und Flugmango. Nicht zu süß.", ing:["mango","kokos","mango","kokos"]},
+      {name:"Mango Sticky Rice", img:"mango-sticky-rice.webp?v=2", tags:["Dessert","vegan"], desc:"Das bekannteste thailändische Dessert: selbstgemachter Sticky Rice mit süß-salziger Kokossoße und Flugmango. Nicht zu süß.", ing:["mango","kokos","mango","kokos"]},
       {name:"Süße Sommerrollen", img:"suesse-sommerrollen.webp", tags:["Dessert"], desc:"Reispapierrollen mit frischem Obst wie Erdbeere, Banane und Apfel, dazu ein cremiger Dip.", ing:["erdbeere","banane","apfel","mango","minze","erdbeere"]},
       {name:"Vietnamesische Sommerrollen", img:"sommerrollen.webp", tags:["vegan","enthält Erdnüsse"], desc:"In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.", ing:["karotte","gurke","rotkohl","minze","koriander","erdnuss"]},
       {name:"Frühlingsrollen", img:"fruehlingsrollen.webp", tags:["vegan möglich"], desc:"Selbstgemachte Frühlingsrollen mit Glasnudeln, gemischtem Hackfleisch, Karotten, Mu-Err, Frühlingszwiebeln und Spitzkohl. Dazu Sweet Chili Sauce. Vegan ohne Hackfleisch.", ing:["karotte","fruehlingszwiebel","spitzkohl","chili","karotte"]},
