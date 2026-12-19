@@ -97,7 +97,16 @@ window.RL_GERICHTE = [
  },
  {
   "name": "Java Curry",
-  "varianten": [],
+  "varianten": [
+   {
+    "name": "Curry Chicken",
+    "veggie": ""
+   },
+   {
+    "name": "Fried Cauliflower",
+    "veggie": "vegan"
+   }
+  ],
   "kategorie": "Currys",
   "art": "schoepf",
   "veggie": "vegan",
