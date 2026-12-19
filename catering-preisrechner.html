@@ -78,10 +78,10 @@
     },
     {
       "@type": "Question",
-      "name": "Warum ist ein Termin am Mittwoch oder Donnerstag teurer?",
+      "name": "Warum zeigt der Rechner mittwochs und donnerstags keinen Preis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur Veranstaltungen ab 2.500 € Speisenumsatz. Für kleinere Feiern ist ein anderer Wochentag deshalb deutlich günstiger."
+        "text": "Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur größere Veranstaltungen ab 2.500 € Speisenumsatz und machen euch dafür ein persönliches Angebot. Für kleinere Feiern ist ein anderer Wochentag meist deutlich günstiger."
       }
     },
     {
@@ -357,7 +357,7 @@
       <details><summary>Kommt ihr auch für 20 Gäste?</summary><p>Mit dem Truck kommen wir ab 50 Gästen. Darunter lohnen sich Anfahrt, Aufbau und Crew für niemanden. Für kleinere Runden gibt es Abholung ab 10 Personen: Ihr holt Essen und Warmhalte-Equipment bei uns in Warthausen ab und bringt das Equipment danach zurück.</p></details>
       <details><summary>Was ist im Preis enthalten und was nicht?</summary><p>Enthalten sind die Speisen, unsere Crew, drei Stunden Ausgabe, Auf- und Abbau, Einweggeschirr und Besteck sowie die Anfahrt bis 10 km. Nicht enthalten sind Getränke. Weitere Anfahrt rechnet der Preisrechner nach Entfernung ein.</p></details>
       <details><summary>Wann ist Catering bei euch günstiger?</summary><p>Von Oktober bis April sind die Speisen 10 % günstiger, im Mai 5 % und von Juni bis September 10 % teurer. Am Wochenende werden große Feste ab 200 Gästen 5 % günstiger, ab 300 Gästen 10 %. Weihnachtsfeiern, die bis Ende August gebucht werden, haben keinen Dezember-Zuschlag.</p></details>
-      <details><summary>Warum ist ein Termin am Mittwoch oder Donnerstag teurer?</summary><p>Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur Veranstaltungen ab 2.500 € Speisenumsatz. Für kleinere Feiern ist ein anderer Wochentag deshalb deutlich günstiger.</p></details>
+      <details><summary>Warum zeigt der Rechner mittwochs und donnerstags keinen Preis?</summary><p>Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur größere Veranstaltungen ab 2.500 € Speisenumsatz und machen euch dafür ein persönliches Angebot. Für kleinere Feiern ist ein anderer Wochentag meist deutlich günstiger.</p></details>
       <details><summary>Was kostet Hochzeitscatering?</summary><p>Für Hochzeiten gibt es keinen Pauschalpreis aus dem Rechner. Menü, Ablauf und Format planen wir persönlich mit euch und schicken danach ein Angebot.</p></details>
       <details><summary>Wie verbindlich ist der Richtpreis?</summary><p>Der Rechner zeigt einen unverbindlichen Richtpreis. Verbindlich ist unser schriftliches Angebot. Bei Buchung fällt eine Anzahlung von 25 % an.</p></details>
     </div>
@@ -956,6 +956,22 @@
     $('calcNote').textContent = hinweise.join(' ');
     zustand.ergebnis = { gaeste, km: f.service ? km : 0, datum, gesamt: Math.round(gesamt), proKopf, beschreibung: beschreibung.join(', ') };
     $('calcRecap').innerHTML = `<b>Eure Auswahl:</b> ${zustand.ergebnis.beschreibung}, ${gaeste} Gäste${f.service ? ', ' + km + ' km' : ''}${datum ? ', ' + new Date(datum + 'T12:00:00').toLocaleDateString('de-DE') : ''} – Richtpreis ${eur(proKopf)} pro Person (gesamt ${eur(zustand.ergebnis.gesamt)})`;
+    // Markttage Mi/Do: kein Rechnerpreis, sondern „Preis auf Anfrage“ – sonst erschrecken Leute,
+    // die versehentlich Donnerstag statt Freitag wählen (Felix 19.12.2026)
+    const markttag = f.service && regel && regel.name === 'Markttag';
+    $('calcCta').textContent = $('anfrageTitel').textContent = markttag ? 'Angebot für den Markttag anfragen' : 'Mit diesem Richtpreis anfragen';
+    if (markttag) {
+      const wt = tag.toLocaleDateString('de-DE', { weekday: 'long' });
+      $('calcLabel').textContent = `Termin am ${wt}`;
+      $('calcPP').textContent = 'Preis auf Anfrage';
+      $('calcTotal').textContent = `${wt[0].toUpperCase() + wt.slice(1)}s stehen wir auf dem Wochenmarkt. Für diesen Tag machen wir euch ein persönliches Angebot. Wählt ihr einen anderen Wochentag, zeigt der Rechner sofort euren Richtpreis.`;
+      $('calcTable').innerHTML = '';
+      $('calcNote').textContent = '';
+      $('calcIncl').innerHTML = $('calcIncl').innerHTML.replace(/<li>Ausgleich auf den Mindestumsatz<\/li>/, '').replace('im Gesamtpreis enthalten', 'im Angebot enthalten');
+      $('calcDatumHint').textContent = 'Mittwochs und donnerstags stehen wir auf den Wochenmärkten in Biberach und Laupheim. An diesen Tagen übernehmen wir nur größere Veranstaltungen nach Absprache. Habt ihr euch im Tag vertan? Mit einem anderen Wochentag zeigt der Rechner sofort euren Richtpreis.';
+      zustand.ergebnis = { gaeste, km, datum, gesamt: null, beschreibung: `Termin am Markttag (${wt}), Preis auf Anfrage: ${beschreibung.join(', ')}, ${gaeste} Gäste, ${km} km` };
+      $('calcRecap').innerHTML = '<b>Eure Auswahl:</b> ' + esc(zustand.ergebnis.beschreibung) + ', ' + tag.toLocaleDateString('de-DE');
+    }
   }
 
   function ansicht() {
