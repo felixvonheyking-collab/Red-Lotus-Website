@@ -41,7 +41,7 @@
     ],
     snacks: [
       {name:"Mango Sticky Rice", img:"mango-sticky-rice.webp", tags:["Dessert","vegan"], desc:"Das bekannteste thailändische Dessert: selbstgemachter Sticky Rice mit süß-salziger Kokossoße und Flugmango. Nicht zu süß.", ing:["mango","kokos","mango","kokos"]},
-      {name:"Vietnamesische Sommerrollen", img:"sommerrollen.webp", tags:["vegan","enthält Erdnüsse"], desc:"In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.", ing:["erdnuss","erdnuss","erdnuss"]},
+      {name:"Vietnamesische Sommerrollen", img:"sommerrollen.webp", tags:["vegan","enthält Erdnüsse"], desc:"In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.", ing:["karotte","gurke","rotkohl","minze","koriander","erdnuss"]},
       {name:"Korean Loaded Fries", img:"korean-loaded-fries.webp", tags:["mit Rinderhack"], desc:"Fries mit koreanisch gewürztem Rinderhack, selbstgemachter Cheddarsoße, Gochujang-Mayo und Pickles. Koriander und Chili optional.", ing:["koriander","chili","koriander","chili"]}
     ]
   };
@@ -66,6 +66,7 @@
         ${cats.map(k=>`<button type="button" role="tab" class="fk-tab" data-cat="${k}" aria-selected="${k===cat}">${CAT_LABEL[k]}</button>`).join("")}
       </div>
       <div class="fk-stage" aria-roledescription="Karussell" aria-label="Gerichte">
+        <div class="fk-orbit fk-orbit--back" aria-hidden="true"></div>
         <div class="fk-orbit" aria-hidden="true"></div>
         <button type="button" class="fk-nav fk-prev" aria-label="Vorheriges Gericht">‹</button>
         <div class="fk-track"></div>
@@ -75,7 +76,7 @@
       <div class="fk-dots" role="group" aria-label="Gericht wählen"></div>`;
 
     const stage = root.querySelector(".fk-stage"), track = root.querySelector(".fk-track"),
-          orbit = root.querySelector(".fk-orbit"), info = root.querySelector(".fk-info"), dots = root.querySelector(".fk-dots");
+          orbit = root.querySelector(".fk-orbit:not(.fk-orbit--back)"), orbitBack = root.querySelector(".fk-orbit--back"), info = root.querySelector(".fk-info"), dots = root.querySelector(".fk-dots");
 
     // Teller: vorheriger, aktueller, nächster
     function list(){ return data[cat]; }
@@ -89,26 +90,44 @@
       dots.innerHTML = list().map((x,i)=>`<button type="button" class="fk-dot" aria-label="${esc(x.name)}" aria-current="${i===((idx%list().length)+list().length)%list().length}"></button>`).join("");
     }
 
-    /* ---------- Zutaten-Partikel ---------- */
+    /* ---------- Zutaten-Partikel ----------
+       Natürlicher verteilt (Felix 19.12.2026): zufällige Winkel mit Mindestabstand, unterschiedliche
+       Abstände und Größen, ein Teil liegt hinter dem Teller, jede Zutat treibt in ihrem eigenen Tempo. */
     let parts = [], last = 0, W = 0, H = 0;
     function measure(){ const r = stage.getBoundingClientRect(); W = r.width; H = r.height; }
+    const rnd = (a, b) => a + Math.random()*(b - a);
+    function auswahl(d){
+      const uniq = [...new Set(d.ing)]; if(!uniq.length) return [];
+      const n = Math.max(uniq.length, uniq.length >= 3 ? 8 : 6);
+      const list = uniq.slice(); while(list.length < n) list.push(uniq[Math.floor(Math.random()*uniq.length)]);
+      for(let i = list.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+      return list;
+    }
     function spawn(d, phase){
-      const n = d.ing.length;
-      return d.ing.map((k,i)=>{
+      const list = auswahl(d), n = list.length, off = Math.random()*Math.PI*2;
+      return list.map((k,i)=>{
+        const far = Math.random() < 0.35;
         const el = document.createElement("img");
-        el.className = "fk-ing"; el.alt = ""; el.decoding = "async"; el.draggable = false;
+        el.className = "fk-ing" + (far ? " is-far" : ""); el.alt = ""; el.decoding = "async"; el.draggable = false;
         el.src = ingBase + (ING_FILES.includes(k) ? k : "koriander") + ".webp";
-        orbit.appendChild(el);
-        const far = i % 3 === 2;                        // jedes dritte Teil liegt "hinten": kleiner, weicher
-        if(far) el.classList.add("is-far");
-        const a = (i/n)*Math.PI*2 + (Math.random()-.5)*0.35;
-        return { el, a, far, ring: (far ? 0.9 : 0.8) + Math.random()*0.08, size: far ? 0.085 + Math.random()*0.02 : 0.13 + Math.random()*0.05,
-                 spin: (Math.random()-.5)*0.6, rot: Math.random()*360, bob: Math.random()*6.28,
-                 t: phase === "in" ? 0 : 1, state: phase, speed: (far ? 0.05 : 0.08) + Math.random()*0.04 };
+        (far ? orbitBack : orbit).appendChild(el);
+        const p = {
+          el, far, ar: 1,
+          a: off + (i + rnd(0.15, 0.85)) / n * Math.PI*2,           // je Sektor ein zufälliger Platz → nie Klumpen, nie Raster
+          ring: far ? rnd(0.86, 1.0) : rnd(0.78, 0.95),
+          size: far ? rnd(0.08, 0.11) : rnd(0.12, 0.19),
+          drift: rnd(0.02, 0.07) * (Math.random() < 0.5 ? -1 : 1),  // eigenes Tempo und eigene Richtung
+          spin: rnd(4, 18) * (Math.random() < 0.5 ? -1 : 1), rot: rnd(0, 360),
+          fb: rnd(0.6, 1.3), fr: rnd(0.25, 0.6), ph: rnd(0, 6.28), ph2: rnd(0, 6.28), tt: 0,
+          delay: phase === "in" ? rnd(0, 0.28) : 0,
+          t: phase === "in" ? 0 : 1, state: phase, dir: 1
+        };
+        el.addEventListener("load", ()=>{ if(el.naturalWidth) p.ar = Math.min(2.4, Math.max(0.45, el.naturalWidth/el.naturalHeight)); }, {once:true});
+        return p;
       });
     }
     function swapIngredients(dir){
-      parts.forEach(p=>{ p.state = "out"; p.t = 1; p.dir = dir; });
+      parts.forEach(p=>{ p.state = "out"; p.t = 1; p.dir = dir; p.delay = rnd(0, 0.12); });
       parts = parts.concat(spawn(at(idx), "in"));
       kick();
     }
@@ -116,18 +135,23 @@
       const dt = Math.min(0.05, (ts - (last||ts))/1000); last = ts;
       const cx = W/2, cy = H/2, R = Math.min(W, H)/2;
       parts = parts.filter(p=>{
-        if(p.state === "in"){ p.t = Math.min(1, p.t + dt*1.6); if(p.t >= 1) p.state = "idle"; }
-        if(p.state === "out"){ p.t -= dt*2.2; if(p.t <= 0){ p.el.remove(); return false; } }
-        const e = p.t*p.t*(3-2*p.t);                       // weich ein/aus
-        const whirl = p.state === "idle" ? 0 : (1-e)*4.2*(p.dir||1);
-        p.a += dt*(p.speed + (p.state==="idle" ? 0 : 2.6)) * (p.dir||1);
-        p.rot += dt*(p.spin*40 + (p.state==="idle" ? 0 : 260));
-        p.bob += dt*1.6;
-        const rr = R * (p.state==="out" ? p.ring*(1 + (1-e)*0.55) : p.ring*(0.25 + 0.75*e));
+        p.tt += dt;
+        if(p.delay > 0){ p.delay -= dt; if(p.state === "in"){ p.el.style.opacity = 0; return true; } }
+        else if(p.state === "in"){ p.t = Math.min(1, p.t + dt*1.5); if(p.t >= 1) p.state = "idle"; }
+        else if(p.state === "out"){ p.t -= dt*2.2; if(p.t <= 0){ p.el.remove(); return false; } }
+        const e = p.t*p.t*(3-2*p.t);
+        const moving = p.state !== "idle";
+        const whirl = moving ? (1-e)*3.6*p.dir : 0;
+        p.a += dt*(p.drift + (moving ? 2.2*p.dir : 0));
+        p.rot += dt*(p.spin + (moving ? 220*p.dir : 0));
+        const breathe = 1 + Math.sin(p.tt*p.fr + p.ph)*0.035;
+        const rr = R * p.ring * breathe * (p.state === "out" ? 1 + (1-e)*0.6 : 0.3 + 0.7*e);
         const ang = p.a + whirl;
-        const x = cx + Math.cos(ang)*rr, y = cy + Math.sin(ang)*rr*0.92 + Math.sin(p.bob)*R*0.012;
-        const s = R*p.size*2*(0.4 + 0.6*e);
-        p.el.style.cssText = `width:${s}px;height:${s}px;transform:translate(${x-s/2}px,${y-s/2}px) rotate(${p.rot}deg);opacity:${p.far ? e*0.75 : e}`;
+        const x = cx + Math.cos(ang)*rr + Math.sin(p.tt*p.fb + p.ph2)*R*0.012;
+        const y = cy + Math.sin(ang)*rr*0.9 + Math.sin(p.tt*p.fb*1.3 + p.ph)*R*0.018;
+        const s = R*p.size*2*(0.45 + 0.55*e), w = s*Math.sqrt(p.ar), h = s/Math.sqrt(p.ar);
+        const tilt = Math.sin(p.tt*0.7 + p.ph)*6;
+        p.el.style.cssText = `width:${w}px;height:${h}px;transform:translate(${x-w/2}px,${y-h/2}px) rotate(${p.rot + tilt}deg);opacity:${p.far ? e*0.7 : e}`;
         return true;
       });
       if(!reduce && visible) requestAnimationFrame(frame); else running = false;
