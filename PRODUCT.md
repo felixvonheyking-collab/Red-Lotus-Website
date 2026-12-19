@@ -57,6 +57,7 @@ The website for "Red Lotus Asian Food" (Site 1 of three planned Red Lotus sites)
 
 1. Truck first: the food truck is the hero of the story; catering is what the truck can do.
 2. Every claim needs a real photo behind it — no stock or AI imagery, ever.
+   - Exception (decided by Felix, 19.12.2026): the loose decorative ingredients that orbit the plates in the food carousel (`img/gerichte/zutaten/`) may be AI-generated, because they show no dish, event, person or truck. Dishes, events, people and trucks stay real photography only.
 3. Price transparency: the Preisrechner is the main path to an inquiry; the homepage order slip pre-fills it.
 4. Don't hide operational facts — this week's market days, places and menu are on the homepage, fed live from the kitchen app.
 5. Playful where people browse, calm where people book.
