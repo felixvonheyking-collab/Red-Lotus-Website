@@ -1,10 +1,10 @@
-/* Hinweisleiste oben auf jeder Seite (Felix, 19.12.2026: Winterpause bis Ende Februar).
+/* Hinweisleiste oben auf jeder Seite (Felix, 19.12.2026: Winterpause, ab 24.02.2027 wieder auf dem Markt).
    Text und Datum hier ändern; nach dem Enddatum blendet sich die Leiste von selbst aus. */
 (function () {
   "use strict";
   var HINWEIS = {
-    ende: "2027-02-28",   // letzter Tag, an dem die Leiste erscheint
-    text: "<strong>Winterpause:</strong> Bis Ende Februar haben wir geschlossen, ab März sind wir wieder für euch da. Catering-Anfragen für 2027 beantworten wir trotzdem gern.",
+    ende: "2027-02-23",   // letzter Tag, an dem die Leiste erscheint
+    text: "<strong>Winterpause:</strong> Ab Mittwoch, 24. Februar, sind wir wieder auf dem Markt. Catering-Anfragen für 2027 beantworten wir trotzdem gern.",
     link: { href: "catering-preisrechner.html", text: "Catering anfragen" }
   };
   var d = new Date();
@@ -32,9 +32,9 @@
      window.rlWinterpause() nach dem Laden des Speiseplans erneut auf, damit der
      Speiseplan aus der App die Pause nicht wieder überschreibt. */
   var PAUSE = {
-    karte: "Winterpause bis Ende Februar. Ab März sind wir wieder hier.",
-    tafel: "Winterpause bis Ende Februar",
-    laufband: ["Winterpause", "Bis Ende Februar geschlossen", "Ab März wieder auf dem Markt", "Catering für 2027 jetzt anfragen"]
+    karte: "Winterpause. Ab Mittwoch, 24. Februar, sind wir wieder auf dem Markt.",
+    tafel: "Winterpause – ab Mi 24.02. wieder da",
+    laufband: ["Winterpause", "Ab 24. Februar wieder auf dem Markt", "Catering für 2027 jetzt anfragen"]
   };
   function pause() {
     document.querySelectorAll(".plan-card[data-weekday]").forEach(function (card) {
