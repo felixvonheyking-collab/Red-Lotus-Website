@@ -6,9 +6,17 @@
 
   /* ---------- Zutaten: echte Foto-Ausschnitte aus unseren Gerichtfotos (img/gerichte/zutaten/) ---------- */
   /* Zweite Schnittform je Zutat: das Karussell mischt Ganzes, Streifen, Scheiben und Blätter */
-  const FORMEN = {brokkoli:["brokkoli-roeschen"],cashew:["cashew-bruch"],chili:["chili-ringe"],edamame:["edamame-schote"],erdnuss:["erdnuss-gehackt"],fruehlingszwiebel:["fruehlingszwiebel-ganz"],gurke:["gurke-stifte"],ingwer:["ingwer-stifte"],karotte:["karotte-streifen"],kartoffel:["kartoffel-wuerfel"],knoblauch:["knoblauch-zehen"],kokos:["kokos-raspeln"],koriander:["koriander-blaetter"],limette:["limette-scheibe"],"limette-spalte":["limette-scheibe"],mango:["mango-wuerfel"],minze:["minze-blaetter"],paprika:["paprika-streifen"],rotkohl:["rotkohl-streifen"],spitzkohl:["spitzkohl-streifen"],tomate:["tomate-halb"],zwiebel:["zwiebel-ringe"]};
-  const form = k => { const v = [k, ...(FORMEN[k] || [])]; return v[Math.floor(Math.random()*v.length)]; };
-  const ING_FILES = ["brokkoli-roeschen","cashew-bruch","chili-ringe","edamame-schote","erdnuss-gehackt","fruehlingszwiebel-ganz","gurke-stifte","ingwer-stifte","karotte-streifen","kartoffel-wuerfel","knoblauch-zehen","kokos-raspeln","koriander-blaetter","limette-scheibe","mango-wuerfel","minze-blaetter","paprika-streifen","rotkohl-streifen","spitzkohl-streifen","tomate-halb","zwiebel-ringe","ananas","blumenkohl","bohnen","brokkoli","cashew","champignon","chili","edamame","ei","erbsen","erdnuss","fruehlingszwiebel","gurke","ingwer","kaffir","karotte","kartoffel","kichererbsen","knoblauch","kokos","koriander","limette","limette-spalte","mango","minze","nori","orange","paprika","radieschen","rotkohl","spinat","spitzkohl","suesskartoffel","tomate","zucchini","zwiebel"];
+  const FORMEN = {brokkoli:["brokkoli-roeschen"],cashew:["cashew-bruch"],chili:["chili-ringe"],edamame:["edamame-schote"],erdnuss:["erdnuss-offen","erdnuss-schale-1","erdnuss-schale-2","erdnuss-kern-1","erdnuss-kern-2","erdnuss-kern-3"],fruehlingszwiebel:["fruehlingszwiebel-ganz"],gurke:["gurke-stifte"],ingwer:["ingwer-stifte"],karotte:["karotte-streifen"],kartoffel:["kartoffel-wuerfel"],knoblauch:["knoblauch-zehen"],kokos:["kokos-raspeln"],koriander:["koriander-blaetter"],limette:["limette-scheibe"],"limette-spalte":["limette-scheibe"],mango:["mango-wuerfel"],minze:["minze-blaetter"],paprika:["paprika-streifen"],rotkohl:["rotkohl-streifen"],spitzkohl:["spitzkohl-streifen"],tomate:["tomate-halb"],zwiebel:["zwiebel-ringe"]};
+  /* Felix, 19.12.2026: keine Häufchen. Haufen-Bilder fliegen nicht mehr mit; Bilder mit mehreren
+     getrennten Stücken werden in Einzelteile zerlegt (TEILE, mit relativer Größe). */
+  const HAEUFCHEN = new Set(["erdnuss","erdnuss-gehackt","chili-ringe","karotte-streifen","zwiebel-ringe","rotkohl-streifen","spitzkohl-streifen","ingwer-stifte","kokos-raspeln","fruehlingszwiebel","edamame"]);
+  const form = k => { let v = [k, ...(FORMEN[k] || [])].filter(x => !HAEUFCHEN.has(x)); if (!v.length) v = [k]; return v[Math.floor(Math.random()*v.length)]; };
+  const TEILE = {"brokkoli-roeschen":[["brokkoli-roeschen-teil1",0.59],["brokkoli-roeschen-teil2",0.58],["brokkoli-roeschen-teil3",0.56]],"cashew-bruch":[["cashew-bruch-teil1",0.47],["cashew-bruch-teil2",0.7],["cashew-bruch-teil3",0.42]],"cashew":[["cashew-teil1",0.51],["cashew-teil2",0.7],["cashew-teil3",0.49]],"chili":[["chili-teil1",0.72],["chili-teil2",0.7]],"kichererbsen":[["kichererbsen-teil1",0.38],["kichererbsen-teil2",0.38],["kichererbsen-teil3",0.39],["kichererbsen-teil4",0.53],["kichererbsen-teil5",0.37],["kichererbsen-teil6",0.37]],"knoblauch-zehen":[["knoblauch-zehen-teil1",0.62],["knoblauch-zehen-teil2",0.64],["knoblauch-zehen-teil3",0.46]],"knoblauch":[["knoblauch-teil1",0.84],["knoblauch-teil2",0.39],["knoblauch-teil3",0.38]],"koriander-blaetter":[["koriander-blaetter-teil1",0.58],["koriander-blaetter-teil2",0.57],["koriander-blaetter-teil3",0.58]],"minze-blaetter":[["minze-blaetter-teil1",0.7],["minze-blaetter-teil2",0.72]],"paprika-streifen":[["paprika-streifen-teil1",0.46],["paprika-streifen-teil2",0.55],["paprika-streifen-teil3",0.45],["paprika-streifen-teil4",0.54]],"radieschen":[["radieschen-teil1",0.73],["radieschen-teil2",0.68]]};
+  const SKALA = {"erdnuss-kern-1":0.55,"erdnuss-kern-2":0.55,"erdnuss-kern-3":0.55,"erdnuss-offen":0.85,"erdnuss-schale-1":0.8,"erdnuss-schale-2":0.8};
+  const waehle = k => { let d = ING_FILES.includes(k) ? form(k) : "koriander", sk = SKALA[d] || 1;
+    if (TEILE[d]) { const t = TEILE[d][Math.floor(Math.random()*TEILE[d].length)]; d = t[0]; sk = Math.max(0.5, t[1] * 1.3); }
+    return [d, sk]; };
+  const ING_FILES = ["erdnuss-offen","erdnuss-schale-1","erdnuss-schale-2","erdnuss-kern-1","erdnuss-kern-2","erdnuss-kern-3","brokkoli-roeschen","cashew-bruch","chili-ringe","edamame-schote","erdnuss-gehackt","fruehlingszwiebel-ganz","gurke-stifte","ingwer-stifte","karotte-streifen","kartoffel-wuerfel","knoblauch-zehen","kokos-raspeln","koriander-blaetter","limette-scheibe","mango-wuerfel","minze-blaetter","paprika-streifen","rotkohl-streifen","spitzkohl-streifen","tomate-halb","zwiebel-ringe","ananas","blumenkohl","bohnen","brokkoli","cashew","champignon","chili","edamame","ei","erbsen","erdnuss","fruehlingszwiebel","gurke","ingwer","kaffir","karotte","kartoffel","kichererbsen","knoblauch","kokos","koriander","limette","limette-spalte","mango","minze","nori","orange","paprika","radieschen","rotkohl","spinat","spitzkohl","suesskartoffel","tomate","zucchini","zwiebel"];
 
   /* ---------- Gerichte (Texte von der Speisekarte) ---------- */
   const DISHES = {
@@ -31,7 +39,7 @@
       {name:"Japanisches Curry", img:"japanisches-curry.webp", tags:["vegan möglich"], desc:"Curry auf japanische Art mit Kartoffeln, Zwiebeln und Karotte in cremiger Currysauce. Mit panierter Hähnchenbrust oder veganem Hack, dazu Jasminreis.", ing:["kartoffel","zwiebel","karotte","kartoffel","zwiebel","karotte"]}
     ],
     nudeln: [
-      {name:"Pad Thai", img:"pad-thai.webp?v=2", tags:["vegetarisch möglich","enthält Ei"], desc:"Reisbandnudeln in Pearls Pad-Thai-Sauce mit Karotte, Frühlingszwiebeln und Ei. Mit Hähnchen oder Crispy Tofu.", ing:["karotte-streifen","fruehlingszwiebel","erdnuss-gehackt","limette-spalte","chili-ringe","karotte-streifen"]},
+      {name:"Pad Thai", img:"pad-thai.webp?v=2", tags:["vegetarisch möglich","enthält Ei"], desc:"Reisbandnudeln in Pearls Pad-Thai-Sauce mit Karotte, Frühlingszwiebeln und Ei. Mit Hähnchen oder Crispy Tofu.", ing:["karotte","fruehlingszwiebel","erdnuss","limette-spalte","chili","erdnuss"]},
       {name:"Yakisoba", img:"yakisoba.webp", tags:["vegan möglich"], desc:"In Ingwer und Knoblauch gebratene Ramennudeln mit Spitzkohl, Frühlingszwiebeln und Karotte.", ing:["ingwer","knoblauch","spitzkohl","fruehlingszwiebel","karotte","ingwer"]},
       {name:"Kimchi Udonnudeln", img:"kimchi-bacon-udon.webp", tags:["vegetarisch möglich","feurig scharf"], desc:"Udonnudeln in Gochujang-Soße mit Kimchi, Frühlingszwiebeln, Nori und Spitzkohlsalat.", ing:["fruehlingszwiebel","nori","spitzkohl","fruehlingszwiebel","nori","spitzkohl"]},
       {name:"Ma Yi Shang Shu", img:"ma-yi-shang-shu.webp", tags:["vegan möglich","pikant"], desc:"Glasnudeln mit Doubanjiang, Paprika und Frühlingszwiebeln, dazu Gurke und Sichuan-Chiliöl.", ing:["paprika","fruehlingszwiebel","gurke","chili","paprika","fruehlingszwiebel"]}
@@ -115,13 +123,13 @@
         const far = tier === "klein" ? Math.random() < 0.6 : tier === "mittel" ? Math.random() < 0.25 : false;
         const el = document.createElement("img");
         el.className = "fk-ing" + (far ? " is-far" : ""); el.alt = ""; el.decoding = "async"; el.draggable = false;
-        el.src = ingBase + (ING_FILES.includes(k) ? form(k) : "koriander") + ".webp";
+        const [datei, skala] = waehle(k); el.src = ingBase + datei + ".webp";
         (far ? orbitBack : orbit).appendChild(el);
         const p = {
           el, far, ar: 1,
           a: off + (i + rnd(0.15, 0.85)) / n * Math.PI*2,           // je Sektor ein zufälliger Platz → nie Klumpen, nie Raster
           ring: far ? rnd(0.84, 1.02) : tier === "gross" ? rnd(0.86, 0.98) : rnd(0.76, 0.98),
-          size: tier === "gross" ? rnd(0.18, 0.24) : tier === "mittel" ? rnd(0.11, 0.15) : rnd(0.055, 0.08),
+          size: skala * (tier === "gross" ? rnd(0.18, 0.24) : tier === "mittel" ? rnd(0.11, 0.15) : rnd(0.055, 0.08)),
           flip: Math.random() < 0.5 ? -1 : 1,
           fx: `brightness(${rnd(far ? 0.72 : 0.9, far ? 0.85 : 1.08).toFixed(2)}) saturate(${rnd(0.88, 1.15).toFixed(2)})${far ? ` blur(${rnd(0.8, 2).toFixed(1)}px)` : ""} drop-shadow(0 ${far ? 5 : 10}px ${far ? 7 : 12}px rgba(0,0,0,.5))`,
           drift: rnd(0.02, 0.07) * (Math.random() < 0.5 ? -1 : 1),  // eigenes Tempo und eigene Richtung
