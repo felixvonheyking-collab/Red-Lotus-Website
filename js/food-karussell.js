@@ -8,7 +8,7 @@
   /* Zweite Schnittform je Zutat: das Karussell mischt Ganzes, Streifen, Scheiben und Blätter */
   const FORMEN = {brokkoli:["brokkoli-roeschen"],cashew:["cashew-bruch"],chili:["chili-ringe"],edamame:["edamame-schote"],erdnuss:["erdnuss-gehackt"],fruehlingszwiebel:["fruehlingszwiebel-ganz"],gurke:["gurke-stifte"],ingwer:["ingwer-stifte"],karotte:["karotte-streifen"],kartoffel:["kartoffel-wuerfel"],knoblauch:["knoblauch-zehen"],kokos:["kokos-raspeln"],koriander:["koriander-blaetter"],limette:["limette-scheibe"],"limette-spalte":["limette-scheibe"],mango:["mango-wuerfel"],minze:["minze-blaetter"],paprika:["paprika-streifen"],rotkohl:["rotkohl-streifen"],spitzkohl:["spitzkohl-streifen"],tomate:["tomate-halb"],zwiebel:["zwiebel-ringe"]};
   const form = k => { const v = [k, ...(FORMEN[k] || [])]; return v[Math.floor(Math.random()*v.length)]; };
-  const ING_FILES = ["ananas","blumenkohl","bohnen","brokkoli","cashew","champignon","chili","edamame","ei","erbsen","erdnuss","fruehlingszwiebel","gurke","ingwer","kaffir","karotte","kartoffel","kichererbsen","knoblauch","kokos","koriander","limette","limette-spalte","mango","minze","nori","orange","paprika","radieschen","rotkohl","spinat","spitzkohl","suesskartoffel","tomate","zucchini","zwiebel"];
+  const ING_FILES = ["brokkoli-roeschen","cashew-bruch","chili-ringe","edamame-schote","erdnuss-gehackt","fruehlingszwiebel-ganz","gurke-stifte","ingwer-stifte","karotte-streifen","kartoffel-wuerfel","knoblauch-zehen","kokos-raspeln","koriander-blaetter","limette-scheibe","mango-wuerfel","minze-blaetter","paprika-streifen","rotkohl-streifen","spitzkohl-streifen","tomate-halb","zwiebel-ringe","ananas","blumenkohl","bohnen","brokkoli","cashew","champignon","chili","edamame","ei","erbsen","erdnuss","fruehlingszwiebel","gurke","ingwer","kaffir","karotte","kartoffel","kichererbsen","knoblauch","kokos","koriander","limette","limette-spalte","mango","minze","nori","orange","paprika","radieschen","rotkohl","spinat","spitzkohl","suesskartoffel","tomate","zucchini","zwiebel"];
 
   /* ---------- Gerichte (Texte von der Speisekarte) ---------- */
   const DISHES = {
@@ -31,7 +31,7 @@
       {name:"Japanisches Curry", img:"japanisches-curry.webp", tags:["vegan möglich"], desc:"Curry auf japanische Art mit Kartoffeln, Zwiebeln und Karotte in cremiger Currysauce. Mit panierter Hähnchenbrust oder veganem Hack, dazu Jasminreis.", ing:["kartoffel","zwiebel","karotte","kartoffel","zwiebel","karotte"]}
     ],
     nudeln: [
-      {name:"Pad Thai", img:"pad-thai.webp?v=2", tags:["vegetarisch möglich","enthält Ei"], desc:"Reisbandnudeln in Pearls Pad-Thai-Sauce mit Karotte, Frühlingszwiebeln und Ei. Mit Hähnchen oder Crispy Tofu.", ing:["karotte","fruehlingszwiebel","ei","karotte","fruehlingszwiebel","ei"]},
+      {name:"Pad Thai", img:"pad-thai.webp?v=2", tags:["vegetarisch möglich","enthält Ei"], desc:"Reisbandnudeln in Pearls Pad-Thai-Sauce mit Karotte, Frühlingszwiebeln und Ei. Mit Hähnchen oder Crispy Tofu.", ing:["karotte-streifen","fruehlingszwiebel","erdnuss-gehackt","limette-spalte","chili-ringe","karotte-streifen"]},
       {name:"Yakisoba", img:"yakisoba.webp", tags:["vegan möglich"], desc:"In Ingwer und Knoblauch gebratene Ramennudeln mit Spitzkohl, Frühlingszwiebeln und Karotte.", ing:["ingwer","knoblauch","spitzkohl","fruehlingszwiebel","karotte","ingwer"]},
       {name:"Kimchi Udonnudeln", img:"kimchi-bacon-udon.webp", tags:["vegetarisch möglich","feurig scharf"], desc:"Udonnudeln in Gochujang-Soße mit Kimchi, Frühlingszwiebeln, Nori und Spitzkohlsalat.", ing:["fruehlingszwiebel","nori","spitzkohl","fruehlingszwiebel","nori","spitzkohl"]},
       {name:"Ma Yi Shang Shu", img:"ma-yi-shang-shu.webp", tags:["vegan möglich","pikant"], desc:"Glasnudeln mit Doubanjiang, Paprika und Frühlingszwiebeln, dazu Gurke und Sichuan-Chiliöl.", ing:["paprika","fruehlingszwiebel","gurke","chili","paprika","fruehlingszwiebel"]}
@@ -157,7 +157,7 @@
         const ang = p.a + whirl;
         const x = cx + Math.cos(ang)*rr + Math.sin(p.tt*p.fb + p.ph2)*R*0.012;
         const y = cy + Math.sin(ang)*rr*0.9 + Math.sin(p.tt*p.fb*1.3 + p.ph)*R*0.018;
-        const s = R*p.size*2*(0.45 + 0.55*e), w = s*Math.sqrt(p.ar), h = s/Math.sqrt(p.ar);
+        const s = R*p.size*2*(0.45 + 0.55*e), L = s*Math.min(Math.sqrt(Math.max(p.ar, 1/p.ar)), 1.25), w = p.ar >= 1 ? L : L*p.ar, h = p.ar >= 1 ? L/p.ar : L;   // längste Seite begrenzt
         const tilt = Math.sin(p.tt*0.7 + p.ph)*6;
         p.el.style.cssText = `width:${w}px;height:${h}px;transform:translate(${x-w/2}px,${y-h/2}px) rotate(${p.rot + tilt}deg) scaleX(${p.flip});filter:${p.fx};opacity:${p.far ? e*0.75 : e}`;
         return true;
