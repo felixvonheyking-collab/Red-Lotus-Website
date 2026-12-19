@@ -107,7 +107,7 @@
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/nachtmarkt.css?v=2">
 <link rel="stylesheet" href="css/preisrechner.css?v=3">
-<link rel="stylesheet" href="css/food-karussell.css?v=5">
+<link rel="stylesheet" href="css/food-karussell.css?v=6">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -205,8 +205,9 @@
           <legend><span class="calc-n">3</span> Gerichte</legend>
           <div class="calc-wahl" id="calcWahl" aria-live="polite"></div>
           <div class="calc-katalog" id="calcKatalog" hidden>
-            <button type="button" class="calc-katalog-btn" id="calcKatalogBtn" aria-expanded="false" aria-controls="calcKarussell">Gerichte mit Fotos ansehen</button>
-            <div class="fk fk--rechner" id="calcKarussell" data-fk data-img-base="img/gerichte/freigestellt/" data-start="curry" data-only="Grünes Thai Curry|Gelbes Thai Curry|Panang Thai Curry|Massaman Thai Curry|Nepalesisches Pilzcurry|Java Curry|Pad Thai|Yakisoba|Kimchi Udonnudeln|Ma Yi Shang Shu|Orange Chicken|Hoisin Chicken|Chicken Manchurian|Pork Adobo|Creamy Cajun Chicken|Korean Loaded Fries|Pineapple Fried Rice|Veggie Bowl Hanoi|Vietnamesische Sommerrollen|Mango Sticky Rice" hidden></div>
+            <div class="fk fk--rechner" id="calcKarussell" data-fk data-img-base="img/gerichte/freigestellt/" data-start="curry" data-only="Grünes Thai Curry|Gelbes Thai Curry|Panang Thai Curry|Massaman Thai Curry|Nepalesisches Pilzcurry|Java Curry|Pad Thai|Yakisoba|Kimchi Udonnudeln|Ma Yi Shang Shu|Orange Chicken|Hoisin Chicken|Chicken Manchurian|Pork Adobo|Creamy Cajun Chicken|Korean Loaded Fries|Pineapple Fried Rice|Veggie Bowl Hanoi|Vietnamesische Sommerrollen|Mango Sticky Rice"></div>
+            <div class="calc-auswahl" id="calcAuswahl" aria-live="polite"></div>
+            <button type="button" class="calc-katalog-btn" id="calcKatalogBtn" aria-expanded="false" aria-controls="calcWahl">Alle Gerichte als Liste anzeigen</button>
           </div>
           <div class="calc-checks" id="calcAndereWrap" hidden>
             <label class="calc-check"><input type="checkbox" id="calcAndere"> <span>Andere Gerichte anfragen <small>aus unserer Speisekarte – nach Absprache</small></span></label>
@@ -1131,11 +1132,26 @@
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const EXTRA = { 'Vietnamesische Sommerrollen': ['calcVorspeise', 'Als Vorspeise für alle Gäste'], 'Mango Sticky Rice': ['calcDessert', 'Als Dessert für alle Gäste'] };
   let aktuell = null, slot = null;
+  // Standard: Karussell zum Auswählen, die lange Liste ist eingeklappt (Felix, 19.12.2026)
+  wahl.classList.add('calc-wahl--kompakt');
   btn.addEventListener('click', () => {
-    const auf = fk.hidden;
-    fk.hidden = !auf; btn.setAttribute('aria-expanded', String(auf));
-    btn.textContent = auf ? 'Fotos ausblenden' : 'Gerichte mit Fotos ansehen';
-    if (auf) fk.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const liste = wahl.classList.toggle('calc-wahl--kompakt') === false;
+    btn.setAttribute('aria-expanded', String(liste));
+    btn.textContent = liste ? 'Liste wieder einklappen' : 'Alle Gerichte als Liste anzeigen';
+  });
+  function zusammenfassung() {
+    const an = [...wahl.querySelectorAll('.calc-chip[aria-pressed="true"]')];
+    const ziel = $('calcAuswahl'); if (!ziel) return;
+    if (!an.length) { ziel.innerHTML = '<p class="calc-auswahl-leer">Noch nichts gewählt – wischt durch die Gerichte und tippt auf eine Variante. Ohne Auswahl beraten wir euch gern.</p>'; return; }
+    ziel.innerHTML = '<p class="calc-auswahl-titel">Eure Auswahl:</p><div class="calc-auswahl-liste">' + an.map((c) => {
+      const [g, v] = c.dataset.gericht.split('|');
+      return `<button type="button" class="calc-auswahl-item" data-key="${esc(c.dataset.gericht)}" aria-label="${esc(g)}${v ? ' mit ' + esc(v) : ''} entfernen">${esc(g)}${v ? ` <small>${esc(v)}</small>` : ''} <span aria-hidden="true">×</span></button>`;
+    }).join('') + '</div>';
+  }
+  $('calcAuswahl').addEventListener('click', (e) => {
+    const b = e.target.closest('.calc-auswahl-item'); if (!b) return;
+    const chip = [...wahl.querySelectorAll('.calc-chip')].find((c) => c.dataset.gericht === b.dataset.key);
+    if (chip) chip.click();
   });
   function chipsFuer(name) { return [...wahl.querySelectorAll('.calc-chip')].filter((c) => (c.dataset.gericht || '').split('|')[0] === name); }
   function aktionen() {
@@ -1161,7 +1177,7 @@
     const chip = [...wahl.querySelectorAll('.calc-chip')].find((c) => c.dataset.gericht === b.dataset.key);
     if (chip && !chip.disabled) chip.click();
   });
-  function sync() { box.hidden = !wahl.querySelector('.calc-wahl-gruppe'); aktionen(); }
+  function sync() { box.hidden = !wahl.querySelector('.calc-wahl-gruppe'); aktionen(); zusammenfassung(); }
   new MutationObserver(sync).observe(wahl, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'disabled'] });
   ['calcVorspeise', 'calcDessert'].forEach((id) => { const cb = $(id); if (cb) cb.addEventListener('change', aktionen); });
   sync();

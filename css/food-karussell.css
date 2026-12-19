@@ -62,3 +62,14 @@
 .calc-katalog-btn:hover{background:rgba(255,198,109,.16)}
 .fk--rechner{margin-top:18px;padding:18px 8px 22px;border-radius:20px;background:#170e0c;border:1px solid rgba(246,236,220,.1)}
 .fk[hidden]{display:none}
+
+/* Preisrechner: Karussell als Hauptauswahl, Liste eingeklappt */
+.calc-wahl--kompakt .calc-wahl-gruppe,.calc-wahl--kompakt #calcVeggieInfo~.calc-wahl-gruppe{display:none}
+.calc-auswahl{margin:14px 0 10px}
+.calc-auswahl-titel{margin:0 0 8px;font-weight:700}
+.calc-auswahl-leer{margin:0;color:var(--muted,#cdbfae);font-size:15px}
+.calc-auswahl-liste{display:flex;flex-wrap:wrap;gap:8px}
+.calc-auswahl-item{appearance:none;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:999px;border:0;background:#ffc66d;color:#1d1512;font:600 15px/1.2 "Inter Tight",system-ui,sans-serif}
+.calc-auswahl-item small{font-weight:500;opacity:.8}
+.calc-auswahl-item span{margin-left:6px;font-size:18px;line-height:1}
+.calc-auswahl-item:focus-visible{outline:2px solid #ffc66d;outline-offset:3px}
