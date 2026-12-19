@@ -321,3 +321,23 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
   .anlaesse a{grid-template-columns:84px minmax(0,1fr) auto}
   .anlaesse span{font-size:15px}
 }
+
+/* ── Benutzerfreundlichkeit Handy (19.12.2026) ── */
+.mobile-nav__group{margin:18px 0 0;padding-bottom:4px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.mobile-nav__group:first-child{margin-top:6px}
+@media (max-width:1100px){
+  /* größere Tippflächen für kleine Links */
+  .foot li a,.legal a,.crumb a,.slip__foot a,.plan-dish a,.plans-more a,.board a,.fine2 a{display:inline-block;padding-block:10px;min-height:44px}
+}
+@media (max-width:560px){
+  /* lange Blöcke als wischbare Reihe statt untereinander */
+  .trucks,.formats{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad,20px);overscroll-behavior-x:contain;margin-inline:calc(var(--pad,20px)*-1);padding:4px var(--pad,20px) 14px;scrollbar-width:none}
+  .trucks::-webkit-scrollbar,.formats::-webkit-scrollbar{display:none}
+  .truck,.format{scroll-snap-align:start}
+  .truck:nth-child(2) .polaroid{width:auto;justify-self:stretch}
+  .truck h3{font-size:24px}
+  .steps{margin-top:56px;gap:20px}
+  .steps li{padding-top:14px}
+  .steps li::before{font-size:40px;margin-bottom:6px}
+  .steps h3{font-size:20px}
+}
