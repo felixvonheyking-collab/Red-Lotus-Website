@@ -5,44 +5,44 @@
   "use strict";
 
   /* ---------- Zutaten: echte Foto-Ausschnitte aus unseren Gerichtfotos (img/gerichte/zutaten/) ---------- */
-  const ING_FILES = ["orange","orange-2","limette","limette-spalte","chili","chili-2","paprika","paprika-2","brokkoli","brokkoli-2","brokkoli-3","mango","mango-2"];
+  const ING_FILES = ["tomate","tomate-2","tomate-3","knoblauch","knoblauch-2","edamame","edamame-2","chili","chili-2","chili-3","kraut","kraut-2","kraut-3","limette","limette-spalte","orange","orange-2","mango","mango-2","paprika","brokkoli","brokkoli-2"];
 
   /* ---------- Gerichte (Texte von der Speisekarte) ---------- */
   const DISHES = {
     reis: [
-      {name:"Orange Chicken", img:"orange-chicken.webp", tags:["vegetarisch möglich"], desc:"In fruchtig süß-saurer Orangensoße gebratenes Wokgemüse aus Brokkoli, Paprika und Karotten. Dazu knuspriges Hähnchen oder Crispy Tofu.", ing:["orange","orange-2","brokkoli","paprika","orange","brokkoli-3"]},
-      {name:"Hoisin Chicken", img:"hoisin-chicken.webp", tags:["vegan möglich","enthält Cashewnüsse"], desc:"Knackiges Wokgemüse aus Brokkoli, Paprika und Zwiebeln mit gerösteten Cashewnüssen in aromatischer Hoisinsauce. Mit knusprigem Hähnchen oder Crispy Tofu.", ing:["brokkoli","paprika-2","brokkoli-2","paprika","brokkoli-3","chili"]},
-      {name:"Chicken Manchurian", img:"chicken-manchurian.webp", tags:["vegetarisch möglich","mild würzig"], desc:"Würziges Fried Chicken mit knackiger Paprika in süß-säuerlicher Soße. Vegetarisch mit frittierten Blumenkohlröschen.", ing:["paprika","chili","paprika-2","chili-2","paprika","chili"]},
-      {name:"Pineapple Fried Rice", img:"pineapple-fried-rice.webp", tags:["vegan möglich"], desc:"Jasmin-Curryreis mit Karotte, Frühlingszwiebeln, Ananas und Gurke, dazu ein Spritzer Limette. Mit Hähnchen oder Crispy Tofu.", ing:["limette-spalte","limette","chili","limette-spalte","paprika","chili-2"]},
-      {name:"Veggie Bowl Hanoi", img:"veggie-bowl-hanoi.webp", tags:["vegan","enthält Erdnüsse"], desc:"Jasminreis mit veganen 5-Spice-Hackbällchen, frischen Kräutern, Erdnuss-Sesamsoße, Hoisinsoße, Karotte, Edamame, Radieschen, Gurke und Pickles.", ing:["limette","limette-spalte","chili","limette","brokkoli-3","chili-2"]},
-      {name:"Creamy Cajun Chicken", img:"creamy-cajun-chicken.webp", tags:["vegetarisch möglich","feurig scharf"], desc:"Hähnchen in Kokosmilch mit Cajun-Gewürzen, Kaffirlimettenblättern, Spinat und Cherrytomaten. Dazu Jasminreis.", ing:["chili","chili-2","paprika","limette-spalte","chili","paprika-2"]},
-      {name:"Pork Adobo", img:"pork-adobo.webp", tags:["würzig aromatisch"], desc:"Philippinischer Klassiker: in Sojasoße und Essig geschmorter Schweinenacken mit Kartoffeln und Zwiebeln. Dazu Jasminreis.", ing:["chili-2","paprika","chili","paprika-2","chili-2","chili"]}
+      {name:"Orange Chicken", img:"orange-chicken.webp", tags:["vegetarisch möglich"], desc:"In fruchtig süß-saurer Orangensoße gebratenes Wokgemüse aus Brokkoli, Paprika und Karotten. Dazu knuspriges Hähnchen oder Crispy Tofu.", ing:["orange","orange-2","brokkoli","paprika","kraut","orange"]},
+      {name:"Hoisin Chicken", img:"hoisin-chicken.webp", tags:["vegan möglich","enthält Cashewnüsse"], desc:"Knackiges Wokgemüse aus Brokkoli, Paprika und Zwiebeln mit gerösteten Cashewnüssen in aromatischer Hoisinsauce. Mit knusprigem Hähnchen oder Crispy Tofu.", ing:["brokkoli","paprika","chili","kraut-2","brokkoli-2","knoblauch"]},
+      {name:"Chicken Manchurian", img:"chicken-manchurian.webp", tags:["vegetarisch möglich","mild würzig"], desc:"Würziges Fried Chicken mit knackiger Paprika in süß-säuerlicher Soße. Vegetarisch mit frittierten Blumenkohlröschen.", ing:["paprika","chili","knoblauch","kraut","chili-2","paprika"]},
+      {name:"Pineapple Fried Rice", img:"pineapple-fried-rice.webp", tags:["vegan möglich"], desc:"Jasmin-Curryreis mit Karotte, Frühlingszwiebeln, Ananas und Gurke, dazu ein Spritzer Limette. Mit Hähnchen oder Crispy Tofu.", ing:["limette-spalte","kraut","chili-2","limette","kraut-2","chili"]},
+      {name:"Veggie Bowl Hanoi", img:"veggie-bowl-hanoi.webp", tags:["vegan","enthält Erdnüsse"], desc:"Jasminreis mit veganen 5-Spice-Hackbällchen, frischen Kräutern, Erdnuss-Sesamsoße, Hoisinsoße, Karotte, Edamame, Radieschen, Gurke und Pickles.", ing:["limette","edamame","kraut","edamame-2","limette-spalte","chili-3"]},
+      {name:"Creamy Cajun Chicken", img:"creamy-cajun-chicken.webp", tags:["vegetarisch möglich","feurig scharf"], desc:"Hähnchen in Kokosmilch mit Cajun-Gewürzen, Kaffirlimettenblättern, Spinat und Cherrytomaten. Dazu Jasminreis.", ing:["tomate","chili","kraut","tomate-2","knoblauch","chili-2"]},
+      {name:"Pork Adobo", img:"pork-adobo.webp", tags:["würzig aromatisch"], desc:"Philippinischer Klassiker: in Sojasoße und Essig geschmorter Schweinenacken mit Kartoffeln und Zwiebeln. Dazu Jasminreis.", ing:["knoblauch","knoblauch-2","chili","kraut","knoblauch","chili-3"]}
     ],
     curry: [
-      {name:"Grünes Thai Curry", img:"gruenes-thai-curry.webp", tags:["vegan möglich","feurig"], desc:"Feuriges Thai Curry mit Zucchini, grünen Bohnen und Karotten. Mit Hähnchen oder vegan mit Süßkartoffeln.", ing:["chili","limette","brokkoli-2","chili-2","limette-spalte","chili"]},
-      {name:"Gelbes Thai Curry", img:"gelbes-thai-curry.webp", tags:["vegan möglich","mild"], desc:"Mildes südthailändisches Curry mit Kartoffeln, Zwiebeln und Karotten. Mit Hähnchen oder Süßkartoffeln.", ing:["limette-spalte","chili-2","limette","paprika","limette-spalte","chili"]},
-      {name:"Panang Thai Curry", img:"panang-thai-curry.webp", tags:["vegan möglich","pikant"], desc:"Pikantes Curry mit grünen Bohnen, Karotten, Brokkoli und Kaffirlimettenblättern.", ing:["brokkoli","chili","brokkoli-2","limette","brokkoli-3","chili-2"]},
-      {name:"Massaman Thai Curry", img:"massaman-thai-curry.webp", tags:["vegan möglich"], desc:"Würziges, leicht pikantes Curry mit Kokosmilch, Kartoffeln, Zwiebeln und Karotten.", ing:["chili-2","limette-spalte","paprika","chili","limette","paprika-2"]},
-      {name:"Nepalesisches Pilzcurry", img:"nepalesisches-pilzcurry.webp", tags:["vegan möglich","mild"], desc:"Mildes, fein gewürztes Curry mit Champignons, Erbsen und Tomatenstücken.", ing:["chili","limette-spalte","paprika","chili-2","limette","paprika-2"]},
-      {name:"Java Curry", img:"java-curry.webp", tags:["vegan möglich","cremig"], desc:"Kichererbsencurry mit Jasminreis, Limettenschnitz und frischem Koriander. Leicht, aber mit Charakter.", ing:["limette-spalte","limette","chili","limette-spalte","chili-2","limette"]}
+      {name:"Grünes Thai Curry", img:"gruenes-thai-curry.webp", tags:["vegan möglich","feurig"], desc:"Feuriges Thai Curry mit Zucchini, grünen Bohnen und Karotten. Mit Hähnchen oder vegan mit Süßkartoffeln.", ing:["chili","limette-spalte","kraut","chili-2","limette","kraut-2"]},
+      {name:"Gelbes Thai Curry", img:"gelbes-thai-curry.webp", tags:["vegan möglich","mild"], desc:"Mildes südthailändisches Curry mit Kartoffeln, Zwiebeln und Karotten. Mit Hähnchen oder Süßkartoffeln.", ing:["limette-spalte","kraut","chili-2","limette","kraut-3","chili"]},
+      {name:"Panang Thai Curry", img:"panang-thai-curry.webp", tags:["vegan möglich","pikant"], desc:"Pikantes Curry mit grünen Bohnen, Karotten, Brokkoli und Kaffirlimettenblättern.", ing:["brokkoli","chili","kraut","limette-spalte","chili-3","kraut-2"]},
+      {name:"Massaman Thai Curry", img:"massaman-thai-curry.webp", tags:["vegan möglich"], desc:"Würziges, leicht pikantes Curry mit Kokosmilch, Kartoffeln, Zwiebeln und Karotten.", ing:["chili-2","kraut","limette-spalte","chili","knoblauch","kraut-3"]},
+      {name:"Nepalesisches Pilzcurry", img:"nepalesisches-pilzcurry.webp", tags:["vegan möglich","mild"], desc:"Mildes, fein gewürztes Curry mit Champignons, Erbsen und Tomatenstücken.", ing:["tomate","kraut","knoblauch","tomate-2","chili","kraut-2"]},
+      {name:"Java Curry", img:"java-curry.webp", tags:["vegan möglich","cremig"], desc:"Kichererbsencurry mit Jasminreis, Limettenschnitz und frischem Koriander. Leicht, aber mit Charakter.", ing:["limette-spalte","kraut","limette","kraut-2","chili","limette-spalte"]}
     ],
     nudeln: [
-      {name:"Pad Thai", img:"pad-thai.webp", tags:["vegetarisch möglich","enthält Ei"], desc:"Reisbandnudeln in Pearls Pad-Thai-Sauce mit Karotte, Frühlingszwiebeln und Ei. Mit Hähnchen oder Crispy Tofu.", ing:["limette","chili","limette-spalte","chili-2","limette","chili"]},
-      {name:"Yakisoba", img:"yakisoba.webp", tags:["vegan möglich"], desc:"In Ingwer und Knoblauch gebratene Ramennudeln mit Spitzkohl, Frühlingszwiebeln und Karotte.", ing:["brokkoli-3","chili-2","paprika","brokkoli","chili","paprika-2"]},
-      {name:"Kimchi Udonnudeln", img:"kimchi-bacon-udon.webp", tags:["vegetarisch möglich","feurig scharf"], desc:"Udonnudeln in Gochujang-Soße mit Kimchi, Frühlingszwiebeln, Nori und Spitzkohlsalat.", ing:["chili","chili-2","paprika","chili","paprika-2","chili-2"]},
-      {name:"Ma Yi Shang Shu", img:"ma-yi-shang-shu.webp", tags:["vegan möglich","pikant"], desc:"Glasnudeln mit Doubanjiang, Paprika und Frühlingszwiebeln, dazu Gurke und Sichuan-Chiliöl.", ing:["chili","paprika","chili-2","paprika-2","chili","paprika"]}
+      {name:"Pad Thai", img:"pad-thai.webp", tags:["vegetarisch möglich","enthält Ei"], desc:"Reisbandnudeln in Pearls Pad-Thai-Sauce mit Karotte, Frühlingszwiebeln und Ei. Mit Hähnchen oder Crispy Tofu.", ing:["limette","chili","kraut","limette-spalte","chili-2","knoblauch"]},
+      {name:"Yakisoba", img:"yakisoba.webp", tags:["vegan möglich"], desc:"In Ingwer und Knoblauch gebratene Ramennudeln mit Spitzkohl, Frühlingszwiebeln und Karotte.", ing:["knoblauch","kraut","chili","knoblauch-2","kraut-2","chili-2"]},
+      {name:"Kimchi Udonnudeln", img:"kimchi-bacon-udon.webp", tags:["vegetarisch möglich","feurig scharf"], desc:"Udonnudeln in Gochujang-Soße mit Kimchi, Frühlingszwiebeln, Nori und Spitzkohlsalat.", ing:["chili","chili-2","knoblauch","chili-3","kraut","knoblauch-2"]},
+      {name:"Ma Yi Shang Shu", img:"ma-yi-shang-shu.webp", tags:["vegan möglich","pikant"], desc:"Glasnudeln mit Doubanjiang, Paprika und Frühlingszwiebeln, dazu Gurke und Sichuan-Chiliöl.", ing:["chili","chili-2","kraut","chili-3","knoblauch","chili"]}
     ],
     salate: [
-      {name:"Thailändischer Glasnudelsalat", img:"thailaendischer-glasnudelsalat.webp", tags:["vegan möglich"], desc:"Erfrischender Salat mit Glasnudeln, Rotkohl, Karottenstreifen, Paprika, Frühlingszwiebeln, frischer Minze und Koriander. Mit gebratenem Hähnchen oder Crispy Tofu.", ing:["limette","chili","paprika","limette-spalte","chili-2","paprika-2"]},
-      {name:"Soba Nudelsalat", img:"soba-nudelsalat.webp", tags:["vegan möglich","kräftig mit Knoblauch"], desc:"Japanische Buchweizennudeln mit Karottenstreifen, Tomaten, Gurken und Edamame in Ponzudressing. Mit Hähnchen oder Crispy Tofu.", ing:["limette-spalte","chili-2","limette","paprika","chili","limette-spalte"]},
-      {name:"Ramennudelsalat mit Sesamdressing", img:"ramennudelsalat.webp", tags:["vegetarisch möglich"], desc:"Ramennudeln in Sesamdressing mit Rotkohl, Salat, Karottenstreifen, Tomaten und Gurken. Mit Hähnchen oder Crispy Tofu, auf Wunsch mit Ei.", ing:["paprika","limette","chili-2","paprika-2","limette-spalte","chili"]},
-      {name:"Bun Bun Salat", img:"bun-bun-salat.webp", tags:["vegan möglich","mild würzig"], desc:"Reisnudeln mit Karottenstreifen, Babyspinat, Cocktailtomaten, Gurken, roten Zwiebeln und Minze. Mit gezupfter Hähnchenbrust oder veganem Hack.", ing:["limette","limette-spalte","chili","paprika","limette","chili-2"]},
-      {name:"Indonesische Glasnudelsuppe", img:"indonesische-glasnudelsuppe.webp", tags:["pikant"], desc:"Pikante Hühnersuppe mit gezupftem Hähnchenfleisch, Champignons, Paprika, Mu-Err-Pilzen und Glasnudeln.", ing:["chili","paprika","chili-2","paprika-2","chili","limette-spalte"]}
+      {name:"Thailändischer Glasnudelsalat", img:"thailaendischer-glasnudelsalat.webp", tags:["vegan möglich"], desc:"Erfrischender Salat mit Glasnudeln, Rotkohl, Karottenstreifen, Paprika, Frühlingszwiebeln, frischer Minze und Koriander. Mit gebratenem Hähnchen oder Crispy Tofu.", ing:["kraut","limette-spalte","chili","kraut-2","paprika","kraut-3"]},
+      {name:"Soba Nudelsalat", img:"soba-nudelsalat.webp", tags:["vegan möglich","kräftig mit Knoblauch"], desc:"Japanische Buchweizennudeln mit Karottenstreifen, Tomaten, Gurken und Edamame in Ponzudressing. Mit Hähnchen oder Crispy Tofu.", ing:["tomate","edamame","knoblauch","tomate-2","edamame-2","tomate-3"]},
+      {name:"Ramennudelsalat mit Sesamdressing", img:"ramennudelsalat.webp", tags:["vegetarisch möglich"], desc:"Ramennudeln in Sesamdressing mit Rotkohl, Salat, Karottenstreifen, Tomaten und Gurken. Mit Hähnchen oder Crispy Tofu, auf Wunsch mit Ei.", ing:["tomate","kraut","tomate-2","kraut-2","limette-spalte","tomate-3"]},
+      {name:"Bun Bun Salat", img:"bun-bun-salat.webp", tags:["vegan möglich","mild würzig"], desc:"Reisnudeln mit Karottenstreifen, Babyspinat, Cocktailtomaten, Gurken, roten Zwiebeln und Minze. Mit gezupfter Hähnchenbrust oder veganem Hack.", ing:["kraut","tomate","limette","kraut-2","tomate-2","limette-spalte"]},
+      {name:"Indonesische Glasnudelsuppe", img:"indonesische-glasnudelsuppe.webp", tags:["pikant"], desc:"Pikante Hühnersuppe mit gezupftem Hähnchenfleisch, Champignons, Paprika, Mu-Err-Pilzen und Glasnudeln.", ing:["kraut","chili","kraut-2","chili-2","knoblauch","kraut-3"]}
     ],
     snacks: [
-      {name:"Mango Sticky Rice", img:"mango-sticky-rice.webp", tags:["Dessert","vegan"], desc:"Das bekannteste thailändische Dessert: selbstgemachter Sticky Rice mit süß-salziger Kokossoße und Flugmango. Nicht zu süß.", ing:["mango","mango-2","mango","limette-spalte","mango-2","mango"]},
-      {name:"Vietnamesische Sommerrollen", img:"sommerrollen.webp", tags:["vegan","enthält Erdnüsse"], desc:"In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.", ing:["limette","chili","limette-spalte","paprika","chili-2","limette"]},
-      {name:"Korean Loaded Fries", img:"korean-loaded-fries.webp", tags:["mit Rinderhack"], desc:"Fries mit koreanisch gewürztem Rinderhack, selbstgemachter Cheddarsoße, Gochujang-Mayo und Pickles. Koriander und Chili optional.", ing:["chili","chili-2","paprika","chili","limette-spalte","chili-2"]}
+      {name:"Mango Sticky Rice", img:"mango-sticky-rice.webp", tags:["Dessert","vegan"], desc:"Das bekannteste thailändische Dessert: selbstgemachter Sticky Rice mit süß-salziger Kokossoße und Flugmango. Nicht zu süß.", ing:["mango","mango-2","limette","mango","kraut","mango-2"]},
+      {name:"Vietnamesische Sommerrollen", img:"sommerrollen.webp", tags:["vegan","enthält Erdnüsse"], desc:"In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.", ing:["kraut","limette","chili","kraut-2","limette-spalte","kraut-3"]},
+      {name:"Korean Loaded Fries", img:"korean-loaded-fries.webp", tags:["mit Rinderhack"], desc:"Fries mit koreanisch gewürztem Rinderhack, selbstgemachter Cheddarsoße, Gochujang-Mayo und Pickles. Koriander und Chili optional.", ing:["kraut","chili","kraut-2","chili-2","kraut-3","chili-3"]}
     ]
   };
   const CAT_LABEL = {reis:"Reisgerichte", curry:"Currys", nudeln:"Nudelgerichte", salate:"Suppen & Salate", snacks:"Süßes & Snacks"};
@@ -91,12 +91,12 @@
       return d.ing.map((k,i)=>{
         const el = document.createElement("img");
         el.className = "fk-ing"; el.alt = ""; el.decoding = "async"; el.draggable = false;
-        el.src = ingBase + (ING_FILES.includes(k) ? k : "chili") + ".webp";
+        el.src = ingBase + (ING_FILES.includes(k) ? k : "kraut") + ".webp";
         orbit.appendChild(el);
         const far = i % 3 === 2;                        // jedes dritte Teil liegt "hinten": kleiner, weicher
         if(far) el.classList.add("is-far");
         const a = (i/n)*Math.PI*2 + (Math.random()-.5)*0.35;
-        return { el, a, far, ring: (far ? 0.9 : 0.8) + Math.random()*0.08, size: far ? 0.075 + Math.random()*0.02 : 0.11 + Math.random()*0.04,
+        return { el, a, far, ring: (far ? 0.9 : 0.8) + Math.random()*0.08, size: far ? 0.085 + Math.random()*0.02 : 0.13 + Math.random()*0.05,
                  spin: (Math.random()-.5)*0.6, rot: Math.random()*360, bob: Math.random()*6.28,
                  t: phase === "in" ? 0 : 1, state: phase, speed: (far ? 0.05 : 0.08) + Math.random()*0.04 };
       });
