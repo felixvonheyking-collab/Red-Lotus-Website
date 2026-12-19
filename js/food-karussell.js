@@ -32,13 +32,20 @@
       {name:"Kimchi Udonnudeln", img:"kimchi-bacon-udon.webp", tags:["vegetarisch möglich","feurig scharf"], desc:"Udonnudeln in Gochujang-Soße mit Kimchi, Frühlingszwiebeln, Nori und Spitzkohlsalat.", ing:["chili","chili-2","paprika","chili","paprika-2","chili-2"]},
       {name:"Ma Yi Shang Shu", img:"ma-yi-shang-shu.webp", tags:["vegan möglich","pikant"], desc:"Glasnudeln mit Doubanjiang, Paprika und Frühlingszwiebeln, dazu Gurke und Sichuan-Chiliöl.", ing:["chili","paprika","chili-2","paprika-2","chili","paprika"]}
     ],
+    salate: [
+      {name:"Thailändischer Glasnudelsalat", img:"thailaendischer-glasnudelsalat.webp", tags:["vegan möglich"], desc:"Erfrischender Salat mit Glasnudeln, Rotkohl, Karottenstreifen, Paprika, Frühlingszwiebeln, frischer Minze und Koriander. Mit gebratenem Hähnchen oder Crispy Tofu.", ing:["limette","chili","paprika","limette-spalte","chili-2","paprika-2"]},
+      {name:"Soba Nudelsalat", img:"soba-nudelsalat.webp", tags:["vegan möglich","kräftig mit Knoblauch"], desc:"Japanische Buchweizennudeln mit Karottenstreifen, Tomaten, Gurken und Edamame in Ponzudressing. Mit Hähnchen oder Crispy Tofu.", ing:["limette-spalte","chili-2","limette","paprika","chili","limette-spalte"]},
+      {name:"Ramennudelsalat mit Sesamdressing", img:"ramennudelsalat.webp", tags:["vegetarisch möglich"], desc:"Ramennudeln in Sesamdressing mit Rotkohl, Salat, Karottenstreifen, Tomaten und Gurken. Mit Hähnchen oder Crispy Tofu, auf Wunsch mit Ei.", ing:["paprika","limette","chili-2","paprika-2","limette-spalte","chili"]},
+      {name:"Bun Bun Salat", img:"bun-bun-salat.webp", tags:["vegan möglich","mild würzig"], desc:"Reisnudeln mit Karottenstreifen, Babyspinat, Cocktailtomaten, Gurken, roten Zwiebeln und Minze. Mit gezupfter Hähnchenbrust oder veganem Hack.", ing:["limette","limette-spalte","chili","paprika","limette","chili-2"]},
+      {name:"Indonesische Glasnudelsuppe", img:"indonesische-glasnudelsuppe.webp", tags:["pikant"], desc:"Pikante Hühnersuppe mit gezupftem Hähnchenfleisch, Champignons, Paprika, Mu-Err-Pilzen und Glasnudeln.", ing:["chili","paprika","chili-2","paprika-2","chili","limette-spalte"]}
+    ],
     snacks: [
       {name:"Mango Sticky Rice", img:"mango-sticky-rice.webp", tags:["Dessert","vegan"], desc:"Das bekannteste thailändische Dessert: selbstgemachter Sticky Rice mit süß-salziger Kokossoße und Flugmango. Nicht zu süß.", ing:["mango","mango-2","mango","limette-spalte","mango-2","mango"]},
       {name:"Vietnamesische Sommerrollen", img:"sommerrollen.webp", tags:["vegan","enthält Erdnüsse"], desc:"In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.", ing:["limette","chili","limette-spalte","paprika","chili-2","limette"]},
       {name:"Korean Loaded Fries", img:"korean-loaded-fries.webp", tags:["mit Rinderhack"], desc:"Fries mit koreanisch gewürztem Rinderhack, selbstgemachter Cheddarsoße, Gochujang-Mayo und Pickles. Koriander und Chili optional.", ing:["chili","chili-2","paprika","chili","limette-spalte","chili-2"]}
     ]
   };
-  const CAT_LABEL = {reis:"Reisgerichte", curry:"Currys", nudeln:"Nudelgerichte", snacks:"Süßes & Snacks"};
+  const CAT_LABEL = {reis:"Reisgerichte", curry:"Currys", nudeln:"Nudelgerichte", salate:"Suppen & Salate", snacks:"Süßes & Snacks"};
 
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

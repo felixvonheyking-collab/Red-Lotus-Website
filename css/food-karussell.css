@@ -41,7 +41,7 @@
 .fk-dot{appearance:none;border:0;padding:0;width:9px;height:9px;border-radius:50%;background:rgba(246,236,220,.28);cursor:pointer;transition:width .25s,background .25s}
 .fk-dot[aria-current="true"]{width:26px;border-radius:999px;background:var(--fk-amber)}
 
-@media (max-width:520px){.fk-nav{width:40px;height:40px;font-size:26px}.fk-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:360px}.fk-tab{padding:12px 10px;font-size:14px}}
+@media (max-width:520px){.fk-nav{width:40px;height:40px;font-size:26px}.fk-tabs{display:flex;flex-wrap:wrap;justify-content:center;width:100%;max-width:380px}.fk-tab{padding:12px 10px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.fk-plate,.fk-track{transition:none}}
 .fk-more{margin-top:28px;text-align:center}
 .fk-more a{display:inline-block;padding-block:4px;color:#ffc66d;font-weight:700;text-underline-offset:4px}
