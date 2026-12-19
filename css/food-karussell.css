@@ -1,0 +1,48 @@
+/* Red Lotus – Food-Karussell. Nachtmarkt-Farben, eigenständig nutzbar. */
+.fk{--fk-ink:#f6ecdc;--fk-mute:#cdbfae;--fk-amber:#ffc66d;--fk-red:#c84148;--fk-line:rgba(246,236,220,.14);
+  position:relative;max-width:760px;margin:0 auto;color:var(--fk-ink);font-family:"Inter Tight",system-ui,sans-serif;text-align:center}
+.fk-tabs{display:inline-flex;gap:6px;padding:6px;border:1px solid var(--fk-line);border-radius:999px;background:rgba(0,0,0,.25);margin-bottom:18px}
+.fk-tab{appearance:none;border:0;background:transparent;color:var(--fk-mute);font:600 15px/1 "Inter Tight",system-ui,sans-serif;padding:12px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.fk-tab[aria-selected="true"]{background:var(--fk-amber);color:#1d1512}
+.fk-tab:focus-visible,.fk-nav:focus-visible,.fk-dot:focus-visible,.fk-stage:focus-visible{outline:2px solid var(--fk-amber);outline-offset:3px}
+
+.fk-stage{position:relative;width:min(100%,560px);aspect-ratio:1/1;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:24px}
+.fk-stage:active{cursor:grabbing}
+.fk-stage::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(255,198,109,.22),rgba(200,65,72,.10) 55%,transparent 72%);filter:blur(8px);pointer-events:none}
+.fk-orbit{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:visible}
+.fk-ing{position:absolute;left:0;top:0;will-change:transform,opacity;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+.fk-ing svg{display:block;width:100%;height:100%}
+
+.fk-track{position:absolute;inset:0;z-index:2;transition:transform .25s ease-out}
+.fk-plate{position:absolute;top:50%;left:50%;margin:0;width:62%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+  box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 6px rgba(246,236,220,.06);
+  transition:transform .38s cubic-bezier(.3,.7,.2,1),opacity .38s,filter .38s}
+.fk-plate img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:scale(1.28)}
+.fk-plate.is-cur{transform:translate(-50%,-50%) scale(1) rotate(0);z-index:2}
+.fk-plate.is-prev{transform:translate(-128%,-50%) scale(.55) rotate(-25deg);opacity:.35;filter:blur(1px) saturate(.7)}
+.fk-plate.is-next{transform:translate(28%,-50%) scale(.55) rotate(25deg);opacity:.35;filter:blur(1px) saturate(.7)}
+.fk-track.go-next .is-cur{transform:translate(-150%,-50%) scale(.55) rotate(-120deg);opacity:.35}
+.fk-track.go-next .is-next{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;filter:none}
+.fk-track.go-next .is-prev{opacity:0}
+.fk-track.go-prev .is-cur{transform:translate(50%,-50%) scale(.55) rotate(120deg);opacity:.35}
+.fk-track.go-prev .is-prev{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;filter:none}
+.fk-track.go-prev .is-next{opacity:0}
+
+.fk-nav{position:absolute;top:50%;z-index:4;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--fk-line);
+  background:rgba(23,14,12,.75);color:var(--fk-ink);font:400 30px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding-bottom:4px}
+.fk-nav:hover{background:var(--fk-red);border-color:var(--fk-red)}
+.fk-prev{left:0}.fk-next{right:0}
+
+.fk-info{min-height:150px;padding:6px 16px 0}
+.fk-name{font-family:"Bricolage",sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,40px);letter-spacing:-.03em;line-height:1.05;margin:4px 0 10px}
+.fk-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.fk-tags span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--fk-line);color:var(--fk-amber)}
+.fk-desc{max-width:52ch;margin:0 auto;color:var(--fk-mute);font-size:16px;line-height:1.55}
+.fk-dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.fk-dot{appearance:none;border:0;padding:0;width:9px;height:9px;border-radius:50%;background:rgba(246,236,220,.28);cursor:pointer;transition:width .25s,background .25s}
+.fk-dot[aria-current="true"]{width:26px;border-radius:999px;background:var(--fk-amber)}
+
+@media (max-width:520px){.fk-nav{width:40px;height:40px;font-size:26px}.fk-tab{padding:11px 13px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.fk-plate,.fk-track{transition:none}}
+.fk-more{margin-top:28px;text-align:center}
+.fk-more a{display:inline-block;padding-block:4px;color:#ffc66d;font-weight:700;text-underline-offset:4px}
