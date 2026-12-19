@@ -53,12 +53,17 @@
   function init(root){
     const base = root.getAttribute("data-img-base") || "img/gerichte/freigestellt/";
     const ingBase = root.getAttribute("data-ing-base") || "img/gerichte/zutaten/";
-    let cat = root.getAttribute("data-start") || "curry";
+    // data-only="Name|Name|…": nur diese Gerichte zeigen (z. B. die Catering-Auswahl im Preisrechner)
+    const only = (root.getAttribute("data-only") || "").split("|").map(t=>t.trim()).filter(Boolean);
+    const data = {};
+    Object.keys(DISHES).forEach(k=>{ const l = only.length ? DISHES[k].filter(d=>only.includes(d.name)) : DISHES[k]; if(l.length) data[k] = l; });
+    const cats = Object.keys(CAT_LABEL).filter(k=>data[k]);
+    let cat = root.getAttribute("data-start"); if(!data[cat]) cat = cats[0];
     let idx = 0, busy = false;
 
     root.innerHTML = `
       <div class="fk-tabs" role="tablist" aria-label="Gerichte-Kategorie">
-        ${Object.keys(CAT_LABEL).map(k=>`<button type="button" role="tab" class="fk-tab" data-cat="${k}" aria-selected="${k===cat}">${CAT_LABEL[k]}</button>`).join("")}
+        ${cats.map(k=>`<button type="button" role="tab" class="fk-tab" data-cat="${k}" aria-selected="${k===cat}">${CAT_LABEL[k]}</button>`).join("")}
       </div>
       <div class="fk-stage" aria-roledescription="Karussell" aria-label="Gerichte">
         <div class="fk-orbit" aria-hidden="true"></div>
@@ -73,13 +78,14 @@
           orbit = root.querySelector(".fk-orbit"), info = root.querySelector(".fk-info"), dots = root.querySelector(".fk-dots");
 
     // Teller: vorheriger, aktueller, nächster
-    function list(){ return DISHES[cat]; }
+    function list(){ return data[cat]; }
     function at(i){ const l = list(); return l[(i % l.length + l.length) % l.length]; }
     function plate(d, cls){ return `<figure class="fk-plate ${cls}"><img src="${base+d.img}" alt="${esc(d.name)}" draggable="false" loading="lazy" decoding="async"></figure>`; }
     function drawTrack(){
       track.innerHTML = plate(at(idx-1),"is-prev") + plate(at(idx),"is-cur") + plate(at(idx+1),"is-next");
       const d = at(idx);
-      info.innerHTML = `<h3 class="fk-name">${esc(d.name)}</h3><div class="fk-tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p class="fk-desc">${esc(d.desc)}</p>`;
+      info.innerHTML = `<h3 class="fk-name">${esc(d.name)}</h3><div class="fk-tags">${d.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div><p class="fk-desc">${esc(d.desc)}</p><div class="fk-actions"></div>`;
+      root.dispatchEvent(new CustomEvent("fk:dish", {bubbles:true, detail:{name:d.name, actions: info.querySelector(".fk-actions")}}));
       dots.innerHTML = list().map((x,i)=>`<button type="button" class="fk-dot" aria-label="${esc(x.name)}" aria-current="${i===((idx%list().length)+list().length)%list().length}"></button>`).join("");
     }
 
@@ -104,6 +110,7 @@
     function swapIngredients(dir){
       parts.forEach(p=>{ p.state = "out"; p.t = 1; p.dir = dir; });
       parts = parts.concat(spawn(at(idx), "in"));
+      kick();
     }
     function frame(ts){
       const dt = Math.min(0.05, (ts - (last||ts))/1000); last = ts;
@@ -123,8 +130,10 @@
         p.el.style.cssText = `width:${s}px;height:${s}px;transform:translate(${x-s/2}px,${y-s/2}px) rotate(${p.rot}deg);opacity:${p.far ? e*0.75 : e}`;
         return true;
       });
-      if(!reduce) requestAnimationFrame(frame);
+      if(!reduce && visible) requestAnimationFrame(frame); else running = false;
     }
+    let visible = true, running = false;
+    function kick(){ if(!reduce && visible && !running){ running = true; last = 0; requestAnimationFrame(frame); } }
     function placeStatic(){
       measure(); last = 0;
       parts.forEach(p=>p.el.remove()); parts = spawn(at(idx), "idle");
@@ -173,8 +182,10 @@
     stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
 
     window.addEventListener("resize", measure);
+    if("ResizeObserver" in window) new ResizeObserver(()=>{ measure(); if(reduce) placeStatic(); }).observe(stage);
+    if("IntersectionObserver" in window) new IntersectionObserver(es=>{ visible = es[0].isIntersecting; if(visible){ measure(); kick(); } }).observe(stage);
     drawTrack(); measure();
-    if(reduce) placeStatic(); else { parts = spawn(at(idx), "in"); requestAnimationFrame(frame); }
+    if(reduce) placeStatic(); else { parts = spawn(at(idx), "in"); kick(); }
   }
 
   function boot(){ document.querySelectorAll("[data-fk]").forEach(init); }

@@ -107,6 +107,7 @@
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/nachtmarkt.css?v=2">
 <link rel="stylesheet" href="css/preisrechner.css?v=3">
+<link rel="stylesheet" href="css/food-karussell.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -203,6 +204,10 @@
         <fieldset class="calc-step" id="calcStepGerichte">
           <legend><span class="calc-n">3</span> Gerichte</legend>
           <div class="calc-wahl" id="calcWahl" aria-live="polite"></div>
+          <div class="calc-katalog" id="calcKatalog" hidden>
+            <button type="button" class="calc-katalog-btn" id="calcKatalogBtn" aria-expanded="false" aria-controls="calcKarussell">Gerichte mit Fotos ansehen</button>
+            <div class="fk fk--rechner" id="calcKarussell" data-fk data-img-base="img/gerichte/freigestellt/" data-start="curry" data-only="Grünes Thai Curry|Gelbes Thai Curry|Panang Thai Curry|Massaman Thai Curry|Nepalesisches Pilzcurry|Java Curry|Pad Thai|Yakisoba|Kimchi Udonnudeln|Ma Yi Shang Shu|Orange Chicken|Hoisin Chicken|Chicken Manchurian|Pork Adobo|Creamy Cajun Chicken|Korean Loaded Fries|Pineapple Fried Rice|Veggie Bowl Hanoi|Vietnamesische Sommerrollen|Mango Sticky Rice" hidden></div>
+          </div>
           <div class="calc-checks" id="calcAndereWrap" hidden>
             <label class="calc-check"><input type="checkbox" id="calcAndere"> <span>Andere Gerichte anfragen <small>aus unserer Speisekarte – nach Absprache</small></span></label>
             <div class="field" id="calcAndereFeld" hidden><label for="calcAndereText">Welche Gerichte wünscht ihr euch?</label><textarea id="calcAndereText" rows="2"></textarea></div>
@@ -1114,6 +1119,53 @@
     const io = new IntersectionObserver((es) => { es.forEach((e) => sichtbar.set(e.target.id, e.isIntersecting)); pruefen(); });
     ['rechner','calcSummary','anfrage'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
   })();
+</script>
+<script src="js/food-karussell.js?v=8" defer></script>
+<script>
+/* Food-Karussell im Preisrechner: zeigt die Catering-Gerichte mit Foto und wählt sie direkt im Rechner aus. */
+(function(){
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const wahl = $('calcWahl'), box = $('calcKatalog'), btn = $('calcKatalogBtn'), fk = $('calcKarussell');
+  if (!wahl || !box || !fk) return;
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const EXTRA = { 'Vietnamesische Sommerrollen': ['calcVorspeise', 'Als Vorspeise für alle Gäste'], 'Mango Sticky Rice': ['calcDessert', 'Als Dessert für alle Gäste'] };
+  let aktuell = null, slot = null;
+  btn.addEventListener('click', () => {
+    const auf = fk.hidden;
+    fk.hidden = !auf; btn.setAttribute('aria-expanded', String(auf));
+    btn.textContent = auf ? 'Fotos ausblenden' : 'Gerichte mit Fotos ansehen';
+    if (auf) fk.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  function chipsFuer(name) { return [...wahl.querySelectorAll('.calc-chip')].filter((c) => (c.dataset.gericht || '').split('|')[0] === name); }
+  function aktionen() {
+    if (!slot || !aktuell) return;
+    const ex = EXTRA[aktuell];
+    if (ex) {
+      const cb = $(ex[0]), extras = $('calcExtras');
+      if (!cb || !extras || extras.hidden) { slot.innerHTML = '<p class="fk-pick-hint">Vorspeise und Dessert stimmen wir bei diesem Format mit euch ab.</p>'; return; }
+      slot.innerHTML = `<p class="fk-pick-hint">Fürs Catering:</p><div class="fk-picks"><button type="button" class="fk-pick" data-extra="${ex[0]}" aria-pressed="${cb.checked}">${cb.checked ? '✓ ' : ''}${esc(ex[1])}</button></div>`;
+      return;
+    }
+    const chips = chipsFuer(aktuell);
+    if (!chips.length) { slot.innerHTML = ''; return; }
+    slot.innerHTML = '<p class="fk-pick-hint">Fürs Catering wählen:</p><div class="fk-picks">' + chips.map((c) => {
+      const v = (c.dataset.gericht.split('|')[1] || 'auswählen'), an = c.getAttribute('aria-pressed') === 'true', tag = c.querySelector('small');
+      return `<button type="button" class="fk-pick" data-key="${esc(c.dataset.gericht)}" aria-pressed="${an}"${c.disabled ? ' disabled' : ''}>${an ? '✓ ' : ''}${esc(v)}${tag ? ` <small>${esc(tag.textContent)}</small>` : ''}</button>`;
+    }).join('') + '</div>';
+  }
+  fk.addEventListener('fk:dish', (e) => { aktuell = e.detail.name; slot = e.detail.actions; aktionen(); });
+  fk.addEventListener('click', (e) => {
+    const b = e.target.closest('.fk-pick'); if (!b || b.disabled) return;
+    if (b.dataset.extra) { const cb = $(b.dataset.extra); if (cb) cb.click(); aktionen(); return; }
+    const chip = [...wahl.querySelectorAll('.calc-chip')].find((c) => c.dataset.gericht === b.dataset.key);
+    if (chip && !chip.disabled) chip.click();
+  });
+  function sync() { box.hidden = !wahl.querySelector('.calc-wahl-gruppe'); aktionen(); }
+  new MutationObserver(sync).observe(wahl, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'disabled'] });
+  ['calcVorspeise', 'calcDessert'].forEach((id) => { const cb = $(id); if (cb) cb.addEventListener('change', aktionen); });
+  sync();
+})();
 </script>
 </body>
 </html>
