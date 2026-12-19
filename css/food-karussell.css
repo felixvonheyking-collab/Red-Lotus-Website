@@ -14,18 +14,17 @@
 .fk-ing svg{display:block;width:100%;height:100%}
 
 .fk-track{position:absolute;inset:0;z-index:2;transition:transform .25s ease-out}
-.fk-plate{position:absolute;top:50%;left:50%;margin:0;width:62%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;
-  box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 6px rgba(246,236,220,.06);
+.fk-plate{position:absolute;top:50%;left:50%;margin:0;width:66%;aspect-ratio:1/1;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55));
   transition:transform .38s cubic-bezier(.3,.7,.2,1),opacity .38s,filter .38s}
-.fk-plate img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:scale(1.28)}
+.fk-plate img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 .fk-plate.is-cur{transform:translate(-50%,-50%) scale(1) rotate(0);z-index:2}
-.fk-plate.is-prev{transform:translate(-128%,-50%) scale(.55) rotate(-25deg);opacity:.35;filter:blur(1px) saturate(.7)}
-.fk-plate.is-next{transform:translate(28%,-50%) scale(.55) rotate(25deg);opacity:.35;filter:blur(1px) saturate(.7)}
-.fk-track.go-next .is-cur{transform:translate(-150%,-50%) scale(.55) rotate(-120deg);opacity:.35}
-.fk-track.go-next .is-next{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;filter:none}
+.fk-plate.is-prev{transform:translate(-128%,-50%) scale(.55) rotate(-25deg);opacity:0;filter:blur(1px) saturate(.7) drop-shadow(0 14px 16px rgba(0,0,0,.5))}
+.fk-plate.is-next{transform:translate(28%,-50%) scale(.55) rotate(25deg);opacity:0;filter:blur(1px) saturate(.7) drop-shadow(0 14px 16px rgba(0,0,0,.5))}
+.fk-track.go-next .is-cur{transform:translate(-150%,-50%) scale(.55) rotate(-120deg);opacity:0}
+.fk-track.go-next .is-next{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))}
 .fk-track.go-next .is-prev{opacity:0}
-.fk-track.go-prev .is-cur{transform:translate(50%,-50%) scale(.55) rotate(120deg);opacity:.35}
-.fk-track.go-prev .is-prev{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;filter:none}
+.fk-track.go-prev .is-cur{transform:translate(50%,-50%) scale(.55) rotate(120deg);opacity:0}
+.fk-track.go-prev .is-prev{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55))}
 .fk-track.go-prev .is-next{opacity:0}
 
 .fk-nav{position:absolute;top:50%;z-index:4;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--fk-line);

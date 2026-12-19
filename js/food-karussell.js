@@ -73,7 +73,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   function init(root){
-    const base = root.getAttribute("data-img-base") || "img/gerichte/";
+    const base = root.getAttribute("data-img-base") || "img/gerichte/freigestellt/";
     let cat = root.getAttribute("data-start") || "curry";
     let idx = 0, busy = false;
 
