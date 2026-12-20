@@ -61,7 +61,7 @@
     snacks: [
       {name:"Mango Sticky Rice", img:"mango-sticky-rice.webp?v=2", tags:["Dessert","vegan"], desc:"Das bekannteste thailändische Dessert: selbstgemachter Sticky Rice mit süß-salziger Kokossoße und Flugmango. Nicht zu süß.", ing:["sesam","mango","kokos","mango","kokos"]},
       {name:"Süße Sommerrollen", img:"suesse-sommerrollen.webp", tags:["Dessert"], desc:"Reispapierrollen mit frischem Obst wie Erdbeere, Banane und Apfel, dazu ein cremiger Dip.", ing:["erdbeere","banane","apfel","mango","minze","erdbeere"]},
-      {name:"Vietnamesische Sommerrollen", img:"sommerrollen.webp", tags:["vegan","enthält Erdnüsse"], desc:"In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.", ing:["karotte","gurke","rotkohl","minze","koriander","erdnuss"]},
+      {name:"Vietnamesische Sommerrollen", img:"sommerrollen.webp?v=2", tags:["vegan","enthält Erdnüsse"], desc:"In Reispapier gewickeltes frisches Gemüse, dazu ein selbstgemachter Hoisin-Erdnussdip.", ing:["karotte","gurke","rotkohl","minze","koriander","erdnuss"]},
       {name:"Frühlingsrollen", img:"fruehlingsrollen.webp", tags:["vegan möglich"], desc:"Selbstgemachte Frühlingsrollen mit Glasnudeln, gemischtem Hackfleisch, Karotten, Mu-Err, Frühlingszwiebeln und Spitzkohl. Dazu Sweet Chili Sauce. Vegan ohne Hackfleisch.", ing:["karotte","fruehlingszwiebel","spitzkohl","chili","karotte"]},
       {name:"Korean Loaded Fries", img:"korean-loaded-fries.webp?v=2", tags:["mit Rinderhack"], desc:"Fries mit koreanisch gewürztem Rinderhack, selbstgemachter Cheddarsoße, Gochujang-Mayo und Pickles. Koriander und Chili optional.", ing:["koriander","chili","koriander","chili"]}
     ]
