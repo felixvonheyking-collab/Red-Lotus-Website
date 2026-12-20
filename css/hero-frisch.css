@@ -9,6 +9,7 @@
 .hero--frisch h1{font-size:clamp(2.6rem,4.4vw,4.1rem);line-height:1}
 .hero--frisch h1 span{display:inline;color:inherit}
 
+[data-seite="streetfood"] .hero--frisch h1{font-size:clamp(2.4rem,4vw,3.7rem)}
 /* Wechselndes Wort */
 .hero--frisch h1 .hf-dreh{display:block;white-space:nowrap}
 .hero--frisch h1 .hf-woerter{display:inline-grid;vertical-align:bottom;overflow:hidden;padding:.08em 0 .16em;margin:-.08em 0 -.16em}
@@ -27,6 +28,9 @@
 .hf-form .btn{min-height:50px;white-space:nowrap}
 .hf-fuss{margin:12px 0 0 4px;font-size:14.5px;color:var(--muted)}
 .hf-fuss a{font-weight:700;text-underline-offset:4px;display:inline-block;padding-block:4px}
+
+/* Seiten ohne Anfrage-Leiste (Streetfood): zwei Knöpfe */
+.hf-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;position:relative;z-index:1}
 
 /* Markttage als schmale Zeile (in der Winterpause blendet js/hinweis.js sie aus) */
 .hf-tour{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:20px 0 0;font-size:14px}
@@ -64,6 +68,8 @@
   .hf-media{order:2;min-height:0;margin:34px 0 30px}
   .hero--frisch .lead{order:3;margin-top:0}
   .hf-form{order:4;margin-top:22px;width:100%}
+  .hero--frisch .hinweis{order:3}
+  .hf-cta{order:4;margin-top:22px}
   .hf-fuss{order:5}
   .hf-tour{order:6}
   .hero--frisch .proof{order:7}
@@ -82,6 +88,8 @@
   .hf-media--quer .hf-bild{width:86%;aspect-ratio:5/4}
   .hf-form{grid-template-columns:1fr 1fr;border-radius:18px}
   .hf-form .hf-f1,.hf-form .btn{grid-column:1/-1}
+  .hf-cta .btn{flex:1 1 100%}
+  [data-seite="streetfood"] .hero--frisch h1{font-size:clamp(1.8rem,8.5vw,2.4rem)}
 }
 @media (prefers-reduced-motion:reduce){
   .hf-staub img,.hf-z img{animation:none}
