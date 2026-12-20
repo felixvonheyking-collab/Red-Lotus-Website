@@ -18,6 +18,7 @@ IMMER_GROSS = ('Korean Loaded Fries', 'Veggie Bowl Hanoi')
 # Veggie-Variante im selben Topf (nur anderes Topping, kein eigenes Gericht) – Felix, 29.11.2026.
 # Bei allen anderen ist die vegane Variante ein eigenes Gericht (eigener Topf/eigene Pfanne).
 VEGGIE_IM_TOPF = ('Java Curry', 'Creamy Cajun Chicken', 'Nepalesisches Pilzcurry', 'Japanisches Curry')
+# Gerichte mit data-nur-karte (nur am Truck, nicht im Catering) passen nicht auf das Muster unten und bleiben draußen (Felix, 20.12.2026).
 out = []
 for sid, titel, art in kategorien:
     m = re.search(r'<section id="%s"[^>]*>(.*?)</section>' % sid, s, re.S)
