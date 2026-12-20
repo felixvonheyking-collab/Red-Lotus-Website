@@ -1,4 +1,4 @@
-/* Hinweisleiste oben auf jeder Seite (Felix, 19.12.2026: Winterpause, ab 24.02.2027 wieder auf dem Markt).
+/* Hinweisleiste oben auf den Markt-Seiten (Startseite, Wochenmarkt, Aktuelles, Streetfood; seit 20.12.2026 nicht mehr auf Catering- und Rechtsseiten) (Felix, 19.12.2026: Winterpause, ab 24.02.2027 wieder auf dem Markt).
    Text und Datum hier ändern; nach dem Enddatum blendet sich die Leiste von selbst aus. */
 (function () {
   "use strict";
@@ -12,12 +12,16 @@
   if (heute > HINWEIS.ende) return;
 
   var basis = location.pathname.indexOf("/") === 0 && document.body.getAttribute("data-seite") === "404" ? "/" : "";
-  var css = ".rl-hinweis{background:#c84148;color:#f6ecdc;font:500 0.95rem/1.45 'Inter Tight',system-ui,sans-serif;" +
+  var css = ".rl-hinweis{background:#b5363d;color:#f6ecdc;font:500 0.95rem/1.45 'Inter Tight',system-ui,sans-serif;" +
     "padding:10px clamp(20px,5.5vw,80px);text-align:center;position:relative;z-index:4}" +
     ".rl-hinweis strong{font-weight:700}" +
     ".rl-hinweis a{color:#f6ecdc;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;margin-left:6px;display:inline-block;padding:4px 0}" +
     ".rl-hinweis a:hover{color:#ffc66d}" +
-    ".plan-card--sister .plan-empty{color:#f6ecdc;opacity:.85}";
+    ".plan-card--sister .plan-empty{color:#f6ecdc;opacity:.85}" +
+    ".rl-status{display:inline-flex;align-items:center;gap:8px;background:#a92f37;color:#fff8f2;font:700 12.5px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;white-space:nowrap}" +
+    ".rl-status::before{content:'';width:8px;height:8px;border-radius:50%;background:#ffc66d}" +
+    ".plan-head .rl-status{grid-column:1/-1;justify-self:start;margin-bottom:8px}" +
+    "[data-markt-status]{margin:14px 0 0}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var bar = document.createElement("div");
@@ -32,7 +36,9 @@
      window.rlWinterpause() nach dem Laden des Speiseplans erneut auf, damit der
      Speiseplan aus der App die Pause nicht wieder überschreibt. */
   var PAUSE = {
-    karte: "Winterpause. Ab Mittwoch, 24. Februar, sind wir wieder auf dem Markt.",
+    status: "Winterpause",                                   // Status-Badge an den Marktkarten
+    statusLang: "Winterpause · wieder ab 24. Februar",       // Status-Badge an Überschriften (data-markt-status)
+    karte: "Ab Mittwoch, 24. Februar, sind wir wieder für euch da.",
     tafel: "Winterpause – ab Mi 24.02. wieder da",
     laufband: ["Winterpause", "Ab 24. Februar wieder auf dem Markt", "Catering für 2027 jetzt anfragen"]
   };
@@ -42,7 +48,12 @@
       body.innerHTML = "";
       var n = document.createElement("div"); n.className = "plan-empty"; n.textContent = PAUSE.karte; body.appendChild(n);
       card.querySelectorAll(".plan-stand, .today-tag").forEach(function (x) { x.remove(); });
+      var kopf = card.querySelector(".plan-head");
+      if (kopf && !kopf.querySelector(".rl-status")) { var b = document.createElement("span"); b.className = "rl-status"; b.textContent = PAUSE.status; kopf.insertBefore(b, kopf.firstChild); }
       card.classList.remove("is-today");
+    });
+    document.querySelectorAll("[data-markt-status]").forEach(function (el) {
+      el.hidden = false; el.innerHTML = '<span class="rl-status">' + PAUSE.statusLang + "</span>";
     });
     var tour = document.getElementById("heroTour"); if (tour) tour.hidden = true;
     var tb = document.querySelector(".board:not(.board--facts):not(.board--karte) tbody");
@@ -58,5 +69,9 @@
     }
   }
   window.rlWinterpause = pause;
+  /* Das Skript steht direkt hinter dem Sprunglink am Seitenanfang (ohne defer), damit die Leiste
+     schon beim ersten Zeichnen da ist und nichts verrutscht. Die Marktkarten folgen erst später
+     im Dokument, deshalb läuft pause() nach dem Laden noch einmal. */
   pause();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pause);
 })();

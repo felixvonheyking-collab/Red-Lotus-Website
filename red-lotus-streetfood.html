@@ -73,12 +73,13 @@
 </script>
 <link rel="preload" href="fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/nachtmarkt.css?v=3">
+<link rel="stylesheet" href="css/nachtmarkt.css?v=4">
 <link rel="stylesheet" href="css/unterseiten-alt.css?v=2">
 <link rel="stylesheet" href="css/hero-frisch.css?v=3">
 </head>
 <body data-seite="streetfood">
 <a class="skip-link" href="#top">Zum Inhalt springen</a>
+<script src="js/hinweis.js?v=6"></script>
 <nav class="awning" aria-label="Hauptnavigation">
   <a class="awning__logo" href="index.html"><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food, zur Startseite" width="742" height="379"></a>
   <ul>
@@ -112,6 +113,7 @@
   <a href="kontakt.html">Kontakt</a>
   <a href="faq.html">Häufige Fragen</a>
 </nav>
+<main>
 
 <div class="lights" aria-hidden="true">
   <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
@@ -128,6 +130,7 @@
       <p class="lead">Loaded Fries, Bowls und Asia-Klassiker, inspiriert von den Nachtmärkten Asiens. Jede Woche stellen wir eine neue kleine Karte zusammen und kochen jede Portion frisch am Truck, während ihr wartet.</p>
       <p class="hinweis" id="hinweis" role="status" hidden></p>
       <div class="hf-cta"><a class="btn btn--red" href="#karte">Zur Wochenkarte</a><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Wochenmarkt+Biberach+an+der+Ri%C3%9F" rel="noopener">Route planen</a></div>
+      <p data-markt-status hidden></p>
       <p class="hf-tour"><strong>Samstags am Truck</strong><span>jeden Samstag, 10 bis 14&nbsp;Uhr</span><span>Wochenmarkt Biberach an der Riß</span><span>3 bis 4 Gerichte, jede Woche neu</span><span>bar oder PayPal</span><span>Vorbestellen per WhatsApp oder E-Mail</span></p>
     </div>
     <div class="hf-media">
@@ -140,7 +143,7 @@
         <span class="hf-z hf-z--cu" style="--w:25%;left:3%;bottom:-2%;--r:-58deg;--d:8s;--dl:-1s"><img src="img/gerichte/zutaten/chili-teil2.webp" alt="" width="253" height="230" decoding="async"></span>
         <span class="hf-z" style="--w:13%;right:0;top:44%;--r:30deg;--d:6.5s;--dl:-3s"><img src="img/gerichte/zutaten/minze-blaetter-teil1.webp" alt="" width="138" height="151" decoding="async"></span>
         <span class="hf-z" style="--w:12%;left:1%;top:52%;--r:-20deg;--d:7s;--dl:-5s"><img src="img/gerichte/zutaten/koriander-blaetter-teil2.webp" alt="" width="108" height="96" decoding="async"></span>
-        <span class="hf-z" style="--w:8%;left:30%;top:-2%;--r:10deg;--d:6s;--dl:-2.5s"><img src="img/gerichte/zutaten/chili-ring-1.webp" alt="" decoding="async"></span>
+        <span class="hf-z" style="--w:8%;left:30%;top:-2%;--r:10deg;--d:6s;--dl:-2.5s"><img src="img/gerichte/zutaten/chili-ring-1.webp" alt="" width="116" height="113" decoding="async"></span>
       </div>
     </div>
   </div>
@@ -250,6 +253,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="foot">
     <div><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food" width="742" height="379" loading="lazy"><p style="margin:0;max-width:34ch">Asiatische Küche aus dem Foodtruck, Catering und Kochkurse in Biberach, Ulm und im Umkreis von 150&nbsp;km.</p></div>
@@ -381,6 +385,5 @@
   }).catch(function(){});
 })();
 </script>
-<script src="js/hinweis.js?v=5" defer></script>
 </body>
 </html>

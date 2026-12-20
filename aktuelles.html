@@ -42,12 +42,13 @@
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/nachtmarkt.css?v=3">
+<link rel="stylesheet" href="css/nachtmarkt.css?v=4">
 <link rel="stylesheet" href="css/unterseiten.css?v=3">
 <link rel="stylesheet" href="css/unterseiten-alt.css?v=1">
 </head>
 <body data-seite="aktuelles">
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<script src="js/hinweis.js?v=6"></script>
 
 <nav class="awning" aria-label="Hauptnavigation">
   <a class="awning__logo" href="index.html"><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food, zur Startseite" width="742" height="379"></a>
@@ -82,6 +83,7 @@
   <a href="kontakt.html">Kontakt</a>
   <a href="faq.html">Häufige Fragen</a>
 </nav>
+<main>
 
 <div class="lights" aria-hidden="true">
   <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
@@ -132,6 +134,7 @@
       <!-- Siehe Kommentar auf index.html: Der Plan steht oft schon für die
            kommende Woche, "Diese Woche" wäre dann irreführend. -->
       <h2>Unser Speiseplan</h2>
+      <p data-markt-status hidden></p>
     </div>
     <!-- Wochenkarte als eine große Karte statt drei kleiner Kacheln —
          Layout nach dem Vorbild der Streetfood-Seite (Boarding-Pass-Prinzip:
@@ -240,6 +243,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="foot">
     <div><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food" width="742" height="379" loading="lazy"><p style="margin:0;max-width:34ch">Asiatische Küche aus dem Foodtruck, Catering und Kochkurse in Biberach, Ulm und im Umkreis von 150&nbsp;km.</p></div>
@@ -703,6 +707,5 @@
   markiereHeute();
   Promise.resolve(ladeWebsiteDaten()).then(() => { if (window.rlWinterpause) window.rlWinterpause(); });
 </script>
-<script src="js/hinweis.js?v=5" defer></script>
 </body>
 </html>

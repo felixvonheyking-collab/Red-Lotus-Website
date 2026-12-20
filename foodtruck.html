@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0e0807">
-<title>Foodtruck mieten in Biberach &amp; Ulm – Red Lotus Asian Food</title>
+<title>Wochenmarkt Biberach &amp; Laupheim – Foodtruck | Red Lotus</title>
 <meta name="description" content="Unser Foodtruck auf dem Wochenmarkt: Mittwoch Biberach, Donnerstag Laupheim, Samstag Biberach. Frisch gekochtes asiatisches Streetfood zum Mittagstisch.">
 <link rel="canonical" href="https://redlotus-asianfood.com/foodtruck.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Foodtruck mieten in Biberach &amp; Ulm – Red Lotus Asian Food">
+<meta property="og:title" content="Wochenmarkt Biberach &amp; Laupheim – Foodtruck | Red Lotus">
 <meta property="og:description" content="Unser Foodtruck auf dem Wochenmarkt: Mittwoch Biberach, Donnerstag Laupheim, Samstag Biberach. Frisch gekochtes asiatisches Streetfood zum Mittagstisch.">
 <meta property="og:url" content="https://redlotus-asianfood.com/foodtruck.html">
 <meta property="og:image" content="https://redlotus-asianfood.com/img/og/og-foodtruck.jpg">
@@ -70,12 +70,13 @@
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/nachtmarkt.css?v=3">
+<link rel="stylesheet" href="css/nachtmarkt.css?v=4">
 <link rel="stylesheet" href="css/unterseiten.css?v=3">
 <link rel="stylesheet" href="css/unterseiten-alt.css?v=1">
 </head>
 <body data-seite="foodtruck">
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<script src="js/hinweis.js?v=6"></script>
 
 <nav class="awning" aria-label="Hauptnavigation">
   <a class="awning__logo" href="index.html"><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food, zur Startseite" width="742" height="379"></a>
@@ -109,6 +110,7 @@
   <a href="kontakt.html">Kontakt</a>
   <a href="faq.html">Häufige Fragen</a>
 </nav>
+<main>
 
 <div class="lights" aria-hidden="true">
   <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
@@ -137,6 +139,7 @@
     <div class="section-head">
       <h2>Unsere festen Wochenmarkt-Tage</h2>
       <p>Kein Versteckspiel wie in mancher FAQ – hier seht ihr auf einen Blick, wo ihr uns diese Woche findet.</p>
+      <p data-markt-status hidden></p>
     </div>
     <div class="markets">
       <div class="market-card">
@@ -271,6 +274,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="foot">
     <div><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food" width="742" height="379" loading="lazy"><p style="margin:0;max-width:34ch">Asiatische Küche aus dem Foodtruck, Catering und Kochkurse in Biberach, Ulm und im Umkreis von 150&nbsp;km.</p></div>
@@ -330,6 +334,5 @@
   lightboxClose.addEventListener('click', () => lightbox.close());
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
 </script>
-<script src="js/hinweis.js?v=5" defer></script>
 </body>
 </html>
