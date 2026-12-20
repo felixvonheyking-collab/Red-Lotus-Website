@@ -44,6 +44,7 @@
       card.querySelectorAll(".plan-stand, .today-tag").forEach(function (x) { x.remove(); });
       card.classList.remove("is-today");
     });
+    var tour = document.getElementById("heroTour"); if (tour) tour.hidden = true;
     var tb = document.querySelector(".board tbody");
     if (tb) tb.innerHTML = '<tr><td colspan="3">' + PAUSE.tafel + "</td></tr>";
     var spur = document.getElementById("tickerTrack");

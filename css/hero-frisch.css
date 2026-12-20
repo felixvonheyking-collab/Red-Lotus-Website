@@ -1,0 +1,82 @@
+/* Kopfbereich der Startseite (Felix, 20.12.2026): Truck-Foto frei sichtbar, gerade Anfrage-Leiste,
+   wechselndes Wort in kräftigen Farben, Chilis, Kräuter und Gewürzstaub ums Foto.
+   Gilt nur für .hero--frisch (index.html); die anderen Seiten behalten ihren Kopfbereich. */
+.hero--frisch{overflow:clip;background:
+  radial-gradient(46% 42% at 86% 18%,rgba(230,60,45,.20),transparent 70%),
+  radial-gradient(40% 40% at 62% 88%,rgba(120,200,60,.13),transparent 70%),
+  radial-gradient(90% 70% at 75% 25%,#2a1714,var(--night) 70%)}
+.hero--frisch .hero__grid{align-items:center}
+.hero--frisch h1{font-size:clamp(2.6rem,4.4vw,4.1rem);line-height:1}
+.hero--frisch h1 span{display:inline;color:inherit}
+
+/* Wechselndes Wort */
+.hero--frisch h1 .hf-dreh{display:block;white-space:nowrap}
+.hero--frisch h1 .hf-woerter{display:inline-grid;vertical-align:bottom;overflow:hidden;padding:.08em 0 .16em;margin:-.08em 0 -.16em}
+.hf-woerter b{grid-area:1/1;font-weight:inherit;color:var(--c,var(--amber));opacity:0;transform:translateY(70%);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.hf-woerter b.is-an{opacity:1;transform:none}
+.hf-woerter b.is-raus{opacity:0;transform:translateY(-70%)}
+.hf-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Anfrage-Leiste */
+.hf-form{position:relative;z-index:1;margin-top:30px;max-width:680px;display:grid;grid-template-columns:1.35fr .75fr 1.1fr auto;gap:10px;align-items:end;
+  background:var(--paper);color:var(--paper-ink);padding:14px;border-radius:20px;
+  box-shadow:0 26px 50px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,198,109,.25)}
+.hf-form label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--paper-mute);margin:0 0 5px 4px}
+.hf-form select,.hf-form input{width:100%;height:50px;border:1.5px solid #d8ccba;border-radius:12px;background:#fffaf1;color:var(--paper-ink);font:inherit;font-size:16px;padding:0 12px;accent-color:var(--red);caret-color:var(--red)}
+.hf-form select:focus-visible,.hf-form input:focus-visible{outline:2px solid var(--red);outline-offset:1px;border-radius:12px}
+.hf-form .btn{min-height:50px;white-space:nowrap}
+.hf-fuss{margin:12px 0 0 4px;font-size:14.5px;color:var(--muted)}
+.hf-fuss a{font-weight:700;text-underline-offset:4px;display:inline-block;padding-block:4px}
+
+/* Markttage als schmale Zeile (in der Winterpause blendet js/hinweis.js sie aus) */
+.hf-tour{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:20px 0 0;font-size:14px}
+.hf-tour[hidden]{display:none}
+.hf-tour strong{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);font-size:15px;margin-right:4px}
+.hf-tour span{padding:5px 12px;border-radius:999px;border:1px solid rgba(246,236,220,.22);color:var(--cream);font-weight:600}
+.hf-tour span.is-today{background:var(--amber);border-color:var(--amber);color:var(--paper-ink)}
+.hf-tour a{font-weight:600;text-underline-offset:4px;display:inline-block;padding-block:4px}
+
+/* Foto mit Gewürzstaub und Zutaten */
+.hf-media{position:relative;display:grid;place-items:center;min-height:580px;isolation:isolate}
+.hf-bild{margin:0;position:relative;z-index:1;width:min(80%,470px);aspect-ratio:4/5;border-radius:26px;overflow:hidden;
+  box-shadow:0 44px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,198,109,.28)}
+.hf-bild img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.hf-staub{position:absolute;inset:-9% -12%;z-index:0;pointer-events:none}
+.hf-staub img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:hf-staub 26s ease-in-out infinite alternate}
+.hf-staub img:nth-child(1){--r:18deg}
+.hf-staub img:nth-child(2){--r:196deg;opacity:.9;animation-duration:31s;animation-delay:-9s}
+@keyframes hf-staub{from{transform:rotate(calc(var(--r) - 7deg)) scale(1.02)}to{transform:rotate(calc(var(--r) + 9deg)) scale(1.1)}}
+.hf-z{position:absolute;z-index:2;width:var(--w);rotate:var(--r,0deg);pointer-events:none;filter:drop-shadow(0 16px 14px rgba(0,0,0,.55))}
+.hf-z img{display:block;width:100%;height:auto;animation:hf-schweb var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes hf-schweb{from{transform:translate3d(0,-8px,0) rotate(-4deg)}to{transform:translate3d(0,9px,0) rotate(5deg)}}
+
+@media (min-width:1101px) and (max-width:1279px){
+  .hf-form{grid-template-columns:1fr 1fr}
+  .hf-form .hf-f1,.hf-form .btn{grid-column:1/-1}
+}
+@media (max-width:1100px){
+  .hero--frisch .hero__grid{gap:0}
+  .hf-text{display:contents}
+  .hero--frisch h1{order:1}
+  .hf-media{order:2;min-height:0;margin:34px 0 30px}
+  .hero--frisch .lead{order:3;margin-top:0}
+  .hf-form{order:4;margin-top:22px;width:100%}
+  .hf-fuss{order:5}
+  .hf-tour{order:6}
+  .hero--frisch .proof{order:7}
+  .hf-bild{width:min(78%,440px);aspect-ratio:1/1}
+  .hf-staub{inset:-14% -6%}
+  .hf-z--cu{bottom:5%!important}
+}
+@media (max-width:560px){
+  .hero--frisch .hero__grid{padding-top:72px}
+  .hero--frisch h1{font-size:clamp(1.9rem,9.6vw,2.6rem)}
+  .hf-media{margin:28px 0 26px}
+  .hf-bild{width:82%;aspect-ratio:1/1.04;border-radius:22px}
+  .hf-form{grid-template-columns:1fr 1fr;border-radius:18px}
+  .hf-form .hf-f1,.hf-form .btn{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  .hf-staub img,.hf-z img{animation:none}
+  .hf-woerter b{transition:none}
+}
