@@ -40,6 +40,9 @@
 .hf-media{position:relative;display:grid;place-items:center;min-height:580px;isolation:isolate}
 .hf-bild{margin:0;position:relative;z-index:1;width:min(80%,470px);aspect-ratio:4/5;border-radius:26px;overflow:hidden;
   box-shadow:0 44px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,198,109,.28)}
+.hf-media--quer{min-height:0;padding:44px 0}
+.hf-media--quer .hf-bild{width:min(90%,560px);aspect-ratio:5/4}
+.hf-media--quer .hf-bild img{object-position:42% 50%}
 .hf-bild img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
 .hf-staub{position:absolute;inset:-9% -12%;z-index:0;pointer-events:none}
 .hf-staub img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:hf-staub 26s ease-in-out infinite alternate}
@@ -65,6 +68,8 @@
   .hf-tour{order:6}
   .hero--frisch .proof{order:7}
   .hf-bild{width:min(78%,440px);aspect-ratio:1/1}
+  .hf-media--quer{padding:0}
+  .hf-media--quer .hf-bild{width:min(84%,520px);aspect-ratio:5/4}
   .hf-staub{inset:-14% -6%}
   .hf-z--cu{bottom:5%!important}
 }
@@ -73,6 +78,8 @@
   .hero--frisch h1{font-size:clamp(1.9rem,9.6vw,2.6rem)}
   .hf-media{margin:28px 0 26px}
   .hf-bild{width:82%;aspect-ratio:1/1.04;border-radius:22px}
+  .hf-media--quer{padding:0}
+  .hf-media--quer .hf-bild{width:86%;aspect-ratio:5/4}
   .hf-form{grid-template-columns:1fr 1fr;border-radius:18px}
   .hf-form .hf-f1,.hf-form .btn{grid-column:1/-1}
 }
