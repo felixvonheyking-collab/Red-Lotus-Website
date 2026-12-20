@@ -136,9 +136,6 @@
   <a class="nav-key" href="foodtruck-mieten.html">Foodtruck mieten</a>
   <a href="catering-preisrechner.html" aria-current="page">Preisrechner</a>
   <a href="catering.html">Catering im Überblick</a>
-  <a href="catering-firmenevents.html">Catering für Firmenevents</a>
-  <a href="catering-hochzeiten.html">Hochzeitscatering</a>
-  <a href="catering-private-feiern.html">Private Feiern</a>
   <p class="mobile-nav__group">Red Lotus</p>
   <a href="kochkurse.html">Kochkurse</a>
   <a href="ueber-uns.html">Über uns</a>
@@ -934,8 +931,8 @@
       }
       service.push('Personal vor Ort');
       service.push('Auf- und Abbau');
-      service.push($('calcMehrweg').checked ? 'Mehrweggeschirr: Teller, Schälchen, Messer und Gabel (zugebucht)' : 'Einweggeschirr und Besteck');
-      service.push(km > P.anfahrt.inklusiveKm ? `Anfahrt (${km} km)` : `Anfahrt bis ${P.anfahrt.inklusiveKm} km`);
+      service.push($('calcMehrweg').checked ? `Mehrweggeschirr: Teller, Schälchen, Messer und Gabel (zugebucht, ${eur(gaeste * P.extras.mehrwegProPerson)})` : 'Einweggeschirr und Besteck');
+      service.push(km > P.anfahrt.inklusiveKm ? `Anfahrt (${km} km, ${eur((P.anfahrt.modus === 'ueber' ? km - P.anfahrt.inklusiveKm : km) * P.anfahrt.euroProKm)})` : `Anfahrt bis ${P.anfahrt.inklusiveKm} km`);
       if ($('calcPremiumZutaten').checked) nichtDrin.unshift('Aufpreis für Premium-Zutaten (kommt mit dem Angebot)');
     } else {
       drin.push(`${+gSel.value} ${+gSel.value === 1 ? 'Gericht' : 'Gerichte'} von unserer Marktkarte`);
