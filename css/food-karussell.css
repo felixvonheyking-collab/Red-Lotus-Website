@@ -8,7 +8,17 @@
 
 .fk-stage{position:relative;width:min(100%,560px);aspect-ratio:1/1;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:24px}
 .fk-stage:active{cursor:grabbing}
-.fk-stage::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(255,198,109,.22),rgba(200,65,72,.10) 55%,transparent 72%);filter:blur(8px);pointer-events:none}
+.fk-stage::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(var(--fk-g1,255,198,109),.30),rgba(var(--fk-g2,200,65,72),.13) 55%,transparent 72%);filter:blur(10px);pointer-events:none}
+/* Deko hinter dem Teller: Gewürzstaub und Kokosmilchwelle in den Farben des Gerichts */
+.fk-deko{position:absolute;inset:-12%;z-index:0;pointer-events:none}
+.fk-dk{position:absolute;inset:0;opacity:0;rotate:var(--r);scale:.84;transition:opacity .7s ease,rotate 1.2s cubic-bezier(.2,.7,.2,1),scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.fk-dk.is-in{opacity:var(--o,1);rotate:calc(var(--r) + var(--sw,40deg));scale:1}
+.fk-dk.is-out{opacity:0;rotate:calc(var(--r) + var(--sw,40deg) + var(--sw,40deg));scale:1.1;transition-duration:.55s}
+.fk-dk img{width:100%;height:100%;display:block;animation:fk-dk 17s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.fk-dk--welle img{animation-duration:11s;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+@keyframes fk-dk{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(6deg) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.fk-dk{transition:none}.fk-dk img{animation:none}}
+.fk-tabs{position:relative;z-index:2}.fk-info,.fk-dots{position:relative;z-index:1}
 .fk-orbit{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:visible}
 .fk-orbit--back{z-index:1}
 .fk-ing{position:absolute;left:0;top:0;display:block;object-fit:contain;will-change:transform,opacity;filter:drop-shadow(0 10px 12px rgba(0,0,0,.55));pointer-events:none}
