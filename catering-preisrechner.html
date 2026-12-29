@@ -433,7 +433,7 @@
 </footer>
 
 <script src="js/catering-gerichte.js?v=4"></script>
-<script src="js/catering-preise.js?v=3"></script>
+<script src="js/catering-preise.js?v=4"></script>
 <script>
   document.documentElement.classList.add('js');
 
@@ -524,27 +524,29 @@
     const { liste, veggieEinheit, topfVeggie } = einheiten(wahl || zustand.wahl, f);
     let schoepf = 0, gebraten = 0, gebratenAlle = 0;
     liste.forEach((e) => { if (e.art !== 'schoepf') gebratenAlle++; if (e === veggieEinheit) return; if (e.art === 'schoepf') schoepf++; else gebraten++; });
-    // Für den Truck zählt jedes gebratene Gericht nur einmal: mehrere Toppings = eine Pfanne (Felix 29.11.2026)
-    // Die Veggie-Option zählt dabei nicht mit (Felix 29.12.2026)
+    // Pfannen: mehrere Toppings vom selben gebratenen Gericht = eine Pfanne (Felix 29.11.2026), nur für den Truck-Namen.
+    // Die Veggie-Option löst nie die höhere Pauschale aus (Felix 29.12.2026)
     const pfannen = (xs) => new Set(xs.filter((e) => e.art === 'gebraten').map((e) => e.name)).size;
     const ohneVeggie = liste.filter((e) => e !== veggieEinheit);
-    const gebratenPfannen = pfannen(ohneVeggie), grossGericht = ohneVeggie.some((e) => brauchtGross(e.name));
-    // Passt alles samt Veggie-Option in die Knutschkugel? Nur für den Text, nicht für den Preis
-    const truckText = !(f && f.gebratenMaxKlein != null && veggieEinheit) ? '' : brauchtGross(veggieEinheit.name) ? f.grossName : pfannen(liste) > f.gebratenMaxKlein ? `${f.kleinName} oder ${f.grossName}` : '';
-    return { schoepf, gebraten, gebratenAlle, gebratenPfannen, grossGericht, truckText, haupt: schoepf + gebraten, veggie: veggieEinheit, topfVeggie };
+    const grossGericht = ohneVeggie.some((e) => brauchtGross(e.name)), pfannenAlle = pfannen(liste);
+    return { schoepf, gebraten, gebratenAlle, grossGericht, pfannenAlle, haupt: schoepf + gebraten, veggie: veggieEinheit, topfVeggie };
   }
-  // Braucht es den großen Truck / die große Station wegen der Gerichte?
-  // Mit Auswahl: ab dem 2. gebratenen Gericht (Felix 29.11.2026). Ohne Auswahl: wie bisher nach Anzahl.
+  // Höhere Pauschale wegen der Gerichte? Beim Foodtruck nur noch bei Gerichten mit immerGross (z. B. Loaded Fries).
+  // Felix, 29.12.2026: Zuschlag bei zwei gebratenen Hauptgerichten entfällt, die Truck-Größe ist fast egal.
   function grossWegenGerichten(f) {
-    if (zustand.wahlQuelle === 'karte' && zustand.wahl.length && f.gebratenMaxKlein != null) {
-      const { gebratenPfannen, haupt, grossGericht } = wahlArten();
-      if (grossGericht) return true;
-      const offen = Math.max(0, +gSel.value - haupt);   // gezählte, aber nicht gewählte Gerichte
-      // Zwei verschiedene gebratene Gerichte = 2 Pfannen, 2 Herdplatten, 2 Bain-Maries → großer Truck.
-      // Mehrere Toppings (Fleisch/Veggie) vom selben Gericht = eine Pfanne → Knutschkugel reicht (Felix 29.11.2026)
-      return gebratenPfannen > f.gebratenMaxKlein || (offen > 0 && gebratenPfannen + offen > f.gebratenMaxKlein && haupt + offen >= (f.grossAbGerichten || Infinity));
-    }
+    if (zustand.wahlQuelle === 'karte' && zustand.wahl.length && f.gebratenMaxKlein != null) return wahlArten().grossGericht;
     return (+gSel.value) >= (f.grossAbGerichten || Infinity);
+  }
+  // Truck-Name für die Preistafel: offen lassen, wenn die Gerichte nicht sicher in die Knutschkugel passen (nur Text)
+  function truckName(f, gross) {
+    if (gross) return f.grossName;
+    if (f.gebratenMaxKlein == null) return f.kleinName;
+    const beide = `${f.kleinName} oder ${f.grossName}`;
+    if (zustand.wahlQuelle === 'karte' && zustand.wahl.length) {
+      const a = wahlArten();
+      return a.veggie && brauchtGross(a.veggie.name) ? f.grossName : a.pfannenAlle > f.gebratenMaxKlein ? beide : f.kleinName;
+    }
+    return +gSel.value > inkl(f) ? beide : f.kleinName;
   }
 
   if (P.entwurf) {
@@ -684,7 +686,7 @@
     let h = '';
     if (quelle === 'karte') {
       h += `<p class="calc-hint">Wählt eure Wunschgerichte: ${inkl(f)} inklusive, bis zu ${max}.${f.veggieInklusive ? ' Eine Veggie-Option ist zusätzlich ohne Aufpreis dabei.' : ''} Ohne Auswahl beraten wir euch gern. Alle Gerichte mit Fotos: <a href="downloads/red-lotus-speisekatalog.pdf" download>Speisekatalog (PDF)</a>.</p>`;
-      if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) passen immer in unsere Knutschkugel. Mehrere Toppings vom selben Gericht, z. B. Pad Thai mit Hähnchen und Tofu, gehen auch. Ab dem zweiten gebratenen Hauptgericht kommen wir mit dem großen Truck, die Veggie-Option zählt dabei nicht mit; weitere Currys sind als Zusatz günstiger.</p>`;
+      if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) passen immer in unsere Knutschkugel. Mehrere Toppings vom selben Gericht, z. B. Pad Thai mit Hähnchen und Tofu, gehen auch. Bei mehreren gebratenen Gerichten kommen wir je nach Termin auch mit dem großen Truck, ohne Aufpreis. Als drittes Gericht ist ein Curry günstiger als ein gebratenes.</p>`;
       const vChip = (g, v) => {
         const key = g.name + '|' + (v ? v.name : ''), an = zustand.wahl.includes(key);
         const voll = !an && wahlArten(zustand.wahl.concat(key)).haupt > max;
@@ -996,7 +998,7 @@
       // Service-Pauschale: benannt, aber ohne Betrag (Entscheidung Felix 29.11.2026)
       if (f.kleinName) {
         const gross = !(einstieg && einstieg.ok) && f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || grossWegenGerichten(f));   // Einstiegsangebot immer mit der Knutschkugel
-        const name = gross ? f.grossName : (zustand.wahlQuelle === 'karte' && wahlArten().truckText) || f.kleinName;
+        const name = truckName(f, gross);
         service.push(zustand.format === 'anhaenger' ? `Foodtruck vor Ort (${name})` : `Live-Cooking-Station vor Ort (${name})`);
       }
       service.push('Personal vor Ort');

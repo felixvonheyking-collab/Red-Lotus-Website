@@ -114,13 +114,15 @@ window.RL_PREISE = {
       kurz: "Mit unserer Knutschkugel oder dem großen Truck vor Ort, 3 Stunden Ausgabe – eure Gäste essen, so viel sie möchten.",
       service: true, inklusiveHauptgerichte: 2, veggieInklusive: true,   // Felix, 29.11.2026 13:29: 2 Hauptgerichte + Veggie-Option inklusive
       anker: [[50, 26], [65, 25], [100, 19.5], [150, 17], [250, 16]],   // Felix 29.11.2026: 65 Gäste 25 €/P., 100 Gäste ≈ 2.300 € gesamt (Normalsaison)
-      // Felix, 29.11.2026: Knutschkugel 350 €, großer Truck 550 € (ab 100 Gästen oder vielen Gerichten)
+      // Felix, 29.11.2026: Knutschkugel 350 €, großer Truck 550 € (ab 100 Gästen)
       pauschaleKlein: 350, pauschaleGross: 550,
       grossAbGaeste: 100,
-      grossAbGerichten: 3,                                    // großer Truck ab 3 Hauptgerichten (+ Veggie-Option)
+      // Felix, 29.12.2026: Kein Zuschlag mehr wegen der Gerichte (vorher: großer Truck ab 3 Hauptgerichten oder
+      // ab dem 2. gebratenen Gericht). Die Pauschale steigt nur noch mit der Gästezahl. Ausnahme: Gerichte mit immerGross.
       gleitBisGaeste: 150,                                    // VORSCHLAG: Pauschale 100→150 Gäste gleitend 350→550 €
       // Felix, 29.11.2026 13:53: Curry + 1 gebratenes Gericht (+ Veggie) geht immer in der Knutschkugel,
-      // ein zweites gebratenes Gericht braucht den großen Truck. Schöpfgerichte sind als Zusatz günstiger.
+      // ein zweites gebratenes Gericht passt nur sicher in den großen Truck (seit 29.12.2026 nur noch für den Text,
+      // nicht für den Preis). Schöpfgerichte sind als Zusatz günstiger.
       gebratenMaxKlein: 1,
       zusatzSchoepfProPerson: 2,                              // Felix 29.11.2026 bestätigt (gebratenes Zusatzgericht: extras.zusatzGerichtProPerson)
       kleinName: "Knutschkugel", grossName: "großer Truck",
