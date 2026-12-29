@@ -495,10 +495,12 @@
   // Felix, 29.12.2026 („Ja, immer ohne Aufpreis“, ersetzt die Regel vom 19.12.2026): Bei Formaten mit
   // veggieInklusive ist EIN vegetarisches/veganes Gericht zusätzlich zu den Hauptgerichten kostenlos,
   // auch mit eigenem Topf (Thai Curry mit Süßkartoffel) oder eigener Pfanne (Pad Thai mit Tofu).
-  // Die Truck-Regel (zwei gebratene Pfannen = großer Truck) gilt weiter auch für die Veggie-Option.
+  // Felix, 29.12.2026: Die Veggie-Option löst auch nicht die höhere Pauschale für den großen Truck aus
+  // („nein das möchte ich nicht“; welcher Truck kommt, ist fast egal, wichtig nur bei Doppelbelegung).
   const teile = (k) => { const i = k.indexOf('|'); return [k.slice(0, i), k.slice(i + 1)]; };
   const wahlLabel = (k) => { const [n, v] = teile(k); return v ? `${n} (${v})` : n; };
   const wahlText = () => zustand.wahl.map((k) => zustand.wahlQuelle === 'karte' ? wahlLabel(k) : k).join(', ');
+  const brauchtGross = (name) => { const g = (window.RL_GERICHTE || []).find((x) => x.name === name); return !!(g && g.immerGross); };   // z. B. Loaded Fries, Veggie Bowl
   function einheiten(wahl, f) {
     const K = window.RL_GERICHTE || [], liste = []; let topfVeggie = '';
     wahl.forEach((k) => {
@@ -510,9 +512,10 @@
       } else liste.push({ name: n, art: g.art, veggie: !!(vv ? vv.veggie : g.ganzVeggie), label: wahlLabel(k) });
     });
     let veggieEinheit = null;
-    if (f && f.veggieInklusive) {   // gebratene zuerst, weil sie als Zusatzgericht mehr kosten würden
-      const veg = liste.filter((e) => e.veggie);
-      veggieEinheit = veg.find((e) => e.art !== 'schoepf') || veg[0] || null;
+    if (f && f.veggieInklusive) {   // immer das Gericht gratis, das sonst am meisten kosten würde
+      const veg = liste.filter((e) => e.veggie), allein = (e) => !liste.some((x) => x !== e && x.name === e.name);
+      veggieEinheit = veg.find((e) => brauchtGross(e.name)) || veg.find((e) => e.art !== 'schoepf' && allein(e))
+        || veg.find((e) => e.art !== 'schoepf') || veg[0] || null;
     }
     return { liste, veggieEinheit, topfVeggie };
   }
@@ -522,16 +525,20 @@
     let schoepf = 0, gebraten = 0, gebratenAlle = 0;
     liste.forEach((e) => { if (e.art !== 'schoepf') gebratenAlle++; if (e === veggieEinheit) return; if (e.art === 'schoepf') schoepf++; else gebraten++; });
     // Für den Truck zählt jedes gebratene Gericht nur einmal: mehrere Toppings = eine Pfanne (Felix 29.11.2026)
-    const gebratenPfannen = new Set(liste.filter((e) => e.art === 'gebraten').map((e) => e.name)).size;
-    return { schoepf, gebraten, gebratenAlle, gebratenPfannen, haupt: schoepf + gebraten, veggie: veggieEinheit, topfVeggie };
+    // Die Veggie-Option zählt dabei nicht mit (Felix 29.12.2026)
+    const pfannen = (xs) => new Set(xs.filter((e) => e.art === 'gebraten').map((e) => e.name)).size;
+    const ohneVeggie = liste.filter((e) => e !== veggieEinheit);
+    const gebratenPfannen = pfannen(ohneVeggie), grossGericht = ohneVeggie.some((e) => brauchtGross(e.name));
+    // Passt alles samt Veggie-Option in die Knutschkugel? Nur für den Text, nicht für den Preis
+    const truckText = !(f && f.gebratenMaxKlein != null && veggieEinheit) ? '' : brauchtGross(veggieEinheit.name) ? f.grossName : pfannen(liste) > f.gebratenMaxKlein ? `${f.kleinName} oder ${f.grossName}` : '';
+    return { schoepf, gebraten, gebratenAlle, gebratenPfannen, grossGericht, truckText, haupt: schoepf + gebraten, veggie: veggieEinheit, topfVeggie };
   }
   // Braucht es den großen Truck / die große Station wegen der Gerichte?
   // Mit Auswahl: ab dem 2. gebratenen Gericht (Felix 29.11.2026). Ohne Auswahl: wie bisher nach Anzahl.
   function grossWegenGerichten(f) {
     if (zustand.wahlQuelle === 'karte' && zustand.wahl.length && f.gebratenMaxKlein != null) {
-      const K = window.RL_GERICHTE || [];
-      if (zustand.wahl.some((k) => { const g = K.find((x) => x.name === teile(k)[0]); return g && g.immerGross; })) return true;   // z. B. Loaded Fries, Veggie Bowl
-      const { gebratenPfannen, haupt } = wahlArten();
+      const { gebratenPfannen, haupt, grossGericht } = wahlArten();
+      if (grossGericht) return true;
       const offen = Math.max(0, +gSel.value - haupt);   // gezählte, aber nicht gewählte Gerichte
       // Zwei verschiedene gebratene Gerichte = 2 Pfannen, 2 Herdplatten, 2 Bain-Maries → großer Truck.
       // Mehrere Toppings (Fleisch/Veggie) vom selben Gericht = eine Pfanne → Knutschkugel reicht (Felix 29.11.2026)
@@ -677,7 +684,7 @@
     let h = '';
     if (quelle === 'karte') {
       h += `<p class="calc-hint">Wählt eure Wunschgerichte: ${inkl(f)} inklusive, bis zu ${max}.${f.veggieInklusive ? ' Eine Veggie-Option ist zusätzlich ohne Aufpreis dabei.' : ''} Ohne Auswahl beraten wir euch gern. Alle Gerichte mit Fotos: <a href="downloads/red-lotus-speisekatalog.pdf" download>Speisekatalog (PDF)</a>.</p>`;
-      if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) passen immer in unsere Knutschkugel. Mehrere Toppings vom selben Gericht, z. B. Pad Thai mit Hähnchen und Tofu, gehen auch. Ab dem zweiten gebratenen Gericht kommen wir mit dem großen Truck; weitere Currys sind als Zusatz günstiger.</p>`;
+      if (f.gebratenMaxKlein != null && zustand.format === 'anhaenger') h += `<p class="calc-hint">Tipp: Ein Curry und ein gebratenes Gericht (Nudeln oder Wok) passen immer in unsere Knutschkugel. Mehrere Toppings vom selben Gericht, z. B. Pad Thai mit Hähnchen und Tofu, gehen auch. Ab dem zweiten gebratenen Hauptgericht kommen wir mit dem großen Truck, die Veggie-Option zählt dabei nicht mit; weitere Currys sind als Zusatz günstiger.</p>`;
       const vChip = (g, v) => {
         const key = g.name + '|' + (v ? v.name : ''), an = zustand.wahl.includes(key);
         const voll = !an && wahlArten(zustand.wahl.concat(key)).haupt > max;
@@ -707,7 +714,7 @@
     box.innerHTML = h;
   }
   function veggieInfo(a) {
-    return a.veggie ? `Ohne Aufpreis dabei: ${esc(a.veggie.label)} als Veggie-Option.${a.gebratenPfannen > 1 ? ' Für zwei verschiedene gebratene Gerichte kommen wir mit dem großen Truck.' : ''}` : a.topfVeggie ? `Veggie ohne Aufpreis: ${esc(a.topfVeggie)} ist nur ein anderes Topping und zählt nicht extra.` : 'Eine Veggie-Option ist ohne Aufpreis dabei: Tippt zusätzlich ein vegetarisches oder veganes Gericht an, z. B. Pad Thai mit Crispy Tofu.';
+    return a.veggie ? `Ohne Aufpreis dabei: ${esc(a.veggie.label)} als Veggie-Option.` : a.topfVeggie ? `Veggie ohne Aufpreis: ${esc(a.topfVeggie)} ist nur ein anderes Topping und zählt nicht extra.` : 'Eine Veggie-Option ist ohne Aufpreis dabei: Tippt zusätzlich ein vegetarisches oder veganes Gericht an, z. B. Pad Thai mit Crispy Tofu.';
   }
   $('calcWahl').addEventListener('click', (e) => {
     const b = e.target.closest('.calc-chip'); if (!b || b.disabled) return;
@@ -989,7 +996,7 @@
       // Service-Pauschale: benannt, aber ohne Betrag (Entscheidung Felix 29.11.2026)
       if (f.kleinName) {
         const gross = !(einstieg && einstieg.ok) && f.pauschaleKlein !== f.pauschaleGross && (gaeste >= (f.grossAbGaeste || Infinity) || grossWegenGerichten(f));   // Einstiegsangebot immer mit der Knutschkugel
-        const name = gross ? f.grossName : f.kleinName;
+        const name = gross ? f.grossName : (zustand.wahlQuelle === 'karte' && wahlArten().truckText) || f.kleinName;
         service.push(zustand.format === 'anhaenger' ? `Foodtruck vor Ort (${name})` : `Live-Cooking-Station vor Ort (${name})`);
       }
       service.push('Personal vor Ort');
