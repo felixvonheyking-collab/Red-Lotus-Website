@@ -50,3 +50,5 @@
   .bdg-paket-body{padding:14px 16px;gap:14px}
 }
 @media (prefers-reduced-motion:reduce){.bdg-paket-body,.bdg-modus button{transition:none}}
+.bdg-dazu{margin-top:22px}
+.bdg-dazu[hidden]{display:none}

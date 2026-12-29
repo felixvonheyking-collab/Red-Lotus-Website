@@ -107,7 +107,7 @@
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/nachtmarkt.css?v=5">
 <link rel="stylesheet" href="css/preisrechner.css?v=3">
-<link rel="stylesheet" href="css/budget-regler.css?v=1">
+<link rel="stylesheet" href="css/budget-regler.css?v=2">
 <link rel="stylesheet" href="css/food-karussell.css?v=10">
 </head>
 <body>
@@ -206,6 +206,13 @@
           <input type="range" id="bdgRange" min="100" max="4000" step="50" value="2400" aria-label="Budget (Schieberegler)">
           <div class="bdg-skala" aria-hidden="true"><span id="bdgMin"></span><span id="bdgMax"></span></div>
           <div class="bdg-pakete" id="bdgPakete" role="radiogroup" aria-label="Pakete"></div>
+          <fieldset class="bdg-strom bdg-dazu" id="bdgDazu" hidden>
+            <legend>Was soll es dazu geben?</legend>
+            <div class="calc-anlass">
+              <label><input type="radio" name="bdgDazu" value="dessert" checked><span>Dessert</span></label>
+              <label><input type="radio" name="bdgDazu" value="vorspeise"><span>Vorspeise</span></label>
+            </div>
+          </fieldset>
           <div class="bdg-tipps" id="bdgTipps" hidden></div>
         </fieldset>
       </form>
@@ -1222,7 +1229,7 @@
     ['rechner','calcSummary','anfrage'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
   })();
 </script>
-<script src="js/budget-regler.js?v=1"></script>
+<script src="js/budget-regler.js?v=2"></script>
 <script src="js/food-karussell.js?v=23" defer></script>
 <script>
 /* Food-Karussell im Preisrechner: zeigt die Catering-Gerichte mit Foto und wählt sie direkt im Rechner aus. */

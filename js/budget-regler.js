@@ -18,15 +18,16 @@
     }
   };
   const PAKETE = {
+    // Namen nach Felix, 29.12.2026: Veggie-Option nennen, Vorspeise ODER Dessert klar trennen
     service: [
-      { id: 'a', name: 'Zwei Gerichte', text: '2 Hauptgerichte mit Jasminreis', gerichte: 2 },
-      { id: 'b', name: 'Zwei Gerichte und Dessert', text: '2 Hauptgerichte mit Jasminreis, Dessert für alle', gerichte: 2, dessert: true },
-      { id: 'c', name: 'Zwei Gerichte, Vorspeise und Dessert', text: '2 Hauptgerichte mit Jasminreis, Vorspeise und Dessert für alle', gerichte: 2, vorspeise: true, dessert: true }
+      { id: 'a', name: 'Zwei Hauptgerichte + Veggie-Option', text: 'Mit Jasminreis. Veggie ohne Aufpreis, z. B. Java Curry mit Fleisch- und Veggie-Topping.', gerichte: 2 },
+      { id: 'b', name: 'Dazu Vorspeise oder Dessert', text: 'Zwei Hauptgerichte + Veggie-Option und eins von beiden für alle Gäste.', gerichte: 2, oder: true },
+      { id: 'c', name: 'Dazu Vorspeise und Dessert', text: 'Zwei Hauptgerichte + Veggie-Option und beides für alle Gäste.', gerichte: 2, vorspeise: true, dessert: true }
     ],
     abholung: [
-      { id: 'a', name: 'Ein Gericht', text: '1 Gericht von unserer Marktkarte', gerichte: 1 },
-      { id: 'b', name: 'Zwei Gerichte', text: '2 Gerichte von unserer Marktkarte', gerichte: 2 },
-      { id: 'c', name: 'Drei Gerichte', text: '3 Gerichte von unserer Marktkarte', gerichte: 3 }
+      { id: 'a', name: 'Ein Hauptgericht', text: '1 Hauptgericht von unserer Marktkarte', gerichte: 1 },
+      { id: 'b', name: 'Zwei Hauptgerichte', text: '2 Hauptgerichte von unserer Marktkarte', gerichte: 2 },
+      { id: 'c', name: 'Drei Hauptgerichte', text: '3 Hauptgerichte von unserer Marktkarte', gerichte: 3 }
     ]
   };
   const STROM = {
@@ -36,7 +37,7 @@
   };
 
   const euro = (n) => eur(Math.round(n));
-  const st = { weg: 'anhaenger', wunsch: 'anhaenger', gaeste: 80, datum: '', km: P.anfahrt.inklusiveKm, strom: '', budget: 2400, budgetSelbst: false, gewaehlt: null, liste: {}, spar: null };
+  const st = { weg: 'anhaenger', wunsch: 'anhaenger', dazu: 'dessert', gaeste: 80, datum: '', km: P.anfahrt.inklusiveKm, strom: '', budget: 2400, budgetSelbst: false, gewaehlt: null, liste: {}, spar: null };
 
   // ---- Paketpreis über den echten Rechner: Zustand merken, rechnen, zurückstellen
   const FELDER = ['calcGaeste', 'calcGaesteRange', 'calcDatum', 'calcKm', 'calcPremium', 'calcStueck', 'anlass'];
@@ -75,13 +76,17 @@
     }
     return '';
   }
+  // Paket b: Vorspeise oder Dessert, je nach Wahl des Kunden
+  const mitWahl = (p) => p.oder ? Object.assign({}, p, { [st.dazu]: true }) : Object.assign({}, p);
+  const extras = (p) => [p.vorspeise && 'Vorspeise', p.dessert && 'Dessert'].filter(Boolean);
+  const satz = (p) => extras(p).length ? `Zwei Hauptgerichte + Veggie-Option, dazu ${extras(p).join(' und ')}` : p.name;
   const klein = () => st.gaeste < P.schwelleService;
   function preiseHolen() {
     st.spar = null;
     mitRechner((preis) => {
       Object.keys(WEGE).forEach((weg) => {
         if (weg !== 'abholung' && klein()) { st.liste[weg] = []; return; }
-        const pakete = (weg === 'abholung' ? PAKETE.abholung : PAKETE.service).map((p) => Object.assign({}, p, { preis: preis(weg, p, st.datum) }));
+        const pakete = (weg === 'abholung' ? PAKETE.abholung : PAKETE.service).map(mitWahl).map((p) => Object.assign(p, { preis: preis(weg, p, st.datum) }));
         // Einstiegsangebot des Foodtrucks nur zeigen, wenn seine Bedingungen erfüllt sind
         const f = P.formate[weg];
         if (f.einstieg) {
@@ -142,13 +147,15 @@
         <span class="bdg-paket-preis"><b>${p.preis === null ? 'auf Anfrage' : 'ca. ' + euro(p.preis)}</b><small>${stand}</small></span></span></label>`;
     }).join('');
 
+    $('bdgDazu').hidden = !(akt && akt.oder);
+
     // Wenn nichts passt: günstigerer Termin oder anderer Weg statt „geht nicht“
     const tipps = [];
     if (!aufAnfrage && !liste.some(passt)) {
-      if (st.spar && st.spar.preis[st.weg] != null && st.spar.preis[st.weg] <= st.budget) tipps.push(`<button type="button" class="bdg-tipp" data-datum="${st.spar.datum}">Am ${lang(st.spar.datum)} passt es: zwei Gerichte für ca. ${euro(st.spar.preis[st.weg])}</button>`);
+      if (st.spar && st.spar.preis[st.weg] != null && st.spar.preis[st.weg] <= st.budget) tipps.push(`<button type="button" class="bdg-tipp" data-datum="${st.spar.datum}">Am ${lang(st.spar.datum)} passt es: zwei Hauptgerichte + Veggie-Option für ca. ${euro(st.spar.preis[st.weg])}</button>`);
       Object.keys(WEGE).filter((k) => k !== st.weg).forEach((k) => {
         const b = bestes(st.liste[k] || []);
-        if (b) tipps.push(`<button type="button" class="bdg-tipp" data-weg="${k}">${esc(WEGE[k].name)}: ${esc(b.name)} für ca. ${euro(b.preis)}</button>`);
+        if (b) tipps.push(`<button type="button" class="bdg-tipp" data-weg="${k}">${esc(WEGE[k].name)}: ${esc(satz(b))} für ca. ${euro(b.preis)}</button>`);
       });
     }
     $('bdgTipps').hidden = !tipps.length;
@@ -163,12 +170,14 @@
       const rest = st.budget - akt.preis;
       $('bdgPreis').textContent = 'ca. ' + euro(akt.preis);
       $('bdgStatus').textContent = rest >= 0
-        ? `${akt.name} für ${st.gaeste} Gäste. ${rest > 0 ? `${euro(rest)} von eurem Budget bleiben übrig.` : 'Passt genau in euer Budget.'}`
-        : `${akt.name} für ${st.gaeste} Gäste. Das sind ${euro(-rest)} mehr als euer Budget.`;
+        ? `${satz(akt)}, für ${st.gaeste} Gäste. ${rest > 0 ? `${euro(rest)} von eurem Budget bleiben übrig.` : 'Passt genau in euer Budget.'}`
+        : `${satz(akt)}, für ${st.gaeste} Gäste. Das sind ${euro(-rest)} mehr als euer Budget.`;
     }
-    $('bdgDabei').innerHTML = akt || aufAnfrage ? `<b>Enthalten</b><ul>${[(akt || liste[0]).text].concat(w.dabei, st.weg === 'abholung' ? [] : [st.km > P.anfahrt.inklusiveKm ? `Anfahrt (${st.km} km)` : `Anfahrt bis ${P.anfahrt.inklusiveKm} km`]).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+    $('bdgDabei').innerHTML = akt || aufAnfrage ? `<b>Enthalten</b><ul>${inhalt(akt || liste[0]).concat(w.dabei, st.weg === 'abholung' ? [] : [st.km > P.anfahrt.inklusiveKm ? `Anfahrt (${st.km} km)` : `Anfahrt bis ${P.anfahrt.inklusiveKm} km`]).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
     $('bdgAnfragen').textContent = aufAnfrage ? 'Für diesen Tag anfragen' : 'Mit diesem Paket anfragen';
   }
+
+  const inhalt = (p) => st.weg === 'abholung' || p.id === 'e' ? [p.text] : ['Zwei Hauptgerichte mit Jasminreis', 'Veggie-Option'].concat(extras(p).map((x) => x + ' für alle Gäste'));
 
   let warten = 0;
   function neuRechnen(sofort) {
@@ -191,8 +200,8 @@
     formateFreigeben(); ansicht();
     $('anlass').value = '';   // im Budget-Modus nicht abgefragt, also nichts vorgeben
     // Budget und Strom gehen mit der Anfrage mit und sind für den Kunden sichtbar
-    zustand.budgetInfo = `Budget ca. ${euro(st.budget)}` + (st.weg === 'anhaenger' ? `; Strom: ${st.strom ? STROM[st.strom].kurz : 'nicht angegeben'}` : '');
-    $('calcRecapBudget').textContent = zustand.budgetInfo.replace('; ', ' · ');
+    zustand.budgetInfo = `Paket: ${satz(p)}; Budget ca. ${euro(st.budget)}` + (st.weg === 'anhaenger' ? `; Strom: ${st.strom ? STROM[st.strom].kurz : 'nicht angegeben'}` : '');
+    $('calcRecapBudget').textContent = zustand.budgetInfo.replace(/; /g, ' · ');
   }
   function zeige(modus) {
     const budget = modus === 'budget';
@@ -217,6 +226,7 @@
     const t = e.target;
     if (t.name === 'bdgPaket') { st.gewaehlt = t.value; const v = t.value; rendern(); const n = document.querySelector(`input[name="bdgPaket"][value="${v}"]`); if (n) n.focus({ preventScroll: true }); return; }
     if (t.name === 'bdgWeg') { st.weg = st.wunsch = t.value; st.gewaehlt = null; return rendern(); }
+    if (t.name === 'bdgDazu') { st.dazu = t.value; st.gewaehlt = 'b'; preiseHolen(); return rendern(); }
     if (t.name === 'bdgStrom') { st.strom = t.value; return rendern(); }
     if (t.id === 'bdgRange' || t.id === 'bdgZahl') { st.budget = Math.max(0, Math.round(+t.value || 0)); st.budgetSelbst = true; st.gewaehlt = null; return rendern(); }
     if (t.id === 'bdgGaeste') st.gaeste = Math.min(Math.max(Math.round(+t.value || 0), P.mindestGaeste), P.maxGaeste);
