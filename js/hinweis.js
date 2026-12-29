@@ -4,7 +4,7 @@
   "use strict";
   var HINWEIS = {
     ende: "2027-02-23",   // letzter Tag, an dem die Leiste erscheint
-    text: "<strong>Winterpause:</strong> Ab Mittwoch, 24. Februar, sind wir wieder auf dem Markt. Catering-Anfragen für 2027 beantworten wir trotzdem gern.",
+    text: "<strong>Winterpause:</strong> Ab Mittwoch, 24. Februar, sind wir wieder auf dem Markt. <span class=\"rl-lang\">Catering-Anfragen für 2027 beantworten wir trotzdem gern.</span>",
     link: { href: "catering-preisrechner.html", text: "Catering anfragen" }
   };
   var d = new Date();
@@ -17,6 +17,9 @@
     ".rl-hinweis strong{font-weight:700}" +
     ".rl-hinweis a{color:#f6ecdc;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;margin-left:6px;display:inline-block;padding:4px 0}" +
     ".rl-hinweis a:hover{color:#ffc66d}" +
+    /* Handy: nur der erste Satz; Marktkarten in der Pause ohne den dreimal gleichen Text */
+    "@media (max-width:560px){.rl-hinweis{padding-block:8px;font-size:.9rem}.rl-hinweis .rl-lang{display:none}" +
+    ".plan-card.ist-pause .plan-body,.plan-card.ist-pause .plan-stand{display:none}.plan-card.ist-pause .plan-head{border-bottom:0;margin:0;padding:0}.plan-card.ist-pause{padding-block:16px}}" +
     ".plan-card--sister .plan-empty{color:#f6ecdc;opacity:.85}" +
     ".rl-status{display:inline-flex;align-items:center;gap:8px;background:#a92f37;color:#fff8f2;font:700 12.5px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;white-space:nowrap}" +
     ".rl-status::before{content:'';width:8px;height:8px;border-radius:50%;background:#ffc66d}" +
@@ -44,7 +47,7 @@
   };
   function pause() {
     document.querySelectorAll(".plan-card[data-weekday]").forEach(function (card) {
-      var body = card.querySelector(".plan-body"); if (!body) return;
+      var body = card.querySelector(".plan-body"); if (!body) return; card.classList.add("ist-pause");
       body.innerHTML = "";
       var n = document.createElement("div"); n.className = "plan-empty"; n.textContent = PAUSE.karte; body.appendChild(n);
       card.querySelectorAll(".plan-stand, .today-tag").forEach(function (x) { x.remove(); });

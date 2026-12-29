@@ -57,7 +57,7 @@
 .hf-z img{display:block;width:100%;height:auto;animation:hf-schweb var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes hf-schweb{from{transform:translate3d(0,-8px,0) rotate(-4deg)}to{transform:translate3d(0,9px,0) rotate(5deg)}}
 
-@media (min-width:1101px) and (max-width:1279px){
+@media (min-width:1101px) and (max-width:1500px){
   .hf-form{grid-template-columns:1fr 1fr}
   .hf-form .hf-f1,.hf-form .btn{grid-column:1/-1}
 }
