@@ -20,7 +20,7 @@
   const PAKETE = {
     // Namen nach Felix, 29.12.2026: Veggie-Option nennen, Vorspeise ODER Dessert klar trennen
     service: [
-      { id: 'a', name: 'Zwei Hauptgerichte + Veggie-Option', text: 'Mit Jasminreis. Veggie ohne Aufpreis, z. B. Java Curry mit Fleisch- und Veggie-Topping.', gerichte: 2 },
+      { id: 'a', name: 'Zwei Hauptgerichte + Veggie-Option', text: 'Mit Jasminreis. Veggie ohne Aufpreis, z. B. Grünes Curry mit Süßkartoffel oder Pad Thai mit Tofu.', gerichte: 2 },
       { id: 'b', name: 'Dazu Vorspeise oder Dessert', text: 'Zwei Hauptgerichte + Veggie-Option und eins von beiden für alle Gäste.', gerichte: 2, oder: true },
       { id: 'c', name: 'Dazu Vorspeise und Dessert', text: 'Zwei Hauptgerichte + Veggie-Option und beides für alle Gäste.', gerichte: 2, vorspeise: true, dessert: true }
     ],
@@ -177,7 +177,7 @@
     $('bdgAnfragen').textContent = aufAnfrage ? 'Für diesen Tag anfragen' : 'Mit diesem Paket anfragen';
   }
 
-  const inhalt = (p) => st.weg === 'abholung' || p.id === 'e' ? [p.text] : ['Zwei Hauptgerichte mit Jasminreis', 'Veggie-Option'].concat(extras(p).map((x) => x + ' für alle Gäste'));
+  const inhalt = (p) => st.weg === 'abholung' || p.id === 'e' ? [p.text] : ['Zwei Hauptgerichte mit Jasminreis', 'Eine Veggie-Option ohne Aufpreis'].concat(extras(p).map((x) => x + ' für alle Gäste'));
 
   let warten = 0;
   function neuRechnen(sofort) {
