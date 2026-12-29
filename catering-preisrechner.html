@@ -107,6 +107,7 @@
 <link rel="preload" href="fonts/inter-tight-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/nachtmarkt.css?v=5">
 <link rel="stylesheet" href="css/preisrechner.css?v=3">
+<link rel="stylesheet" href="css/budget-regler.css?v=1">
 <link rel="stylesheet" href="css/food-karussell.css?v=10">
 </head>
 <body>
@@ -169,7 +170,57 @@
 <section id="rechner">
   <div class="wrap">
     <!--PREIS-ENTWURF-HINWEIS-->
-    <div class="calc">
+    <div class="bdg-modus" role="group" aria-label="Wie möchtet ihr rechnen?">
+      <button type="button" data-modus="budget" aria-pressed="false">Nach Budget</button>
+      <button type="button" data-modus="genau" aria-pressed="true">Genau berechnen</button>
+    </div>
+    <div class="calc" id="budget" hidden>
+      <form class="calc-steps" id="bdgForm" novalidate>
+        <fieldset class="calc-step">
+          <legend><span class="calc-n">1</span> Wie sollen wir kochen?</legend>
+          <div class="calc-formats bdg-wege" id="bdgWege"></div>
+          <p class="calc-hint">Ihr plant eine Hochzeit? Die <a href="catering-hochzeiten.html#anfrage">besprechen wir persönlich mit euch</a>.</p>
+        </fieldset>
+        <fieldset class="calc-step">
+          <legend><span class="calc-n">2</span> Euer Fest</legend>
+          <div class="bdg-felder">
+            <div class="field"><label for="bdgGaeste">Gäste</label><input type="number" id="bdgGaeste" min="10" max="800" step="1" value="80" inputmode="numeric"></div>
+            <div class="field"><label for="bdgDatum">Datum (optional)</label><input type="date" id="bdgDatum"></div>
+            <div class="field" id="bdgKmFeld"><label for="bdgKm">Entfernung (km)</label><input type="number" id="bdgKm" min="0" max="400" step="1" value="10" inputmode="numeric"></div>
+          </div>
+          <p class="calc-hint" id="bdgGaesteHint"></p>
+          <p class="calc-hint calc-hint--tag" id="bdgDatumHint" role="status" hidden></p>
+          <fieldset class="bdg-strom" id="bdgStrom">
+            <legend>Habt ihr Starkstrom?</legend>
+            <div class="calc-anlass">
+              <label><input type="radio" name="bdgStrom" value="ja"><span>Ja</span></label>
+              <label><input type="radio" name="bdgStrom" value="steckdose"><span>Nur normale Steckdosen</span></label>
+              <label><input type="radio" name="bdgStrom" value="unklar"><span>Weiß ich nicht</span></label>
+            </div>
+            <p class="calc-hint" id="bdgStromHint"></p>
+          </fieldset>
+          <p class="calc-hint" id="bdgTruckHint" hidden>Der Truck braucht einen Starkstromanschluss und mindestens 3,20&nbsp;m × 2&nbsp;m Platz.</p>
+        </fieldset>
+        <fieldset class="calc-step">
+          <legend><span class="calc-n">3</span> Euer Budget</legend>
+          <div class="bdg-budget"><input type="number" id="bdgZahl" min="0" step="50" value="2400" inputmode="numeric" aria-label="Budget in Euro"><span aria-hidden="true">€</span></div>
+          <input type="range" id="bdgRange" min="100" max="4000" step="50" value="2400" aria-label="Budget (Schieberegler)">
+          <div class="bdg-skala" aria-hidden="true"><span id="bdgMin"></span><span id="bdgMax"></span></div>
+          <div class="bdg-pakete" id="bdgPakete" role="radiogroup" aria-label="Pakete"></div>
+          <div class="bdg-tipps" id="bdgTipps" hidden></div>
+        </fieldset>
+      </form>
+      <aside class="calc-summary" aria-live="polite">
+        <span class="calc-label" id="bdgLabel"></span>
+        <div class="calc-total" id="bdgPreis">–</div>
+        <div class="calc-pp" id="bdgStatus"></div>
+        <button type="button" class="btn btn-primary calc-cta" id="bdgAnfragen">Mit diesem Paket anfragen</button>
+        <button type="button" class="bdg-anpassen" id="bdgAnpassen">Im Rechner genau anpassen</button>
+        <div class="calc-incl" id="bdgDabei"></div>
+        <p class="calc-fine">Unverbindlicher Richtpreis inkl. MwSt., ohne Getränke. Verbindlich ist unser schriftliches Angebot.</p>
+      </aside>
+    </div>
+    <div class="calc" id="calcGenau">
       <form class="calc-steps" id="calcForm" novalidate>
         <fieldset class="calc-step calc-anlass-step">
           <legend>Wofür plant ihr?</legend>
@@ -334,6 +385,7 @@
           </div>
         </div>
         <div class="calc-recap" id="calcRecap"></div>
+        <span id="calcRecapBudget"></span>
         <button type="submit" class="btn btn-primary">Anfrage senden</button>
         <p class="form-note">Eure Anfrage landet direkt in unserem Kalender. Nur falls das ausnahmsweise nicht klappt, öffnet sich stattdessen euer E-Mail-Programm.</p>
         <p class="form-note">Mit dem Absenden werden eure Angaben zur Bearbeitung der Anfrage verarbeitet — Einzelheiten in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
@@ -375,7 +427,7 @@
 </footer>
 
 <script src="js/catering-gerichte.js?v=4"></script>
-<script src="js/catering-preise.js?v=2"></script>
+<script src="js/catering-preise.js?v=3"></script>
 <script>
   document.documentElement.classList.add('js');
 
@@ -538,13 +590,14 @@
       if (window.RL_WOCHE_VORSCHAU) wocheSetzen(window.RL_WOCHE_VORSCHAU);
     }
     ansicht();
+    document.dispatchEvent(new Event('rl:kalender'));   // Budget-Regler: belegte Tage jetzt bekannt
   })();
 
   // ---- Formate als Auswahlkarten (inkl. Mittagstisch auf Anfrage)
   const fWrap = $('calcFormats');
   Object.entries(P.formate).concat([['mittagstisch', P.mittagstisch]]).forEach(([key, f]) => {
     // Bewusst ohne Einzelpreise (Entscheidung Felix 29.11.2026): Kunden sehen nur das Ergebnis.
-    const preis = f.service ? `ab ${P.schwelleService} Gästen` : (key === 'abholung' ? `ab ${P.mindestGaeste} Gästen` : 'nach Absprache');
+    const preis = f.nurAnfrage ? 'Preis auf Anfrage' : f.service ? `ab ${P.schwelleService} Gästen` : (key === 'abholung' ? `ab ${P.mindestGaeste} Gästen` : 'nach Absprache');
     const zus = '';
     const label = document.createElement('label');
     label.className = 'calc-format';
@@ -970,6 +1023,18 @@
     $('calcNote').textContent = hinweise.join(' ');
     zustand.ergebnis = { gaeste, km: f.service ? km : 0, datum, gesamt: Math.round(gesamt), proKopf, beschreibung: beschreibung.join(', ') };
     $('calcRecap').innerHTML = `<b>Eure Auswahl:</b> ${zustand.ergebnis.beschreibung}, ${gaeste} Gäste${f.service ? ', ' + km + ' km' : ''}${datum ? ', ' + new Date(datum + 'T12:00:00').toLocaleDateString('de-DE') : ''} – Richtpreis ${eur(proKopf)} pro Person (gesamt ${eur(zustand.ergebnis.gesamt)})`;
+    // Buffet: kein Rechnerpreis, sondern persönliches Angebot (Vorschlag 29.12.2026, Felix: „Buffets sind lästig“)
+    if (f.nurAnfrage) {
+      $('calcLabel').textContent = f.name;
+      $('calcPP').textContent = 'Auf Anfrage';
+      $('calcTotal').textContent = `Für ${gaeste} Gäste machen wir euch gern ein persönliches Angebot. Einen Richtpreis seht ihr sofort bei Live-Cooking oder Foodtruck.`;
+      $('calcTable').innerHTML = ''; $('calcNote').textContent = '';
+      $('calcIncl').innerHTML = $('calcIncl').innerHTML.replace(/<li>Ausgleich auf den Mindestumsatz<\/li>/, '').replace('im Gesamtpreis enthalten', 'im Angebot enthalten');
+      zustand.ergebnis = { gaeste, km, datum, gesamt: null, beschreibung: `${beschreibung.join(', ')}, Preis auf Anfrage, ${gaeste} Gäste, ${km} km` };
+      $('calcRecap').innerHTML = '<b>Eure Auswahl:</b> ' + esc(zustand.ergebnis.beschreibung) + (datum ? ', ' + new Date(datum + 'T12:00:00').toLocaleDateString('de-DE') : '');
+      $('calcCta').textContent = $('anfrageTitel').textContent = 'Buffet anfragen';
+      return;
+    }
     // Markttage Mi/Do: kein Rechnerpreis, sondern „Preis auf Anfrage“ – sonst erschrecken Leute,
     // die versehentlich Donnerstag statt Freitag wählen (Felix 19.12.2026)
     const markttag = f.service && regel && regel.name === 'Markttag';
@@ -1094,7 +1159,7 @@
     }
     const r = zustand.ergebnis;
     const posten = [...document.querySelectorAll('#calcTable tr')].map((tr) => tr.innerText.replace(/\s+/g, ' ').trim()).join('; ');
-    const rechnerText0 = r.gesamt === null ? `Preisrechner: ${r.beschreibung}` : `Preisrechner: ${r.beschreibung}; ${r.gaeste} Gäste; ${r.km} km; Richtpreis ${eur(r.proKopf)} pro Person, gesamt ${eur(r.gesamt)}`;
+    const rechnerText0 = (zustand.budgetInfo ? zustand.budgetInfo + '\n' : '') + (r.gesamt === null ? `Preisrechner: ${r.beschreibung}` : `Preisrechner: ${r.beschreibung}; ${r.gaeste} Gäste; ${r.km} km; Richtpreis ${eur(r.proKopf)} pro Person, gesamt ${eur(r.gesamt)}`);
     const rechnerText = rechnerText0 + (posten ? `\nKalkulation (intern): ${posten}` : '');
     const subject = encodeURIComponent('Catering-Anfrage (Preisrechner): ' + d.get('name'));
     const body = encodeURIComponent(
@@ -1158,6 +1223,7 @@
     ['rechner','calcSummary','anfrage'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
   })();
 </script>
+<script src="js/budget-regler.js?v=1"></script>
 <script src="js/food-karussell.js?v=23" defer></script>
 <script>
 /* Food-Karussell im Preisrechner: zeigt die Catering-Gerichte mit Foto und wählt sie direkt im Rechner aus. */

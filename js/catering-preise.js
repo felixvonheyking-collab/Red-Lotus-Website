@@ -136,7 +136,7 @@ window.RL_PREISE = {
     },
     livecooking: {
       name: "Live-Cooking-Station",
-      kurz: "Wir kochen vor den Augen eurer Gäste an einer Wok-Station in eurer Location (Starkstrom nötig).",
+      kurz: "Wir kochen vor den Augen eurer Gäste an einer Wok-Station in eurer Location. Ideal ist Starkstrom. Mit normalen Steckdosen geht es auch, dann dauert die Ausgabe etwas länger.",
       service: true, inklusiveHauptgerichte: 2, veggieInklusive: true,   // wie Foodtruck-Catering
       anker: [[50, 26], [65, 25], [100, 19.5], [150, 17], [250, 16]],   // wie Foodtruck-Catering
       // Felix, 29.11.2026: ohne Anhänger 200 € weniger Pauschale
@@ -147,7 +147,7 @@ window.RL_PREISE = {
     buffet: {
       name: "Buffet",
       kurz: "Warmes Buffet mit drei Hauptgerichten, von uns aufgebaut, betreut und am Ende wieder abgeräumt.",
-      service: true, inklusiveHauptgerichte: 3,              // Felix bestätigt Vorschlag, 29.11.2026
+      nurAnfrage: true, service: true, inklusiveHauptgerichte: 3,              // Felix bestätigt Vorschlag, 29.11.2026
       anker: [[50, 24], [100, 20], [150, 18], [250, 17]],   // VORSCHLAG, im gleichen Verhältnis gesenkt wie Foodtruck (29.11.2026)
       pauschaleKlein: 550, pauschaleGross: 550
     },
