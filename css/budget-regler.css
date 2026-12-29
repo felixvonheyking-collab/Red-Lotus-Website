@@ -7,7 +7,7 @@
 /* Im Budget-Modus: Preisleiste des genauen Rechners aus, Anfrage erst nach der Paketwahl */
 .modus-budget .calc-bar{display:none}
 .budget-offen #anfrage{display:none}
-.bdg-wege{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bdg-wege{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bdg-wege .calc-format-body{padding:18px 16px}
 .bdg-wege .calc-format-body b{line-height:1.2;white-space:nowrap;margin-bottom:8px}
 .calc-format-body .bdg-empfehlung{margin:0 0 6px;line-height:1.3}

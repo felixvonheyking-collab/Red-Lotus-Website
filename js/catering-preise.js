@@ -137,7 +137,7 @@ window.RL_PREISE = {
     livecooking: {
       name: "Live-Cooking-Station",
       kurz: "Wir kochen vor den Augen eurer Gäste an einer Wok-Station in eurer Location. Ideal ist Starkstrom. Mit normalen Steckdosen geht es auch, dann dauert die Ausgabe etwas länger.",
-      service: true, inklusiveHauptgerichte: 2, veggieInklusive: true,   // wie Foodtruck-Catering
+      nurAnfrage: true, service: true, inklusiveHauptgerichte: 2, veggieInklusive: true,   // wie Foodtruck-Catering
       anker: [[50, 26], [65, 25], [100, 19.5], [150, 17], [250, 16]],   // wie Foodtruck-Catering
       // Felix, 29.11.2026: ohne Anhänger 200 € weniger Pauschale
       pauschaleKlein: 150, pauschaleGross: 350,

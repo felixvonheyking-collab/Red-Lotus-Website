@@ -194,12 +194,11 @@
             <legend>Habt ihr Starkstrom?</legend>
             <div class="calc-anlass">
               <label><input type="radio" name="bdgStrom" value="ja"><span>Ja</span></label>
-              <label><input type="radio" name="bdgStrom" value="steckdose"><span>Nur normale Steckdosen</span></label>
+              <label><input type="radio" name="bdgStrom" value="nein"><span>Nein</span></label>
               <label><input type="radio" name="bdgStrom" value="unklar"><span>Weiß ich nicht</span></label>
             </div>
             <p class="calc-hint" id="bdgStromHint"></p>
           </fieldset>
-          <p class="calc-hint" id="bdgTruckHint" hidden>Der Truck braucht einen Starkstromanschluss und mindestens 3,20&nbsp;m × 2&nbsp;m Platz.</p>
         </fieldset>
         <fieldset class="calc-step">
           <legend><span class="calc-n">3</span> Euer Budget</legend>
@@ -1023,16 +1022,16 @@
     $('calcNote').textContent = hinweise.join(' ');
     zustand.ergebnis = { gaeste, km: f.service ? km : 0, datum, gesamt: Math.round(gesamt), proKopf, beschreibung: beschreibung.join(', ') };
     $('calcRecap').innerHTML = `<b>Eure Auswahl:</b> ${zustand.ergebnis.beschreibung}, ${gaeste} Gäste${f.service ? ', ' + km + ' km' : ''}${datum ? ', ' + new Date(datum + 'T12:00:00').toLocaleDateString('de-DE') : ''} – Richtpreis ${eur(proKopf)} pro Person (gesamt ${eur(zustand.ergebnis.gesamt)})`;
-    // Buffet: kein Rechnerpreis, sondern persönliches Angebot (Vorschlag 29.12.2026, Felix: „Buffets sind lästig“)
+    // Buffet und Live-Cooking: kein Rechnerpreis, sondern persönliches Angebot (Vorschlag 29.12.2026; Felix: Buffets sind lästig, Live-Cooking ist auch mit Buffet)
     if (f.nurAnfrage) {
       $('calcLabel').textContent = f.name;
       $('calcPP').textContent = 'Auf Anfrage';
-      $('calcTotal').textContent = `Für ${gaeste} Gäste machen wir euch gern ein persönliches Angebot. Einen Richtpreis seht ihr sofort bei Live-Cooking oder Foodtruck.`;
+      $('calcTotal').textContent = `Für ${gaeste} Gäste machen wir euch gern ein persönliches Angebot. Einen Richtpreis seht ihr sofort beim Foodtruck.`;
       $('calcTable').innerHTML = ''; $('calcNote').textContent = '';
       $('calcIncl').innerHTML = $('calcIncl').innerHTML.replace(/<li>Ausgleich auf den Mindestumsatz<\/li>/, '').replace('im Gesamtpreis enthalten', 'im Angebot enthalten');
       zustand.ergebnis = { gaeste, km, datum, gesamt: null, beschreibung: `${beschreibung.join(', ')}, Preis auf Anfrage, ${gaeste} Gäste, ${km} km` };
       $('calcRecap').innerHTML = '<b>Eure Auswahl:</b> ' + esc(zustand.ergebnis.beschreibung) + (datum ? ', ' + new Date(datum + 'T12:00:00').toLocaleDateString('de-DE') : '');
-      $('calcCta').textContent = $('anfrageTitel').textContent = 'Buffet anfragen';
+      $('calcCta').textContent = $('anfrageTitel').textContent = `${f.name} anfragen`;
       return;
     }
     // Markttage Mi/Do: kein Rechnerpreis, sondern „Preis auf Anfrage“ – sonst erschrecken Leute,

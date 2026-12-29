@@ -7,12 +7,9 @@
   if (!box) return;
 
   const WEGE = {
-    livecooking: {
-      name: 'Live-Cooking', kurz: 'Wir kochen bei euch vor Ort an unserer Wok-Station.',
-      tipp: 'Unsere Empfehlung', dabei: ['Wok-Station vor Ort', 'Personal, Auf- und Abbau', 'Einweggeschirr und Besteck']
-    },
     anhaenger: {
       name: 'Foodtruck', kurz: 'Wir kommen mit der Knutschkugel oder dem großen Truck.',
+      tipp: 'Unsere Empfehlung',
       dabei: ['Foodtruck vor Ort, 3 Stunden Ausgabe', 'Personal, Auf- und Abbau', 'Einweggeschirr und Besteck']
     },
     abholung: {
@@ -33,13 +30,13 @@
     ]
   };
   const STROM = {
-    ja: { kurz: 'Starkstrom vorhanden', hinweis: '' },
-    steckdose: { kurz: 'nur normale Steckdosen', hinweis: 'Geht auch. Die Ausgabe dauert dann länger, den Ablauf besprechen wir mit euch.' },
-    unklar: { kurz: 'Strom noch unklar', hinweis: 'Starkstrom ist die runde rote Steckdose mit fünf Löchern, oft in Keller, Garage oder Halle. Ohne sie geht es auch, dann dauert die Ausgabe länger.' }
+    ja: { kurz: 'Starkstrom vorhanden', hinweis: 'Perfekt. Dazu brauchen wir mindestens 3,20 m × 2 m Platz für den Truck.' },
+    nein: { kurz: 'kein Starkstrom', hinweis: 'Der Truck braucht Starkstrom. Schreibt uns, dann besprechen wir, was bei euch möglich ist.' },
+    unklar: { kurz: 'Strom noch unklar', hinweis: 'Starkstrom ist die runde rote Steckdose mit fünf Löchern, oft in Keller, Garage oder Halle.' }
   };
 
   const euro = (n) => eur(Math.round(n));
-  const st = { weg: 'livecooking', gaeste: 80, datum: '', km: P.anfahrt.inklusiveKm, strom: '', budget: 2400, budgetSelbst: false, gewaehlt: null, liste: {}, spar: null };
+  const st = { weg: 'anhaenger', wunsch: 'anhaenger', gaeste: 80, datum: '', km: P.anfahrt.inklusiveKm, strom: '', budget: 2400, budgetSelbst: false, gewaehlt: null, liste: {}, spar: null };
 
   // ---- Paketpreis über den echten Rechner: Zustand merken, rechnen, zurückstellen
   const FELDER = ['calcGaeste', 'calcGaesteRange', 'calcDatum', 'calcKm', 'calcPremium', 'calcStueck', 'anlass'];
@@ -98,7 +95,7 @@
       const termin = sparTermin();
       if (termin && !klein() && termin !== st.datum) {
         st.spar = { datum: termin, preis: {} };
-        ['livecooking', 'anhaenger'].forEach((weg) => { st.spar.preis[weg] = preis(weg, PAKETE.service[0], termin); });
+        st.spar.preis.anhaenger = preis('anhaenger', PAKETE.service[0], termin);
       }
     });
   }
@@ -131,9 +128,8 @@
     });
     $('bdgGaesteHint').textContent = klein() ? `Unter ${P.schwelleService} Gästen gibt es bei uns Abholung. Für kleinere Runden vor Ort fragt uns gern an.` : '';
     $('bdgKmFeld').hidden = st.weg === 'abholung';
-    $('bdgStrom').hidden = st.weg !== 'livecooking';
-    $('bdgStromHint').textContent = st.strom ? STROM[st.strom].hinweis : 'Ideal ist Starkstrom. Mit normalen Steckdosen geht es auch, dann dauert die Ausgabe etwas länger.';
-    $('bdgTruckHint').hidden = st.weg !== 'anhaenger';
+    $('bdgStrom').hidden = st.weg !== 'anhaenger';
+    $('bdgStromHint').textContent = st.strom ? STROM[st.strom].hinweis : 'Der Truck braucht einen Starkstromanschluss und mindestens 3,20 m × 2 m Platz.';
     const belegt = st.datum && zustand.belegt && zustand.belegt.has(st.datum);
     $('bdgDatumHint').textContent = belegt ? 'Dieser Tag ist laut unserem Kalender leider schon vergeben. Fragt gern nach einem anderen Termin.' : '';
     $('bdgDatumHint').hidden = !belegt;
@@ -178,7 +174,7 @@
   function neuRechnen(sofort) {
     clearTimeout(warten);
     const los = () => {
-      if (klein()) st.weg = 'abholung';
+      st.weg = klein() ? 'abholung' : st.wunsch;
       if (!st.budgetSelbst) st.budget = Math.max(100, Math.round(st.gaeste * 30 / 50) * 50);
       preiseHolen(); rendern();
     };
@@ -195,7 +191,7 @@
     formateFreigeben(); ansicht();
     $('anlass').value = '';   // im Budget-Modus nicht abgefragt, also nichts vorgeben
     // Budget und Strom gehen mit der Anfrage mit und sind für den Kunden sichtbar
-    zustand.budgetInfo = `Budget ca. ${euro(st.budget)}` + (st.weg === 'livecooking' ? `; Strom: ${st.strom ? STROM[st.strom].kurz : 'nicht angegeben'}` : '');
+    zustand.budgetInfo = `Budget ca. ${euro(st.budget)}` + (st.weg === 'anhaenger' ? `; Strom: ${st.strom ? STROM[st.strom].kurz : 'nicht angegeben'}` : '');
     $('calcRecapBudget').textContent = zustand.budgetInfo.replace('; ', ' · ');
   }
   function zeige(modus) {
@@ -220,7 +216,7 @@
   $('bdgForm').addEventListener('input', (e) => {
     const t = e.target;
     if (t.name === 'bdgPaket') { st.gewaehlt = t.value; const v = t.value; rendern(); const n = document.querySelector(`input[name="bdgPaket"][value="${v}"]`); if (n) n.focus({ preventScroll: true }); return; }
-    if (t.name === 'bdgWeg') { st.weg = t.value; st.gewaehlt = null; return rendern(); }
+    if (t.name === 'bdgWeg') { st.weg = st.wunsch = t.value; st.gewaehlt = null; return rendern(); }
     if (t.name === 'bdgStrom') { st.strom = t.value; return rendern(); }
     if (t.id === 'bdgRange' || t.id === 'bdgZahl') { st.budget = Math.max(0, Math.round(+t.value || 0)); st.budgetSelbst = true; st.gewaehlt = null; return rendern(); }
     if (t.id === 'bdgGaeste') st.gaeste = Math.min(Math.max(Math.round(+t.value || 0), P.mindestGaeste), P.maxGaeste);
@@ -232,7 +228,7 @@
   $('bdgTipps').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     st.gewaehlt = null;
-    if (b.dataset.weg) { st.weg = b.dataset.weg; rendern(); }
+    if (b.dataset.weg) { st.weg = st.wunsch = b.dataset.weg; rendern(); }
     if (b.dataset.datum) { st.datum = b.dataset.datum; felderFuellen(); neuRechnen(true); }
   });
   $('bdgAnfragen').addEventListener('click', () => { uebernehmen(); wurzel.classList.remove('budget-offen'); gehZu($('anfrage')); });
