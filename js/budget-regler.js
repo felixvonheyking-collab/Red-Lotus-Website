@@ -106,7 +106,8 @@
   }
 
   const passt = (p) => p.preis !== null && p.preis <= st.budget;
-  const bestes = (liste) => liste.filter(passt).sort((a, b) => a.preis - b.preis).pop() || null;
+  // Vorspeise und Dessert nie automatisch vorauswählen, nur auf Klick (Felix, 30.12.2026: Desserts sind bei unseren Kunden unüblich)
+  const bestes = (liste) => liste.filter((p) => passt(p) && !extras(p).length).sort((a, b) => a.preis - b.preis).pop() || null;
   function aktuelles() {
     const l = st.liste[st.weg] || [];
     return l.find((p) => p.id === st.gewaehlt) || bestes(l) || l.find((p) => p.preis !== null) || null;
