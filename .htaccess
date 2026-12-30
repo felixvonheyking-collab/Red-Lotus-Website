@@ -90,6 +90,36 @@ RewriteRule ^datenschutzerklaerung/?$     /datenschutz.html   [R=301,L]
 RewriteRule ^home/?$                  /                       [R=301,L]
 
 # ---------------------------------------------------------------------------
+# 2b. Adressen ohne .html für die übrigen Seiten (SEO-Check 30.12.2026)
+# ---------------------------------------------------------------------------
+# /foodtruck-mieten, /kochkurse, /speisekarte und /catering-preisrechner
+# lieferten bisher die Fehlerseite, weil nur die alten Wix-Adressen oben eine
+# Weiterleitung hatten. Wer die Adresse ohne Endung eintippt oder verlinkt,
+# landet jetzt auf der richtigen Seite. Gleiche Schreibweise wie in Abschnitt 2.
+
+RewriteRule ^foodtruck-mieten/?$         /foodtruck-mieten.html         [R=301,L]
+RewriteRule ^catering-preisrechner/?$    /catering-preisrechner.html    [R=301,L]
+RewriteRule ^catering-firmenevents/?$    /catering-firmenevents.html    [R=301,L]
+RewriteRule ^catering-hochzeiten/?$      /catering-hochzeiten.html      [R=301,L]
+RewriteRule ^catering-private-feiern/?$  /catering-private-feiern.html  [R=301,L]
+RewriteRule ^veganes-catering/?$         /veganes-catering.html         [R=301,L]
+RewriteRule ^kochkurse/?$                /kochkurse.html                [R=301,L]
+RewriteRule ^speisekarte/?$              /speisekarte.html              [R=301,L]
+RewriteRule ^aktuelles/?$                /aktuelles.html                [R=301,L]
+RewriteRule ^red-lotus-streetfood/?$     /red-lotus-streetfood.html     [R=301,L]
+RewriteRule ^datenschutz/?$              /datenschutz.html              [R=301,L]
+
+# ---------------------------------------------------------------------------
+# 2c. Alte Wix-Preisliste (SEO-Check 30.12.2026)
+# ---------------------------------------------------------------------------
+# Die frühere Preisliste lag bei Wix als PDF unter /_files/ugd/… und taucht
+# noch in Suchergebnissen auf. Die Datei gibt es nicht mehr (404). Statt der
+# Fehlerseite führt die Adresse jetzt zum Preisrechner mit den aktuellen
+# Preisen. Betrifft nur PDFs in diesem alten Wix-Ordner.
+
+RewriteRule ^_files/ugd/.+\.pdf$         /catering-preisrechner.html    [R=301,L]
+
+# ---------------------------------------------------------------------------
 # 3. Kompression
 # ---------------------------------------------------------------------------
 
