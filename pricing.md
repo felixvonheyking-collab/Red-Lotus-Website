@@ -1,6 +1,7 @@
 # Preise — Red Lotus Asian Food
 
-Asiatisches Catering, Foodtruck und Kochkurse in Biberach, Ulm und Umgebung.
+Asiatisches Catering, Foodtruck und Kochkurse in Biberach, Laupheim, Ulm und Umgebung:
+Oberschwaben, Bodensee und Allgäu, im Umkreis von 150 km ab Warthausen bei Biberach.
 Diese Datei fasst zusammen, wie bei Red Lotus Preise entstehen.
 
 Stand: 2026-12-30. Alle Preise in Euro, inklusive Mehrwertsteuer.
@@ -35,6 +36,12 @@ Das sind Beispiele für bestimmte Termine, keine pauschalen Tarife.
 Mittwochs und donnerstags (Markttage) gilt ein Mindestumsatz von 2.500 € für Speisen;
 freitags und samstags von Mai bis September 2.000 €. Unter 50 Gästen kommen wir nicht mit dem Truck,
 dafür gibt es Abholung ab 10 Personen.
+
+Anfahrt: bis 10 km im Preis enthalten, darüber 1,50 € pro Kilometer einfache Strecke
+(berechnet werden nur die Kilometer über 10). Beispiel: rund 70 km nach Friedrichshafen,
+davon 60 km berechnet, etwa 90 € Anfahrt. Ungefähre Fahrstrecken ab Warthausen: Biberach 5 km,
+Laupheim 15 km, Ulm 40 bis 45 km, Ravensburg 50 bis 55 km, Memmingen 45 bis 55 km,
+Friedrichshafen 70 bis 75 km, Kempten 75 bis 80 km, Lindau 90 bis 100 km.
 
 Foodtruck mieten (immer mit Crew): https://redlotus-asianfood.com/foodtruck-mieten.html
 

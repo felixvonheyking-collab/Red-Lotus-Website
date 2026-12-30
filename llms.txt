@@ -1,6 +1,7 @@
 # Red Lotus Asian Food
 
-> Asiatisches Catering, Foodtruck und Kochkurse in Biberach, Ulm und Umgebung.
+> Asiatisches Catering, Foodtruck und Kochkurse in Biberach, Laupheim, Ulm und
+> Umgebung: Oberschwaben, Bodensee und Allgäu, im Umkreis von 150 km.
 > Zwei Personen, zwei Foodtrucks, seit Sommer 2022. Jede Portion wird frisch
 > vor Ort gekocht – kein Vorkochen, kein Aufwärmen.
 
@@ -10,12 +11,15 @@
 - **Inhaber:** Felix von Heyking (Organisation), Pearl (Küche)
 - **Sitz:** Am Berggrüble 7, 88447 Warthausen, Baden-Württemberg, Deutschland
 - **Aktiv seit:** Sommer 2022
-- **Einsatzgebiet:** Umkreis von rund 150 km um Biberach an der Riß – unter anderem
-  Biberach, Ulm, Neu-Ulm, Laupheim, Warthausen, Memmingen, Ravensburg,
-  Friedrichshafen, Augsburg, Stuttgart
+- **Einsatzgebiet:** Umkreis von rund 150 km ab Warthausen bei Biberach an der Riß:
+  Oberschwaben, Ulmer Region, Bodensee und Allgäu – unter anderem Biberach, Laupheim,
+  Warthausen, Ulm, Neu-Ulm, Ravensburg, Friedrichshafen, Lindau, Konstanz, Memmingen,
+  Leutkirch, Wangen im Allgäu, Kempten, Augsburg, Stuttgart
+- **Anfahrt:** bis 10 km im Preis enthalten, darüber 1,50 € pro Kilometer einfache Strecke
+  (berechnet werden nur die Kilometer über 10)
 - **Küche:** thailändisch und südostasiatisch geprägt; immer mindestens ein veganes
   und ein Gericht ohne glutenhaltige Zutaten im Angebot (Spuren im Truck nicht ausschließbar)
-- **Bewertungen:** 5,0 von 5 Sternen bei 28 Google-Bewertungen (Stand 29.11.2026)
+- **Bewertungen:** 5,0 von 5 Sternen bei 29 Google-Bewertungen (Stand 20.12.2026)
 - **Kontakt:** +49 151 55460254 (auch WhatsApp), info@redlotus-asianfood.com
 
 ## Leistungen
@@ -30,11 +34,14 @@
   vor Ort ab 50 Gästen (30 bis 50 auf Anfrage), kleine Runden von 10 bis 30 Personen
   nur als Abholung.
   https://redlotus-asianfood.com/catering-private-feiern.html
-- **Veganes Catering** – 16 der 25 Gerichte im Repertoire sind vegan; komplett
+- **Veganes Catering** – 18 der 30 Gerichte im Repertoire sind vegan; komplett
   vegane Buffets ebenso möglich wie gemischte.
   https://redlotus-asianfood.com/veganes-catering.html
 - **Foodtruck mieten** – einen der beiden Trucks mit Crew für Firmenfeier, Hochzeit,
   Geburtstag oder Sommerfest buchen; nie ohne Personal. Ab 50 Gästen, mit Strom-, Platz- und Preisangaben.
+  Ungefähre Fahrstrecken ab Warthausen: Biberach 5 km, Laupheim 15 km, Ulm und Neu-Ulm 40 bis 45 km,
+  Ravensburg 50 bis 55 km, Memmingen 45 bis 55 km, Leutkirch 50 bis 55 km, Friedrichshafen 70 bis 75 km,
+  Wangen im Allgäu 70 bis 75 km, Kempten 75 bis 80 km, Lindau 90 bis 100 km, Konstanz 95 bis 120 km.
   https://redlotus-asianfood.com/foodtruck-mieten.html
 - **Foodtruck und Wochenmarkt** – zwei Truckgrößen, autark ohne
   Wasseranschluss.
@@ -75,12 +82,13 @@ Vollständige Fragen und Antworten: https://redlotus-asianfood.com/faq.html
 
 ## Speisekarte Foodtruck & Wochenmarkt
 
-25 Gerichte im Repertoire. Aus dieser Auswahl wird der wechselnde Wochenplan
+30 Gerichte im Repertoire, 18 davon gibt es vegan. Aus dieser Auswahl wird der wechselnde Wochenplan
 zusammengestellt; gelegentlich kommen neue Gerichte dazu. Die Preise am Truck stehen vor Ort an der Tafel und gelten nicht für Catering
 (Catering-Richtpreis: https://redlotus-asianfood.com/catering-preisrechner.html).
 
 **Vorspeisen**
 - Vietnamesische Sommerrollen – Reispapier, frisches Gemüse, selbstgemachter Hoisin-Erdnussdip, vegan
+- Frühlingsrollen – selbstgemacht, Glasnudeln, gemischtes Hackfleisch, Karotten, Mu-Err, Spitzkohl, dazu Sweet Chili Sauce; vegan ohne Hackfleisch
 
 **Currys** (mit Jasminreis)
 - Grünes Thai Curry – feurig, Zucchini, grüne Bohnen, Karotten, auch vegan
@@ -89,12 +97,14 @@ zusammengestellt; gelegentlich kommen neue Gerichte dazu. Die Preise am Truck st
 - Massaman Thai Curry – würzig, Kokosmilch, Kartoffeln, auch vegan
 - Nepalesisches Pilzcurry – mild, Champignons, Erbsen, Tomaten, auch vegan
 - Java Curry – Kichererbsen, Koriander, Limette, auch vegan
+- Japanisches Curry – Kartoffeln, Zwiebeln, Karotte in cremiger Currysauce, mit panierter Hähnchenbrust oder veganem Hack, auch vegan
 
 **Nudelgerichte**
 - Pad Thai – Reisbandnudeln in selbstgemachter Sauce, mit Ei, auch vegetarisch
 - Yakisoba – Ramennudeln mit Spitzkohl, Ingwer, Knoblauch, auch vegan
 - Ma Yi Shang Shu – Glasnudeln in Doubanjiang und Sojasoße, Paprika, Frühlingszwiebeln, dazu Gurke und Sichuan-Chiliöl. Mit Hackfleisch oder vegan
 - Kimchi Udonnudeln – Gochujang, Kimchi, Nori. Mit Bacon, Hähnchen oder Crispy Tofu (vegetarisch), ohne oder mit Spiegelei
+- Sichuan Beef Noodles – leicht scharf angebratene Nudeln mit Wokgemüse, Ingwer und Knoblauch. Mit Rindfleisch, Hähnchen oder Tofu (vegetarisch)
 
 **Aus dem Wok**
 - Orange Chicken – süß-saure Orangensoße, Brokkoli, Paprika, auch vegetarisch
@@ -114,13 +124,15 @@ zusammengestellt; gelegentlich kommen neue Gerichte dazu. Die Preise am Truck st
 - Thailändischer Glasnudelsalat – Glasnudeln, Rotkohl, Minze, Koriander, auch vegan
 - Soba Nudelsalat – Buchweizennudeln, Ponzudressing, Edamame, viel Knoblauch, auch vegan
 - Ramennudelsalat mit Sesamdressing – Rotkohl, Karotten, Tomaten, Gurken, auch vegetarisch
-- Bun Bun Salat – Reisnudeln, Babyspinat, Minze; Hähnchenbrust oder veganes Hack, vegetarisch, auf Wunsch vegan
+- Bun Bun Salat – Reisnudeln, Babyspinat, Minze; Hähnchenbrust oder veganes Hack, auch vegan
 
-**Suppe**
+**Suppen**
 - Indonesische Glasnudelsuppe – Hühnersuppe mit Mu-Err-Pilzen, Champignons, Paprika
+- Tom Kha Gai – Kokosmilch und Hühnerbrühe mit Hähnchenbrust, Champignons, Zitronengras, Galgant, Kaffirlimettenblättern; dazu Reisbandnudeln
 
 **Dessert**
 - Mango Sticky Rice – selbstgemacht, Kokossoße, Flugmango, vegan
+- Süße Sommerrollen – Reispapierrollen mit frischem Obst wie Erdbeere, Banane und Apfel, dazu ein cremiger Dip
 
 Enthält Nüsse: Hoisin Chicken (Cashew); Sommerrollen-Dip enthält Erdnüsse. Enthält Ei: Pad Thai; Ramennudelsalat und
 Kimchi Udon auf Wunsch. Am Truck bar oder PayPal, keine Kartenzahlung.
@@ -146,6 +158,7 @@ Das sind Beispiele für bestimmte Termine, keine pauschalen Tarife.
 Mittwochs und donnerstags (Markttage) gilt ein Mindestumsatz von 2.500 € für Speisen;
 freitags und samstags von Mai bis September 2.000 €. Unter 50 Gästen kommen wir nicht mit dem Truck,
 dafür gibt es Abholung ab 10 Personen.
+Anfahrt: bis 10 km im Preis enthalten, darüber 1,50 € pro Kilometer einfache Strecke.
 Infosheet für Veranstalter (PDF): https://redlotus-asianfood.com/downloads/red-lotus-veranstalter-infosheet.pdf
 Speisekatalog mit Fotos (PDF): https://redlotus-asianfood.com/downloads/red-lotus-speisekatalog.pdf
 
