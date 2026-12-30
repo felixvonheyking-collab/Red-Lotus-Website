@@ -296,7 +296,7 @@ Handfest und rund – Marktbuden-Schilder, keine App-Chips.
 Volle Breite direkt unter der Markise, `aria-hidden`, ohne Pointer-Events. SVG-Bogen (Kabel `#5a4a3e`, 2px) mit 20 Birnen (r 7) in `bulb`, Glow-Filter. Birnen schalten beim Laden nacheinander ein (siehe Motion). Rein dekorativ, trägt keine Information.
 
 ### Tourplan-Tafel
-Kreidetafel mit 6px `chalk-frame`-Rahmen, 12px Radius, Streifen aus `repeating-linear-gradient` (13px `chalk-dark`, 1px `chalk-line`). Titel Anton in Bernstein, Zeilen in Versalien mit tabellarischen Ziffern, Wochentag Bernstein. Der heutige Markttag wird per JS Bernstein und bekommt ein „heute"-Pillenetikett. Gleicher Aufbau als **Preistafel** (16px Radius, gestrichelte Zeilen, Preise in Bricolage 700 24px rechtsbündig).
+Kreidetafel mit 6px `chalk-frame`-Rahmen, 12px Radius, Streifen aus `repeating-linear-gradient` (13px `chalk-dark`, 1px `chalk-line`). Titel Anton in Bernstein, Zeilen in Versalien mit tabellarischen Ziffern, Wochentag Bernstein. Der heutige Markttag wird per JS Bernstein und bekommt ein „heute"-Pillenetikett. Gleicher Aufbau als **Preistafel** (16px Radius, gestrichelte Zeilen, Preis pro Person in Bricolage 700 24px Bernstein, direkt darunter der Gesamtpreis in Inter Tight 600 16px Creme, rechtsbündig, bis 560px linksbündig unter der Beschreibung; beide Preise immer zusammen mit Gästezahl und Bedingungen).
 
 ### Polaroid mit Klebestreifen
 `polaroid`-Papier, 12px Rand, 44px unten für die Anton-Beschriftung in Weinrot; 3px Radius; Klebestreifen als `::before` (92×26px, `tape`, −3°) oben mittig. Bild füllt den Rahmen (`object-fit: cover`). Verwendet im Hero, bei den Trucks (4:3), Story (4:5) und Galerie (1:1).

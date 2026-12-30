@@ -12,6 +12,12 @@
 .kosten-beispiele li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:12px 0;border-bottom:1px dashed rgba(246,236,220,.22)}
 .kosten-beispiele small{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .kosten-beispiele b{font-family:"Bricolage",sans-serif;font-weight:700;font-size:1.35rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--amber)}
+.kosten-h{font-family:"Bricolage",sans-serif;font-weight:700;font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;color:var(--cream);margin:32px 0 0;max-width:760px}
+.kosten-h + .kosten-beispiele{margin-top:14px}
+.kosten-preis{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.kosten-preis b,.kosten-preis span{display:block}
+.kosten-preis span{font-weight:600;font-size:16px;color:var(--cream);margin-top:2px}
+@media (max-width:560px){.kosten-beispiele li{flex-direction:column;align-items:flex-start;gap:8px}.kosten-preis{text-align:left}}
 .kosten-fein{font-size:14.5px;color:var(--muted);margin:14px 0 0;max-width:760px}
 .kosten-fein a{color:var(--cream);text-underline-offset:3px;display:inline-block;padding-block:3px}
 #kosten-fragen{background:var(--night)}
@@ -99,6 +105,7 @@
 .calc-label{display:block;font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:17px;color:var(--amber)}
 .calc-total{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(3rem,5vw,4.2rem);line-height:1;color:#f4efe8;margin:12px 0 6px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .calc-pp{color:var(--muted);font-size:15px;margin-bottom:16px}
+.calc-pp b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;color:var(--amber);margin:0 0 8px;font-variant-numeric:tabular-nums}
 .calc-table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
 .calc-table td{padding:8px 0;border-top:1px dashed rgba(246,236,220,.2);color:var(--muted);vertical-align:top}
 .calc-table td:last-child{text-align:right;white-space:nowrap;color:#f4efe8;padding-left:12px}

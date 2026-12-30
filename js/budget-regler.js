@@ -169,9 +169,9 @@
     } else if (akt) {
       const rest = st.budget - akt.preis;
       $('bdgPreis').textContent = 'ca. ' + euro(akt.preis);
-      $('bdgStatus').textContent = rest >= 0
+      $('bdgStatus').innerHTML = `<b>${eur(proPerson(akt.preis, st.gaeste))} pro Person</b>` + esc(rest >= 0
         ? `${satz(akt)}, für ${st.gaeste} Gäste. ${rest > 0 ? `${euro(rest)} von eurem Budget bleiben übrig.` : 'Passt genau in euer Budget.'}`
-        : `${satz(akt)}, für ${st.gaeste} Gäste. Das sind ${euro(-rest)} mehr als euer Budget.`;
+        : `${satz(akt)}, für ${st.gaeste} Gäste. Das sind ${euro(-rest)} mehr als euer Budget.`);
     }
     $('bdgDabei').innerHTML = akt || aufAnfrage ? `<b>Enthalten</b><ul>${inhalt(akt || liste[0]).concat(w.dabei, st.weg === 'abholung' ? [] : [st.km > P.anfahrt.inklusiveKm ? `Anfahrt (${st.km} km)` : `Anfahrt bis ${P.anfahrt.inklusiveKm} km`]).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
     $('bdgAnfragen').textContent = aufAnfrage ? 'Für diesen Tag anfragen' : 'Mit diesem Paket anfragen';

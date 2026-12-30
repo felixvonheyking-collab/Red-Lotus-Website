@@ -131,6 +131,10 @@ main{position:relative}
 .prices td small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
 .prices td:last-child{text-align:right;white-space:nowrap;font-family:"Bricolage",sans-serif;font-weight:700;font-size:24px}
 .prices td:last-child small{font-family:"Inter Tight",sans-serif;font-weight:400}
+.prices .pp{display:block;font-weight:700;color:var(--amber);line-height:1.2}
+.prices .pp span{font-size:16px;letter-spacing:0}
+.prices .gesamt{display:block;margin-top:4px;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:16px;color:#f4efe8}
+.prices td:nth-child(2){padding-right:32px}
 .prices .fine2{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
 
 /* market: menu cards on blush (data from the Speiseplan app) */
@@ -250,6 +254,7 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
   .steps,.reviews{grid-template-columns:1fr}
   .prices{padding:22px 18px}.prices th{display:block;width:auto;border-top:1px dashed rgba(246,236,220,.2);padding-bottom:0}.prices tr td{border-top:0}
   .prices tr{display:grid;grid-template-columns:1fr auto;gap:0 12px}.prices tr th{grid-column:1/-1}
+  .prices td:nth-child(2){padding-right:0}.prices .pp span{display:block}
   .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
@@ -263,6 +268,8 @@ footer{background:#0e0807;padding:64px var(--pad) 40px;font-size:15px;color:var(
   .slip{transform:rotate(-1.2deg);padding:22px 18px 16px}
   .board table{font-size:14px;letter-spacing:.04em}.board td:first-child{width:40px}
   .sec{padding:80px 0}
+  /* Preistafel: Preis unter der Beschreibung, damit die Bedingungen die volle Breite haben */
+  .prices tr{grid-template-columns:1fr}.prices td:last-child{text-align:left;padding-top:0}.prices td:nth-child(2){padding-bottom:8px}.prices .pp span{display:inline}
   .ticker span{font-size:20px}
   .menu{padding:22px 20px}
   .format__text,.kurs div{padding:28px 24px}

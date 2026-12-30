@@ -3,7 +3,7 @@
 Asiatisches Catering, Foodtruck und Kochkurse in Biberach, Ulm und Umgebung.
 Diese Datei fasst zusammen, wie bei Red Lotus Preise entstehen.
 
-Stand: 2026-12-06. Alle Preise in Euro, inklusive Mehrwertsteuer.
+Stand: 2026-12-30. Alle Preise in Euro, inklusive Mehrwertsteuer.
 
 ## Wochenmarkt und Foodtruck
 
@@ -17,18 +17,21 @@ Die Gerichte selbst stehen unter https://redlotus-asianfood.com/speisekarte.html
 Aktueller Richtpreis für jede Kombination aus Format, Gästezahl (ab 10, Service-Formate ab 50),
 Gerichten, Geschirr und Anfahrt: https://redlotus-asianfood.com/catering-preisrechner.html
 
-Saisons beim Catering: Oktober bis April günstiger, Mai und Juni bis September etwas teurer,
+Saisons beim Catering: Oktober bis April (außer Dezember) günstiger, Mai und Juni bis September etwas teurer,
 im Dezember lohnt sich frühes Buchen. Große Feste ab 200 Gästen am Wochenende werden günstiger.
-Einstiegsangebot in der Nebensaison: ein Schöpfgericht plus vegane Alternative mit unserem kleinen
+Einstiegsangebot in der Nebensaison: ein bis zwei Schöpfgerichte (z. B. Currys) plus vegane Alternative mit unserem kleinen
 Anhänger für 70 bis 100 Gäste.
 
-Preisbeispiele für Foodtruck-Catering (Richtpreise inkl. MwSt., ohne Getränke, Stand 6.12.2026),
+Preisbeispiele für Foodtruck-Catering pro Person und gesamt (Richtpreise inkl. MwSt., ohne Getränke, Stand 30.12.2026),
 jeweils inklusive Crew, 3 Stunden Ausgabe, Auf- und Abbau, Einweggeschirr und Anfahrt bis 10 km:
-- 80 Gäste, ein Curry und eine vegane Alternative, kleiner Anhänger (Knutschkugel), Dienstag im März:
-  ca. 1.574 € (rund 19,70 € pro Person). Einstiegsangebot, gilt Oktober bis April für 70 bis 100 Gäste.
-- 100 Gäste, zwei Gerichte und eine Veggie-Option, Dienstag im Juli: ca. 2.398 € (24 € pro Person).
-- 200 Gäste, zwei Gerichte und eine Veggie-Option, großer Truck, Samstag im Juli: ca. 3.790 €
-  (18,90 € pro Person, inklusive 5 % Großevent-Rabatt am Wochenende).
+- 80 Gäste: 19,68 € pro Person, ca. 1.574 € gesamt. Dienstag im März, ein bis zwei Currys und eine vegane
+  Alternative, kleiner Anhänger (Knutschkugel). Einstiegsangebot für 70 bis 100 Gäste, Oktober bis April
+  außer Dezember, nicht an Markttagen (Mittwoch und Donnerstag).
+- 100 Gäste: 23,98 € pro Person, ca. 2.398 € gesamt. Dienstag im Juli (Hauptsaison), zwei Hauptgerichte und
+  eine Veggie-Option.
+- 200 Gäste: 18,95 € pro Person, ca. 3.790 € gesamt. Samstag im Juli, zwei Hauptgerichte und eine
+  Veggie-Option, großer Truck, inklusive 5 % Großevent-Rabatt am Wochenende.
+Das sind Beispiele für bestimmte Termine, keine pauschalen Tarife.
 Mittwochs und donnerstags (Markttage) gilt ein Mindestumsatz von 2.500 € für Speisen;
 freitags und samstags von Mai bis September 2.000 €. Unter 50 Gästen kommen wir nicht mit dem Truck,
 dafür gibt es Abholung ab 10 Personen.
