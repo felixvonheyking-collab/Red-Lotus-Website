@@ -23,7 +23,7 @@
   "@id": "https://redlotus-asianfood.com/foodtruck-mieten.html#service",
   "name": "Foodtruck mieten mit Crew",
   "serviceType": "Foodtruck-Vermietung mit Personal",
-  "description": "Asiatischer Foodtruck mit Crew für Firmenfeiern, Hochzeiten, Geburtstage und Feste. Live gekocht vor Ort, drei Stunden Ausgabe, ab 50 Gästen.",
+  "description": "Asiatischer Foodtruck mit Crew für Firmenfeiern, Hochzeiten, Geburtstage und Feste. Live gekocht vor Ort, drei Stunden Ausgabe, ab 50 Gästen. Unterwegs bis 150 km ab Warthausen bei Biberach: Laupheim, Ulm, Oberschwaben, Bodensee und Allgäu.",
   "url": "https://redlotus-asianfood.com/foodtruck-mieten.html",
   "provider": { "@id": "https://redlotus-asianfood.com/#organization" },
   "areaServed": [
@@ -31,8 +31,17 @@
     { "@type": "City", "name": "Ulm" },
     { "@type": "City", "name": "Neu-Ulm" },
     { "@type": "City", "name": "Laupheim" },
+    { "@type": "City", "name": "Ravensburg" },
+    { "@type": "City", "name": "Friedrichshafen" },
+    { "@type": "City", "name": "Lindau (Bodensee)" },
+    { "@type": "City", "name": "Konstanz" },
     { "@type": "City", "name": "Memmingen" },
-    { "@type": "City", "name": "Ravensburg" }
+    { "@type": "City", "name": "Leutkirch im Allgäu" },
+    { "@type": "City", "name": "Wangen im Allgäu" },
+    { "@type": "City", "name": "Kempten (Allgäu)" },
+    { "@type": "Place", "name": "Oberschwaben" },
+    { "@type": "Place", "name": "Bodensee" },
+    { "@type": "Place", "name": "Allgäu" }
   ],
   "offers": [
     {
@@ -182,7 +191,15 @@
       "name": "Wie weit fahrt ihr?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Im Umkreis von 150 km um Biberach und Ulm. Bis 10 km ist die Anfahrt im Preis enthalten, darüber rechnet der Preisrechner sie mit ein."
+        "text": "Bis zu 150 km ab unserem Sitz in Warthausen bei Biberach: nach Laupheim und Ulm, durch Oberschwaben, an den Bodensee und ins Allgäu. Bis 10 km ist die Anfahrt im Preis enthalten, darüber kostet sie 1,50 € pro Kilometer einfache Strecke. Der Preisrechner rechnet sie mit ein."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kommt ihr auch an den Bodensee und ins Allgäu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Friedrichshafen, Lindau und Konstanz liegen genauso in unserem Einsatzgebiet wie Memmingen, Leutkirch, Wangen und Kempten. Ab Warthausen sind es zum Beispiel rund 70 bis 75 km nach Friedrichshafen und 75 bis 80 km nach Kempten. Bis 10 km ist die Anfahrt im Preis enthalten, darüber kostet sie 1,50 € pro Kilometer einfache Strecke."
       }
     },
     {
@@ -263,7 +280,7 @@
         <button class="btn btn--red" type="submit">Preis berechnen <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
       </form>
       <p class="hf-fuss">Preis und freie Termine in zwei Minuten. <a href="https://wa.me/4915155460254" rel="noopener">WhatsApp</a></p>
-      <p class="hf-tour"><strong>Auf einen Blick</strong><span>ab 50 Gästen</span><span>150&nbsp;km um Biberach und Ulm</span><span>3 Stunden Ausgabe</span><span>immer mit Crew</span><span>Starkstrom (CEE), kein Wasser nötig</span><a href="#preise">Was der Truck kostet</a><a href="#trucks">Die Trucks ansehen</a></p>
+      <p class="hf-tour"><strong>Auf einen Blick</strong><span>ab 50 Gästen</span><span>150&nbsp;km um Biberach: Ulm, Bodensee, Allgäu</span><span>3 Stunden Ausgabe</span><span>immer mit Crew</span><span>Starkstrom (CEE), kein Wasser nötig</span><a href="#preise">Was der Truck kostet</a><a href="#trucks">Die Trucks ansehen</a></p>
       <p class="proof">
         <svg width="80" height="15" viewBox="0 0 86 16" aria-hidden="true"><g fill="#ffc66d"><path id="st" d="M8 0l2.35 4.95 5.4.7-3.95 3.75 1 5.35L8 12.15 3.2 14.75l1-5.35L.25 5.65l5.4-.7z"/><use href="#st" x="17.5"/><use href="#st" x="35"/><use href="#st" x="52.5"/><use href="#st" x="70"/></g></svg>
         <span><strong>5,0</strong> aus 29 Google-Bewertungen</span>
@@ -381,6 +398,18 @@
       </tbody></table>
       <p class="fine2">Richtpreise inkl. MwSt., ohne Getränke, Stand Dezember 2026. Der Preis pro Person hängt von Saison, Gerichten und Gästezahl ab: Deshalb kosten 100 Gäste im Juli mit zwei Hauptgerichten pro Person mehr als 80 Gäste im März mit Currys. Weihnachtsfeiern bis Ende August buchen und den Dezember-Zuschlag sparen.</p>
     </div>
+    <div class="prices" id="gebiet" role="region" aria-labelledby="gebiet-h">
+      <h3 id="gebiet-h">Wohin wir fahren: von Biberach bis Bodensee und Allgäu</h3>
+      <p>Wir starten in Warthausen bei Biberach und kommen bis zu 150&nbsp;km weit. Bis 10&nbsp;km ist die Anfahrt im Preis drin, darüber kostet sie 1,50&nbsp;€ pro Kilometer einfache Strecke.</p>
+      <table><tbody>
+        <tr><th scope="row">Biberach &amp; Laupheim</th><td>Vor der Haustür<small>Hier stehen wir jede Woche auf dem Wochenmarkt: mittwochs und samstags in Biberach, donnerstags in Laupheim</small></td><td>5 bis 15&nbsp;km</td></tr>
+        <tr><th scope="row">Ulmer Region</th><td>Ulm, Neu-Ulm, Ehingen<small>Ehingen ca. 20&nbsp;km, Ulm und Neu-Ulm ca. 40 bis 45&nbsp;km</small></td><td>20 bis 45&nbsp;km</td></tr>
+        <tr><th scope="row">Oberschwaben</th><td>Bad Waldsee, Riedlingen, Ravensburg<small>Bad Waldsee ca. 25 bis 35&nbsp;km, Riedlingen ca. 30&nbsp;km, Ravensburg ca. 50 bis 55&nbsp;km</small></td><td>25 bis 55&nbsp;km</td></tr>
+        <tr><th scope="row">Allgäu</th><td>Memmingen, Leutkirch, Wangen, Kempten<small>Memmingen ca. 45 bis 55&nbsp;km, Leutkirch ca. 50 bis 55&nbsp;km, Wangen ca. 70 bis 75&nbsp;km, Kempten ca. 75 bis 80&nbsp;km</small></td><td>45 bis 80&nbsp;km</td></tr>
+        <tr><th scope="row">Bodensee</th><td>Friedrichshafen, Lindau, Konstanz<small>Friedrichshafen ca. 70 bis 75&nbsp;km, Lindau ca. 90 bis 100&nbsp;km, Konstanz ca. 95 bis 120&nbsp;km, je nachdem ob mit Fähre oder um den See</small></td><td>70 bis 120&nbsp;km</td></tr>
+      </tbody></table>
+      <p class="fine2">Ungefähre Fahrstrecke ab Warthausen, je nach Route. Beispiel Friedrichshafen: rund 70&nbsp;km, davon 60&nbsp;km berechnet, macht etwa 90&nbsp;€ Anfahrt. Die genaue Entfernung tragt ihr im Preisrechner ein. Stand Dezember 2026.</p>
+    </div>
     <div class="cta-row">
       <a class="btn btn--amber" href="catering-preisrechner.html">Preis berechnen</a>
       <a class="btn btn--ghost" href="https://wa.me/4915155460254">Persönlich beraten lassen</a>
@@ -417,7 +446,8 @@
       <details><summary>Welchen Stromanschluss braucht ihr?</summary><p>Die Knutschkugel braucht 1×16 A Starkstrom (CEE). Der große Truck braucht je nach Menü 1×16 A, 1×32 A oder 2×16 A Starkstrom (CEE). Wir sagen euch vorab genau, was für euer Fest nötig ist.</p></details>
       <details><summary>Braucht ihr einen Wasseranschluss?</summary><p>Nein. Wir sind mit unserem eigenen Wasservorrat unterwegs.</p></details>
       <details><summary>Wie viel Platz braucht der Truck?</summary><p>Die Knutschkugel braucht ca. 3,20 m × 2 m, der große Truck ca. 4,50 m × 2,60 m, jeweils mit Deichsel. Dazu etwas Rangierfläche zum Ein- und Ausparken.</p></details>
-      <details><summary>Wie weit fahrt ihr?</summary><p>Im Umkreis von 150 km um Biberach und Ulm. Bis 10 km ist die Anfahrt im Preis enthalten, darüber rechnet der Preisrechner sie mit ein.</p></details>
+      <details><summary>Wie weit fahrt ihr?</summary><p>Bis zu 150 km ab unserem Sitz in Warthausen bei Biberach: nach Laupheim und Ulm, durch Oberschwaben, an den Bodensee und ins Allgäu. Bis 10 km ist die Anfahrt im Preis enthalten, darüber kostet sie 1,50 € pro Kilometer einfache Strecke. Der Preisrechner rechnet sie mit ein.</p></details>
+      <details><summary>Kommt ihr auch an den Bodensee und ins Allgäu?</summary><p>Ja. Friedrichshafen, Lindau und Konstanz liegen genauso in unserem Einsatzgebiet wie Memmingen, Leutkirch, Wangen und Kempten. Ab Warthausen sind es zum Beispiel rund 70 bis 75 km nach Friedrichshafen und 75 bis 80 km nach Kempten. Bis 10 km ist die Anfahrt im Preis enthalten, darüber kostet sie 1,50 € pro Kilometer einfache Strecke.</p></details>
       <details><summary>Gibt es vegane und glutenfreie Gerichte?</summary><p>Ja. Es ist immer mindestens ein veganes Gericht dabei, und auch Gerichte ohne glutenhaltige Zutaten sind möglich. Wer Gluten strikt meiden muss, spricht uns bitte an: Im Truck arbeiten wir auf engem Raum, Spuren können wir nicht ausschließen.</p></details>
       <details><summary>Wie früh sollten wir anfragen?</summary><p>Das hängt von Saison und Wochentag ab. Für einen Samstag im Juli lieber früh, für einen Mittwoch im Oktober klappt es oft auch kurzfristig. Im Zweifel fragt einfach an: Wir sagen euch ehrlich, ob euer Termin noch machbar ist.</p></details>
     </div>
@@ -438,7 +468,7 @@
 </main>
 <footer>
   <div class="foot">
-    <div><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food" width="742" height="379" loading="lazy"><p style="margin:0;max-width:34ch">Asiatische Küche aus dem Foodtruck, Catering und Kochkurse in Biberach, Ulm und im Umkreis von 150&nbsp;km.</p></div>
+    <div><img src="img/logo-wordmark-400.png" srcset="img/logo-wordmark-400.webp 400w" sizes="200px" alt="Red Lotus Asian Food" width="742" height="379" loading="lazy"><p style="margin:0;max-width:34ch">Asiatische Küche aus dem Foodtruck, Catering und Kochkurse in Biberach, Laupheim, Ulm und im Umkreis von 150&nbsp;km: Oberschwaben, Bodensee, Allgäu.</p></div>
     <div><h3>Foodtruck &amp; Markt</h3><ul><li><a href="foodtruck-mieten.html">Foodtruck mieten</a></li><li><a href="foodtruck.html">Wochenmarkt</a></li><li><a href="index.html#gerichte">Speisekarte</a></li><li><a href="aktuelles.html">Aktuelles</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="red-lotus-streetfood.html">Red Lotus Streetfood</a></li></ul></div>
     <div><h3>Catering</h3><ul><li><a href="catering-preisrechner.html">Preisrechner</a></li><li><a href="catering.html">Catering im Überblick</a></li><li><a href="catering-firmenevents.html">Firmenevents</a></li><li><a href="catering-hochzeiten.html">Hochzeiten</a></li><li><a href="catering-private-feiern.html">Private Feiern</a></li><li><a href="veganes-catering.html">Veganes Catering</a></li><li><a href="kochkurse.html">Kochkurse</a></li></ul></div>
     <div><h3>Kontakt</h3><ul><li><a href="kontakt.html">Kontakt &amp; Anfahrt</a></li><li><a href="https://wa.me/4915155460254">WhatsApp +49 151 55460254</a></li><li><a href="mailto:info@redlotus-asianfood.com">info@redlotus-asianfood.com</a></li><li><a href="https://www.instagram.com/red_lotus_asianfood/">@red_lotus_asianfood</a></li><li><a href="https://www.facebook.com/profile.php?id=100082880545078">Facebook</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="faq.html">Häufige Fragen</a></li></ul></div>
